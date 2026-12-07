@@ -2,483 +2,702 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kvízový duel</title>
-<meta name="description" content="Online kvízová hra pro dva a více hráčů. Jeden založí místnost s kódem, kamarád se připojí a oba odpovídají na stejné otázky na čas, rychlejší správná odpověď dává víc bodů. Otázky v kategoriích Minecraft a Roblox, počítačové hry, PC a komponenty, elektro, vlajky, zeměpis a všeobecné znalosti, každá s vlastní ilustrací. Tmavý moderní vzhled s barevnými dlaždicemi odpovědí a živou tabulkou skóre.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Krombi25</title>
+<meta name="description" content="Krombi25. Gamer, builder, creator. Herní setup, hry, hudba, server KrombiMC a Kvízový duel.">
+<meta property="og:title" content="Krombi25">
+<meta property="og:description" content="Setup, hry, hudba a server KrombiMC.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23000%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: loud, modern, gamer — like a polished esports match screen
-   IDEA: a quiz arena: floating category cards, a live scoreboard, big shaped answer tiles
-   PICTURE: floating illustrated category cards around a VS badge; each question has its own drawn icon
-   COLOUR and TYPE: near-black arena, coral + yellow accents, four vivid answer colours; Unbounded + Rubik
-   LAYOUT: one centred column; question art left of the question, stacking on phones */
-:root{color-scheme:dark;--bg:#0c0c11;--card:#16161e;--line:rgba(255,255,255,.09);--ink:#f5f5fa;--mut:#9a9ab0;--c:#ff3d6e;--y:#ffe14d;--s:#3db8ff;--o:#ff8a3d;--dk:#111116}
+/* VOICE: Apple keynote — calm, huge type, real photos, one accent
+   IDEA: a product launch page where the product is Krombi25 himself
+   PICTURE: full-bleed photos of the real setup, games and server; motion on scroll
+   COLOUR and TYPE: black + near-white + one blue accent (#2997ff), Inter 400–800
+   LAYOUT: centred column up to 1200px, full-bleed scenes between */
+:root{color-scheme:dark;--bg:#000;--bg2:#0d0d0f;--card:#161618;--line:rgba(255,255,255,.1);--ink:#f5f5f7;--mut:#a1a1a6;--ac:#2997ff;--acr:41,151,255;--ease:cubic-bezier(.2,.75,.2,1)}
+body.gold{--ac:#e3b860;--acr:227,184,96}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(600px 400px at 85% -5%,rgba(255,61,110,.22),transparent 70%),radial-gradient(700px 500px at -10% 30%,rgba(61,184,255,.14),transparent 70%);background-attachment:fixed}
-h1,h2,.disp{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
-button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.btn{min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--y);color:var(--dk);font-weight:800;font-size:16px;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 24px -8px rgba(255,225,77,.55)}
-.btn:not(:disabled):hover{transform:translateY(-2px)}
-.btn.alt{background:var(--c);color:#fff;box-shadow:0 8px 24px -8px rgba(255,61,110,.6)}
-.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-input{width:100%;min-height:50px;font-size:16px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#0f0f15;color:var(--ink)}
-input:focus{border-color:var(--y);outline:none}
-.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(22px,4vw)}
+.eyebrow{display:block;font-size:17px;font-weight:600;color:var(--ac);margin-bottom:12px;transition:color .6s}
+.h2{font-size:clamp(40px,6vw,80px)}
+.lead{font-size:clamp(19px,1.8vw,24px);color:var(--mut);line-height:1.4;max-width:34ch;margin:18px 0 0;font-weight:500}
+.lead b{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600;font-size:17px;border:0;cursor:pointer;transition:transform .3s var(--ease),background .6s,box-shadow .3s}
+.btn:hover{transform:scale(1.04);box-shadow:0 10px 40px -10px rgba(var(--acr),.7)}
+.lnk{color:var(--ac);font-weight:500;font-size:17px;transition:color .6s}
+.lnk:hover{text-decoration:underline;text-underline-offset:4px}
+.glass{background:rgba(30,30,32,.55);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+::selection{background:var(--ac);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:17px}
-.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--c),var(--o));display:grid;place-items:center;font-style:normal;font-size:16px}
-#chip{margin-left:auto;font-weight:700;font-size:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
-#chip:empty{display:none}
+#nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,height .4s}
+#nav .in{max-width:1200px;margin:0 auto;padding:0 max(22px,4vw);height:64px;display:flex;align-items:center;gap:28px;transition:height .4s var(--ease)}
+#nav.sm{background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+#nav.sm .in{height:48px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;cursor:pointer;user-select:none;transition:font-size .4s}
+#nav.sm .logo{font-size:17px}
+#nav .links{display:flex;gap:26px;margin-left:auto;font-size:13px;color:#d2d2d7}
+#nav .links a{transition:color .3s}#nav .links a:hover{color:#fff}
+#nav .cta{min-height:30px;padding:0 14px;font-size:13px}
+.mbtn{display:none;background:none;border:0;color:#fff;padding:10px;margin-left:auto;cursor:pointer}
+.mbtn i{display:block;width:18px;height:1.5px;background:#fff;margin:4px 0;transition:transform .3s}
+@media(max-width:860px){#nav .links{display:none}.mbtn{display:block}#nav .cta{display:none}}
+#mm{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;padding:80px 32px;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}
+#mm.open{opacity:1;pointer-events:auto}
+#mm a{font-size:34px;font-weight:700;letter-spacing:-.02em;padding:6px 0}
 </style>
-<header class="top"><span class="logo"><i>?</i>Kvízový duel</span><span id="chip"></span></header>
+<header id="nav"><div class="in">
+  <span class="logo" id="logo">Krombi25</span>
+  <nav class="links" aria-label="Hlavní menu"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <a class="btn cta" href="kviz.html">Hrát kvíz</a>
+  <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<div id="mm" aria-hidden="true"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
 
 <style>
-main{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 72px}
-.lob{display:grid;gap:32px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"intro ctl" "stage ctl";align-items:start}
-.intro{grid-area:intro}.stage{grid-area:stage;margin:0}.ctl{grid-area:ctl;display:grid;gap:14px}
-.intro h1{font-size:clamp(34px,5.4vw,54px)}.intro h1 span{color:var(--c)}
-.intro p{font-size:17px;max-width:46ch;margin:14px 0 0;color:#c9c9d8}
-.arena{position:relative;aspect-ratio:16/10;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1a24,#101016);overflow:hidden}
-.arena::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,61,110,.35),transparent)}
-.fc{position:absolute;width:22%;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:fl 5s ease-in-out infinite}
-.fc svg{width:66%;height:66%}
-.fc small{position:absolute;bottom:-26px;font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
-.f1{left:9%;top:7%;background:var(--o);rotate:-8deg}.f2{right:9%;top:7%;background:var(--c);rotate:7deg;animation-delay:-1.2s}
-.f3{left:9%;bottom:7%;background:var(--s);rotate:6deg;animation-delay:-2.4s}.f4{right:9%;bottom:7%;background:var(--y);rotate:-6deg;animation-delay:-3.6s}
-.vs{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);padding:10px 18px;border-radius:16px;background:#0c0c11;border:1px solid var(--line);box-shadow:0 0 40px rgba(255,61,110,.45)}
-@keyframes fl{50%{transform:translateY(-10px)}}
-.or{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:700}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.row{display:flex;gap:10px}.row input{text-transform:uppercase;letter-spacing:.2em;font-weight:800}
-#rmsg{font-size:14px;color:var(--mut);margin:0}#rmsg.err{color:#ff8aa6;font-weight:700}
-@media(max-width:780px){.lob{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "ctl"}}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.hero .bg{position:absolute;inset:-6% 0 0;background:#050508 url(foto/hero-bg.jpg) 70% 50%/cover;overflow:hidden;transform:translate3d(0,var(--py,0),0) scale(var(--hs,1.12));will-change:transform}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 70%,#000)}
+.hero .ct{position:relative;z-index:2;padding:0 20px;opacity:var(--ho,1);transform:translate3d(0,var(--hy,0),0) scale(var(--hsc,1))}
+.hero .pre{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:#d2d2d7;opacity:0;animation:up 1.2s .3s var(--ease) forwards}
+.hero h1{font-size:clamp(76px,16vw,220px);font-weight:800;letter-spacing:-.055em;line-height:.9;margin:14px 0 0;white-space:nowrap;user-select:none}
+.hero h1 i{display:inline-block;font-style:normal;background:linear-gradient(180deg,#fff 35%,#9a9aa0);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(14px);transform:translateY(30px);animation:let 1.3s var(--ease) forwards;transition:transform 1s var(--ease),opacity 1s}
+@keyframes let{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero .sub{font-size:clamp(19px,2vw,26px);color:#d2d2d7;font-weight:500;max-width:30ch;margin:22px auto 0;opacity:0;animation:up 1.2s 1.1s var(--ease) forwards}
+.hero .ctas{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:32px;opacity:0;animation:up 1.2s 1.3s var(--ease) forwards}
+@media(min-width:901px){.hero{place-items:center start}.hero .ct{text-align:left;margin-left:max(22px,calc((100vw - 1200px)/2 + 4vw));padding:0;max-width:56vw}.hero h1{font-size:clamp(76px,11vw,190px)}.hero .sub{margin-left:0}.hero .ctas{justify-content:flex-start}}
+@media(max-width:900px){.hero{place-items:end center;padding-bottom:110px}.hero .bg{background-position:80% 40%}.hero .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 35%,rgba(0,0,0,.85) 72%,#000)}}
+.hero .bl{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform,opacity}
+.b1{width:70vmax;height:70vmax;left:30%;top:-20%;background:radial-gradient(closest-side,rgba(140,80,255,.55),transparent);animation:d1 16s ease-in-out infinite alternate}
+.b2{width:60vmax;height:60vmax;left:55%;top:25%;background:radial-gradient(closest-side,rgba(41,151,255,.45),transparent);animation:d2 19s ease-in-out infinite alternate}
+.b3{width:50vmax;height:50vmax;left:-10%;top:30%;background:radial-gradient(closest-side,rgba(255,60,160,.32),transparent);animation:d3 22s ease-in-out infinite alternate}
+.b4{width:40vmax;height:40vmax;left:70%;top:-15%;background:radial-gradient(closest-side,rgba(40,230,200,.25),transparent);animation:d4 14s ease-in-out infinite alternate}
+@keyframes d1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-18vw,14vh) scale(1.2)}100%{transform:translate(10vw,6vh) scale(.9)}}
+@keyframes d2{0%{transform:translate(0,0) scale(1);opacity:.7}50%{transform:translate(-26vw,-10vh) scale(1.25);opacity:1}100%{transform:translate(6vw,-20vh) scale(.95);opacity:.8}}
+@keyframes d3{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40vw,-24vh) scale(1.3)}}
+@keyframes d4{0%{transform:translate(0,0);opacity:.5}100%{transform:translate(-30vw,40vh);opacity:1}}
+.fw{position:absolute;top:50%;left:var(--px,55%);height:100%;min-width:100%;aspect-ratio:2400/1350;transform:translate(calc(var(--px,55%)*-1),-50%);z-index:1}
+.fw .mv{position:absolute;inset:0;transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-8px),0);transition:transform .8s var(--ease)}
+.fw .bob{position:absolute;inset:0;transform-origin:74.0% 100%;animation:breath 5s ease-in-out infinite}
+.fw img{position:absolute;inset:0;width:100%;height:100%;max-width:none;user-select:none;pointer-events:none}
+.fw .hd{transform-origin:74.0% 45.4%;animation:look 8s ease-in-out infinite}
+@keyframes breath{50%{transform:translateY(-.7%) scale(1.006)}}
+@keyframes look{0%,100%{transform:rotate(0) translateY(0)}22%{transform:rotate(-3deg) translateY(-.4%)}55%{transform:rotate(2.5deg) translateY(-.8%)}78%{transform:rotate(-1deg) translateY(-.2%)}}
+.fw .fl{position:absolute;left:62.50%;top:54.95%;width:26vmin;height:26vmin;margin:-13vmin 0 0 -13vmin;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.55) 22%,rgba(180,210,255,.12) 50%,rgba(180,210,255,0) 72%);opacity:0;animation:flash 9s 3s infinite}
+@keyframes flash{0%,92%{opacity:0;transform:scale(.4)}93.5%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.6)}}
+.hero .wf{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none;animation:wf 9s 3s infinite}
+@keyframes wf{0%,92.5%{opacity:0}93.5%{opacity:.14}100%{opacity:0}}
+.hero .bg::after{z-index:2}
+@media(max-width:900px){.fw{--px:72%}.hero .bg{background-position:80% 40%}}
+.scrl{position:absolute;bottom:28px;left:50%;translate:-50% 0;z-index:2;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;opacity:var(--ho,1)}
+.scrl::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 </style>
-<main>
-<section class="lob" id="lobby">
-  <div class="intro">
-    <h1>Ty proti <span>kamarádovi</span></h1>
-    <p>Oba dostanete stejné otázky. Kdo odpoví správně, bere body, a kdo je rychlejší, bere jich víc. Deset otázek, patnáct vteřin na každou.</p>
+<section class="hero" id="top">
+  <div class="bg" id="hbg" role="img" aria-label="Minecraft postavička Krombi25 s foťákem"><span class="bl b1"></span><span class="bl b2"></span><span class="bl b3"></span><span class="bl b4"></span><div class="fw"><div class="mv"><div class="bob"><img class="bd" src="foto/fig-body.png" alt="" width="2400" height="1350"><img class="hd" src="foto/fig-head.png" alt="" width="2400" height="1350"><span class="fl"></span></div></div></div></div><span class="wf" aria-hidden="true"></span>
+  <div class="ct" id="hct">
+    <div class="pre">Gamer. Builder. Creator.</div>
+    <h1 id="bigName">Krombi25</h1>
+    <p class="sub">Setup, hry, hudba a vlastní Minecraft server. Všechno na jednom místě.</p>
+    <div class="ctas"><a class="btn" href="kviz.html">Hrát kvíz</a><a class="lnk ytL" href="#" target="_blank" rel="noopener">YouTube ›</a><a class="lnk" href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram ›</a></div>
   </div>
-  <figure class="stage" aria-hidden="true"><div class="arena" id="arena"></div></figure>
-  <div class="card ctl">
-    <div><label class="lbl" for="nick">Tvoje přezdívka</label><input id="nick" maxlength="16" autocomplete="off" placeholder="např. Krombi"></div>
-    <button class="btn" data-a="create" id="bcreate" disabled>Založit hru</button>
-    <div class="or">nebo se připoj kódem</div>
-    <div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="KÓD" aria-label="Kód místnosti"><button class="btn alt" data-a="join" id="bjoin" disabled>Připojit</button></div>
-    <p id="rmsg">Načítám online hru…</p>
-    <button class="btn ghost" data-a="solo">Trénink sám</button>
+  <span class="scrl" aria-hidden="true"></span>
+</section>
+
+<style>
+.say{padding:clamp(120px,18vw,240px) 0 clamp(90px,12vw,160px)}
+.say p{font-size:clamp(34px,5.4vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0;max-width:20ch}
+.say p span{opacity:.18;transition:opacity .5s}
+.say p span.on{opacity:1}
+.say p em{font-style:normal;color:var(--ac);transition:color .6s}
+</style>
+<section class="say"><div class="wrap"><p id="say">Hraju, stavím a točím. <em>443 hodin</em> ve hrách na Steamu a Epicu. <em>31 961 minut</em> hudby za rok. Jeden stůl, kde to všechno vzniká.</p></div></section>
+
+<style>
+.sethd{text-align:center;padding:0 0 clamp(30px,4vw,50px)}
+.win{position:relative;height:220vh}
+.win .stk{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.win .ph{position:absolute;inset:0;clip-path:inset(var(--ci,12%) var(--cx,18%) round var(--cr,32px))}
+.win .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--sc,1.35));transform-origin:50% 55%}
+.win .tt{position:relative;z-index:2;text-align:center;opacity:var(--op,1);transform:scale(var(--ts,1))}
+.win .tt h2{font-size:clamp(64px,12vw,170px);font-weight:800;letter-spacing:-.05em;text-shadow:0 20px 60px rgba(0,0,0,.6)}
+.win .cap{position:absolute;left:0;right:0;bottom:7vh;z-index:2;text-align:center;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0))*20px))}
+.win .cap p{font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.win .cap span{color:#d2d2d7;font-size:17px}
+.gal{position:relative;height:var(--gh,400vh)}
+.gal .stk{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.gal .head{max-width:1200px;width:100%;margin:0 auto 34px;padding:0 max(22px,4vw);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.track{display:flex;gap:22px;padding:0 max(22px,4vw);will-change:transform}
+.gc{margin:0;flex:none;width:min(48vh,80vw);position:relative;border-radius:22px;overflow:hidden}
+.gc img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#111;transition:transform 1s var(--ease)}
+.gc:hover img{transform:scale(1.05)}
+.gc figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.gc b{display:block;font-size:21px;font-weight:600}.gc span{color:#d2d2d7;font-size:15px}
+.prog{max-width:1200px;width:calc(100% - 2*max(22px,4vw));margin:34px auto 0;height:2px;background:#222;border-radius:2px;position:relative;overflow:hidden}
+.prog i{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--ac);transition:background .6s}
+@media (prefers-reduced-motion:reduce){.win{height:auto}.win .stk{position:relative}.win .ph{clip-path:none}.win .ph img{transform:none}.win .cap{opacity:1}.gal{height:auto}.gal .stk{position:relative;height:auto;padding:80px 0}.track{overflow-x:auto}}
+</style>
+<section class="sethd" id="setup"><div class="wrap rv"><span class="eyebrow">Setup</span><h2 class="h2">Tady to všechno vzniká.</h2><p class="lead" style="margin-left:auto;margin-right:auto">Dva monitory, jedna věž a teplé světlo. Roluj dál.</p></div></section>
+<section class="win" aria-label="Fotka setupu">
+  <div class="stk">
+    <div class="ph"><img src="foto/atelier.jpg" alt="Stůl se dvěma monitory, klávesnicí a PC s RGB osvětlením" width="2400" height="1350"></div>
+        <div class="cap"><p>Můj stůl. Moje pravidla.</p><span>Foto: Krombi25</span></div>
+  </div>
+</section>
+<section class="gal" id="galerie" aria-label="Detaily setupu">
+  <div class="stk">
+    <div class="head"><h2 class="h2">Detaily.</h2><span style="color:var(--mut)">Foto: Krombi25</span></div>
+    <div class="track" id="track">
+      <figure class="gc"><img src="foto/klavesnice.jpg" alt="Modře podsvícená mechanická klávesnice" width="1300" height="1625"><figcaption><b>Klávesnice</b><span>Modré podsvícení, tiché stisky.</span></figcaption></figure>
+      <figure class="gc"><img src="foto/shora.jpg" alt="Pohled shora na stůl" width="1300" height="1625"><figcaption><b>Pohled shora</b><span>Čistá pracovní plocha.</span></figcaption></figure>
+      <figure class="gc"><img src="foto/utroby.jpg" alt="Útroby PC s grafikou XFX Radeon" width="1300" height="1625"><figcaption><b>Útroby</b><span>XFX Radeon a RGB paměti.</span></figcaption></figure>
+      <figure class="gc"><img src="foto/detail.jpg" alt="Chladič procesoru s fialovým světlem" width="1300" height="1625"><figcaption><b>Chlazení</b><span>Fialové světlo, nulový hluk.</span></figcaption></figure>
+      <figure class="gc"><img src="foto/stul.jpg" alt="Stůl z boku s monitory" width="1300" height="1625"><figcaption><b>Stůl</b><span>Dva monitory, teplé světlo.</span></figcaption></figure>
+    </div>
+    <div class="prog"><i id="gp"></i></div>
   </div>
 </section>
 
 <style>
-#game[hidden],#lobby[hidden]{display:none}
-#game{max-width:860px;margin:0 auto;display:grid;gap:18px}
-.code{font-size:clamp(46px,9vw,76px);background:linear-gradient(90deg,var(--y),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.1em}
-.pl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.pl li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#0f0f15;border:1px solid var(--line);font-weight:700}
-.pl small{margin-left:auto;font-weight:500;color:var(--mut)}
-.av{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--dk)}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.cat{display:grid;justify-items:center;gap:8px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:#0f0f15;color:var(--ink);font-weight:700;font-size:13px;text-align:center;transition:border-color .15s,background .15s}
-.cat i{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;opacity:.45;transition:opacity .15s}.cat i svg{width:70%;height:70%}
-.cat[aria-pressed=true]{border-color:var(--y);background:#1c1c26}.cat[aria-pressed=true] i{opacity:1}
-.stack{display:grid;gap:18px}.acts{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cat i[data-f]{background:#22222c!important}
+.pc{padding:clamp(100px,12vw,180px) 0}
+.pc .wrap{max-width:1440px}
+.pcg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.pcph{position:sticky;top:72px;border-radius:32px;overflow:hidden;height:min(calc(100vh - 96px),980px);background:#111;box-shadow:0 60px 120px -40px rgba(var(--acr),.35)}
+.pcph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--ps,1.1));will-change:transform}
+.fps{display:flex;align-items:baseline;gap:14px;margin:34px 0 30px;cursor:pointer;user-select:none}
+.fps b{font-size:clamp(84px,10vw,140px);font-weight:800;letter-spacing:-.05em;line-height:.9;background:linear-gradient(180deg,#fff,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fps span{color:var(--mut);font-size:17px;line-height:1.3}
+.parts{display:grid;gap:12px}
+.part{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 22px;border-radius:20px;transition:transform .4s var(--ease),border-color .4s,background .4s}
+.part:hover{transform:translateY(-3px);border-color:rgba(var(--acr),.5);background:rgba(40,40,44,.6)}
+.part .ic{width:56px;height:56px;border-radius:16px;background:rgba(var(--acr),.14);display:grid;place-items:center;color:var(--ac);transition:color .6s,background .6s}
+.part .ic svg{width:28px;height:28px}
+.part small{display:block;color:var(--mut);font-size:14px;font-weight:500}
+.part b{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.part em{display:block;font-style:normal;color:#d2d2d7;font-size:15px;margin-top:2px}
+.part .go{white-space:nowrap;font-size:15px;font-weight:500;color:var(--ac);padding:10px 16px;border-radius:999px;background:rgba(var(--acr),.12);transition:background .3s,color .6s}
+.part .go:hover{background:rgba(var(--acr),.25)}
+.note{color:#6e6e73;font-size:13px;margin-top:16px}
+@media(max-width:900px){.pcg{grid-template-columns:minmax(0,1fr)}.pcph{position:relative;top:0;height:auto;aspect-ratio:4/5}}
+@media(max-width:520px){.part{grid-template-columns:48px minmax(0,1fr);padding:18px}.part .ic{width:48px;height:48px}.part .go{grid-column:2;justify-self:start;margin-top:6px}}
 </style>
-<section id="game" hidden></section>
-</main>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<section class="pc" id="pc"><div class="wrap pcg">
+  <div class="pcph rv"><img id="pcImg" src="foto/pc.jpg" alt="Herní PC Krombi25 s bílými RGB větráky" loading="lazy" width="1500" height="1875"></div>
+  <div>
+    <div class="rv"><span class="eyebrow">Herní PC</span><h2 class="h2">Postavený na rychlost.</h2><p class="lead">Každý díl vybraný tak, aby hra <b>nikdy nezaváhala</b>.</p></div>
+    <div class="fps rv" id="fps" title="Hmm?"><b id="fpsN">430</b><span>FPS ve Valorantu<br>na 200 Hz monitoru</span></div>
+    <div class="parts">
+      <div class="part glass rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="8.5" cy="11.5" r="3"/><circle cx="16" cy="11.5" r="3"/><path d="M5 17v2M9 17v2"/></svg></span><span><small>Grafická karta</small><b>Radeon RX 9060 XT</b><em>16 GB GDDR6 · XFX</em></span><a class="go" href="https://www.alza.cz/search.htm?exps=Radeon%20RX%209060%20XT%2016GB" target="_blank" rel="noopener">Alza ›</a></div>
+      <div class="part glass rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M12 2v3M15 2v3M9 19v3M12 19v3M15 19v3M2 9h3M2 12h3M2 15h3M19 9h3M19 12h3M19 15h3"/></svg></span><span><small>Procesor</small><b>AMD Ryzen 5 7500F</b><em>6 jader · 12 vláken · AM5</em></span><a class="go" href="https://www.alza.cz/search.htm?exps=AMD%20Ryzen%205%207500F" target="_blank" rel="noopener">Alza ›</a></div>
+      <div class="part glass rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><path d="M6 10v3M10 10v3M14 10v3M18 10v3M4 16v2M20 16v2"/></svg></span><span><small>Paměť</small><b>32 GB DDR5</b><em>Corsair Vengeance RGB · 6000 MHz CL36</em></span><a class="go" href="https://www.alza.cz/search.htm?exps=Corsair%20Vengeance%20RGB%2032GB%20DDR5%206000" target="_blank" rel="noopener">Alza ›</a></div>
+      <div class="part glass rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="6" height="6" rx="1"/><path d="M16 7h2M16 10h2M7 16h10M3 9h-1M3 15h-1"/></svg></span><span><small>Základní deska</small><b>Sapphire PULSE B850M WIFI</b><em>AM5 · Wi-Fi · mATX</em></span><a class="go" href="https://www.alza.cz/search.htm?exps=Sapphire%20PULSE%20B850M%20WIFI" target="_blank" rel="noopener">Alza ›</a></div>
+    </div>
+    <p class="note">Odkazy vedou na vyhledávání komponenty na Alza.cz.</p>
+  </div>
+</div></section>
 
 <style>
-.sb{display:flex;gap:10px;flex-wrap:wrap}
-.sb>div{flex:1 1 160px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
-.sb b{font-family:Unbounded,sans-serif;font-size:20px;margin-left:auto}
-.sb span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sb em{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--y);color:var(--dk);white-space:nowrap}
-.sb em.no{background:rgba(255,255,255,.08);color:var(--mut)}
-.qc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
-.art{aspect-ratio:1;border-radius:24px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -16px rgba(0,0,0,.8);animation:pop .35s ease-out}
-.art svg{width:72%;height:72%}.art svg.flag{width:86%;height:auto}.art.fa{background:#22222c!important;border:1px solid var(--line)}.cat i svg.flag,.fc svg.flag{width:84%;height:auto}
-@keyframes pop{from{transform:scale(.8) rotate(-6deg);opacity:0}}
-.qmeta{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--mut);font-size:14px;flex-wrap:wrap}
-.tag{padding:3px 10px;border-radius:999px;color:var(--dk);font-weight:800;font-size:12px}
-.tnum{margin-left:auto;font-family:Unbounded,sans-serif;font-size:24px;color:var(--ink)}
-.tbar{height:8px;border-radius:99px;background:#0f0f15;overflow:hidden;margin:12px 0 16px}
-.tbar i{display:block;height:100%;width:100%;background:var(--y);border-radius:99px;transition:background .3s}
-.qt{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(21px,3.2vw,30px);line-height:1.22}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{position:relative;display:flex;align-items:center;gap:14px;min-height:86px;padding:14px 18px;border:0;border-radius:18px;text-align:left;font-weight:800;font-size:18px;color:var(--dk);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),0 14px 30px -14px rgba(0,0,0,.8);transition:transform .12s,opacity .2s,filter .2s}
-.tile svg{width:28px;height:28px;flex:none;opacity:.85}
-.t0{background:var(--c);color:#fff}.t1{background:var(--y)}.t2{background:var(--s)}.t3{background:var(--o)}
-.tile:not(:disabled):hover{transform:translateY(-3px)}
-.tile:disabled{cursor:default;opacity:1}
-.tile.dim{opacity:.3;filter:saturate(.4)}.tile.pick{outline:4px solid #fff;outline-offset:3px}
-.tile .mk{margin-left:auto;font-size:12px;background:rgba(17,17,22,.9);color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.msg{text-align:center;font-weight:700;margin:0;color:#c9c9d8}
-.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rank li{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#0f0f15;border:1px solid var(--line);font-weight:800;font-size:18px}
-.rank li:first-child{background:linear-gradient(90deg,var(--y),var(--o));color:var(--dk);border:0}
-.rank .n{font-family:Unbounded,sans-serif;width:1.8em}.rank .s{margin-left:auto;font-family:Unbounded,sans-serif}
-.end h2{font-size:clamp(28px,5vw,44px)}
-.trophy{width:96px;height:96px;border-radius:24px;background:var(--y);display:grid;place-items:center;animation:pop .4s ease-out}.trophy svg{width:70%;height:70%}
-@media(max-width:600px){.qc{grid-template-columns:minmax(0,1fr);gap:16px}.art{width:110px;justify-self:center}.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:64px;font-size:17px}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px}
+.tile{position:relative;border-radius:28px;overflow:hidden;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,52px);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.tile:hover img{transform:scale(1.12)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent 40%,transparent 60%,rgba(0,0,0,.6))}
+.tile h3{font-size:clamp(40px,5vw,68px);font-weight:800;letter-spacing:-.04em}
+.tile p{font-size:clamp(18px,1.6vw,22px);color:#e8e8ed;font-weight:500;max-width:24ch;margin:12px 0 0}
+.tile .lnk{color:#fff}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.tile{min-height:72vh}}
 </style>
+<section class="duo">
+  <a class="tile rv" href="#server"><img src="foto/mc-hub.jpg" alt="Lobby serveru KrombiMC při západu slunce" loading="lazy"><div><span class="eyebrow" style="color:#fff">Minecraft</span><h3>Svět, který stavím.</h3><p>Vlastní server s lobby a minihrami pro kámoše.</p></div><span class="lnk">Prozkoumat KrombiMC ›</span></a>
+  <a class="tile rv" href="#pc" style="transition-delay:.12s"><img src="foto/aim.jpg" alt="Valorant" loading="lazy"><div><span class="eyebrow" style="color:#fff">Aim</span><h3>Každý pixel se počítá.</h3><p>430 FPS, 200 Hz a Vandal v ruce.</p></div><span class="lnk">Zobrazit setup ›</span></a>
+</section>
 
+<style>
+.ph{padding-top:clamp(110px,13vw,190px)}
+.phhd{text-align:center}
+.phhd .lead{margin-left:auto;margin-right:auto}
+.phs{position:relative;height:620vh}
+.phs .stk{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding-top:56px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:1200px;width:100%;margin:0 auto;padding:0 max(22px,4vw);gap:30px}
+.devs{position:relative;height:min(64vh,560px);--k:calc(min(64vh,560px)/168)}
+.pv{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(40px) scale(.92) rotateY(-18deg);transition:opacity .8s var(--ease),transform 1s var(--ease);perspective:1200px;pointer-events:none}
+.pv.on{opacity:1;transform:none}
+.pv.past{opacity:0;transform:translateY(-40px) scale(.92) rotateY(18deg)}
+.dev{position:relative;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));border-radius:calc(var(--r)*var(--k));background:linear-gradient(150deg,#2d2d31,#0b0b0c 55%,#1a1a1d);box-shadow:0 0 0 calc(var(--fr,.6)*var(--k)) var(--fc,#3a3a3e),0 60px 90px -30px rgba(0,0,0,.9),0 0 120px -20px var(--glow,rgba(41,151,255,.35)),inset 0 1px 0 rgba(255,255,255,.12)}
+.dev::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 30%,transparent 70%,rgba(255,255,255,.05));pointer-events:none}
+.scr{position:absolute;left:calc(var(--bx)*var(--k));right:calc(var(--bx)*var(--k));top:calc(var(--bt)*var(--k));bottom:calc(var(--bb)*var(--k));border-radius:calc(var(--sr)*var(--k));overflow:hidden;background:var(--wp);display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--tp,14)*var(--k));color:#fff}
+.scr .tm{font-size:calc(var(--fs,15)*var(--k));font-weight:600;letter-spacing:-.03em;line-height:1}
+.scr .dt{font-size:calc(var(--fs,15)*var(--k)*.22);font-weight:500;opacity:.85;margin-bottom:calc(1.5*var(--k))}
+.scr .nm{margin-top:auto;margin-bottom:calc(8*var(--k));font-size:calc(3.2*var(--k));font-weight:600;opacity:.9}
+.home{position:absolute;left:50%;bottom:calc((var(--bb) - 10.5)/2*var(--k));width:calc(10.5*var(--k));height:calc(10.5*var(--k));margin-left:calc(-5.25*var(--k));border-radius:50%;box-shadow:inset 0 0 0 calc(.5*var(--k)) #555}
+.home.sq::after{content:"";position:absolute;inset:32%;border:calc(.35*var(--k)) solid #666;border-radius:calc(1*var(--k))}
+.ear{position:absolute;left:50%;top:calc(var(--bt)/2*var(--k));width:calc(10*var(--k));height:calc(1.2*var(--k));margin:calc(-.6*var(--k)) 0 0 calc(-5*var(--k));border-radius:9px;background:#222}
+.cam{position:absolute;left:50%;top:calc(var(--bt)/2*var(--k));width:calc(2*var(--k));height:calc(2*var(--k));margin:calc(-1*var(--k)) 0 0 calc(-13*var(--k));border-radius:50%;background:#1b1b2a;box-shadow:inset 0 0 0 calc(.4*var(--k)) #333}
+.notch{position:absolute;left:50%;top:0;width:calc(34*var(--k));height:calc(5.6*var(--k));margin-left:calc(-17*var(--k));background:#000;border-radius:0 0 calc(3.4*var(--k)) calc(3.4*var(--k));z-index:2}
+.isl{position:absolute;left:50%;top:calc(2.2*var(--k));width:calc(19*var(--k));height:calc(5.4*var(--k));margin-left:calc(-9.5*var(--k));background:#000;border-radius:99px;z-index:2}
+.drop{position:absolute;left:50%;top:0;width:calc(5.2*var(--k));height:calc(4.2*var(--k));margin-left:calc(-2.6*var(--k));background:#000;border-radius:0 0 99px 99px;z-index:2}
+.drop::after{content:"";position:absolute;left:28%;top:22%;width:44%;height:44%;border-radius:50%;background:#14141f}
+.inf{position:relative;min-height:300px}
+.inf>div{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.inf>div.on{opacity:1;transform:none;pointer-events:auto}
+.inf .yr{font-size:clamp(70px,9vw,128px);font-weight:800;letter-spacing:-.05em;line-height:.9;background:linear-gradient(180deg,#fff,#6e6e73);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inf h3{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.03em;margin:10px 0 18px}
+.inf ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:380px}
+.inf li{display:flex;justify-content:space-between;gap:20px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:16px}
+.inf li span{color:var(--mut)}.inf li b{font-weight:600;text-align:right}
+.inf p{color:var(--mut);margin:18px 0 0;font-size:16px;max-width:36ch}
+.gen6{font-size:14px;font-weight:600;color:var(--ac);transition:color .6s}
+.lineup{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,42px);padding:18px 20px 34px;--k:calc(min(11vh,90px)/168)}
+.lu{display:grid;justify-items:center;gap:8px;background:none;border:0;color:var(--mut);font:500 12px Inter,sans-serif;cursor:pointer;opacity:.45;transition:opacity .4s,transform .4s var(--ease);padding:0}
+.lu.on{opacity:1;color:var(--ink);transform:translateY(-6px)}
+.lu .dev{box-shadow:0 0 0 calc(var(--fr,.6)*var(--k)) var(--fc,#3a3a3e)}
+.lu .dev::after{display:none}
+.lu .scr *{display:none}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);gap:0;align-content:center}.devs{height:min(40vh,360px);--k:calc(min(40vh,360px)/168)}.inf{min-height:210px;text-align:center}.inf ul{margin:0 auto}.inf p{display:none}.inf .yr{font-size:56px}.lineup{--k:calc(min(8vh,60px)/168);gap:12px}.lu span{display:none}}
+@media (prefers-reduced-motion:reduce){.phs{height:auto}.phs .stk{position:relative;height:auto}.pv{position:relative;opacity:1;transform:none;display:none}.pv.on{display:grid}}
+</style>
+<section class="ph" id="telefony">
+  <div class="wrap phhd rv"><span class="eyebrow">Evoluce</span><h2 class="h2">Šest telefonů. Jedna cesta.</h2><p class="lead">Od iPhonu 4S až po 14 Pro. Roluj a sleduj, jak rostly.</p></div>
+  <div class="phs" id="phs"><div class="stk">
+    <div class="stage"><div class="devs" id="devs"></div><div class="inf" id="inf"></div></div>
+    <div class="lineup" id="lineup"></div>
+  </div></div>
+</section>
+
+<style>
+.games{padding:clamp(110px,13vw,190px) 0}
+.ghd{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.tot{text-align:right}
+.tot b{display:block;font-size:clamp(48px,6vw,80px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.tot>span{color:var(--mut);font-size:15px}
+.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fc{perspective:1200px;aspect-ratio:3/4;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.fc:hover .fi,.fc.f .fi,.fc:focus-within .fi{transform:rotateY(180deg)}
+.fs{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fr img{width:100%;height:100%;object-fit:cover}
+.fr::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+.fr .nm{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.fr .nm b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.fr .nm span{color:#d2d2d7;font-size:14px}
+.fr .tag{position:absolute;top:14px;left:14px;z-index:1;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bk{transform:rotateY(180deg);background:linear-gradient(160deg,#1d1d21,#0c0c0e);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
+.bk h4{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.bk .hrs b{display:block;font-size:clamp(42px,4.2vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ac);transition:color .6s}
+.bk .hrs span,.bk .ach span{color:var(--mut);font-size:14px}
+.bk .ach b{font-size:18px;font-weight:600}
+.bar{height:6px;border-radius:6px;background:#2a2a2e;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:background .6s}
+.bk .lnk{margin-top:auto;font-size:15px}
+.steam{display:flex;justify-content:center;margin-top:40px}.steam[hidden]{display:none}
+@media(max-width:1000px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.gg{gap:10px}.fr .nm b{font-size:18px}.bk{padding:16px;gap:10px}.bk h4{font-size:16px}}
+</style>
+<section class="games" id="hry"><div class="wrap">
+  <div class="ghd"><div class="rv"><span class="eyebrow">Hry</span><h2 class="h2">Co hraju.</h2><p class="lead">Najeď na kartičku (na mobilu ťukni) a uvidíš, kolik hodin a achievementů za ní je.</p></div><div class="tot rv"><b><span class="cnt" data-to="443">0</span>+ h</b><span>odehráno na Steamu a Epicu</span></div></div>
+  <div class="gg" id="gg"></div>
+  <div class="steam rv" id="steamWrap" hidden><a class="btn" id="steamBtn" href="#" target="_blank" rel="noopener">Můj Steam profil</a></div>
+</div></section>
+
+<style>
+.inv{padding:0 14px}
+.invc{position:relative;border-radius:32px;overflow:hidden;background:radial-gradient(80% 120% at 100% 0%,rgba(var(--acr),.35),transparent 60%),linear-gradient(160deg,#141417,#050506);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:clamp(40px,6vw,90px);transition:background .6s}
+.invc h2{font-size:clamp(52px,7vw,104px);font-weight:800;letter-spacing:-.05em}
+.big{min-height:64px;padding:0 44px;font-size:21px;margin-top:34px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--mut);font-size:15px}
+.meta b{color:var(--ink);font-weight:600}
+.shot{perspective:1400px}
+.frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5);transform:rotateY(-14deg) rotateX(6deg);transition:transform 1s var(--ease);background:#0b0b0e}
+.shot:hover .frame{transform:none}
+.bar3{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1b1b1f;border-bottom:1px solid #000}
+.bar3 i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar3 i:nth-child(2){background:#febc2e}.bar3 i:nth-child(3){background:#28c840}
+.bar3 span{margin-left:12px;font-size:12px;color:#8e8e93;background:#0e0e11;padding:3px 14px;border-radius:6px}
+.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(max-width:900px){.invc{grid-template-columns:minmax(0,1fr)}.frame{transform:rotateX(8deg)}}
+</style>
+<section class="inv" id="kviz"><div class="invc rv">
+  <div><span class="eyebrow">Novinka · Kvízový duel</span><h2>Myslíš, že mě porazíš?</h2><p class="lead">Stejné otázky, patnáct vteřin. Kdo odpoví správně a rychleji, bere víc bodů.</p>
+    <a class="btn big" href="kviz.html">Hrát <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
+    <div class="meta"><span><b>7</b> kategorií</span><span><b>96</b> otázek</span><span><b>2+</b> hráči</span></div></div>
+  <a class="shot" href="kviz.html" aria-label="Náhled Kvízového duelu"><div class="frame"><div class="bar3"><i></i><i></i><i></i><span>krombi25.cz/kviz</span></div><img src="foto/kviz-nahled.jpg" alt="Náhled hry: otázka s vlajkou a čtyři barevné odpovědi" loading="lazy"></div></a>
+</div></section>
+
+<style>
+.mus{padding:clamp(120px,14vw,200px) 0 clamp(80px,10vw,140px)}
+.age{text-align:center;padding-bottom:clamp(60px,8vw,110px)}
+.age .n{display:block;font-size:clamp(200px,36vw,480px);font-weight:800;letter-spacing:-.07em;line-height:.82;margin:20px 0 26px;background:linear-gradient(180deg,#fff 20%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.age p{color:var(--mut);font-size:clamp(19px,1.8vw,24px);font-weight:500;max-width:32ch;margin:0 auto}
+.age p b{color:var(--ink)}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st3>div{border-radius:26px;padding:clamp(28px,3.4vw,44px);text-align:center;transition:transform .5s var(--ease)}
+.st3>div:hover{transform:translateY(-6px) scale(1.02)}
+.st3 b{display:block;font-size:clamp(48px,6vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.st3 span{color:var(--mut);font-size:17px}
+.st3 em{display:inline-block;font-style:normal;margin-top:14px;font-size:13px;font-weight:600;color:var(--ac);background:rgba(var(--acr),.14);padding:6px 12px;border-radius:999px;transition:color .6s}
+@media(max-width:760px){.st3{grid-template-columns:minmax(0,1fr)}}
+.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;margin-top:clamp(80px,10vw,140px)}
+.vin{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#111 0 2px,#1b1b1d 2px 3px),#111;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06);animation:spin 6s linear infinite;animation-play-state:var(--ps2,running)}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.12) 14%,transparent 20% 60%,rgba(255,255,255,.08) 64%,transparent 70%)}
+.lab{position:absolute;inset:31%;border-radius:50%;overflow:hidden;border:6px solid #000}
+.lab img{width:100%;height:100%;object-fit:cover}
+.disc::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #333}
+.vin.fast .disc{animation-duration:1.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;right:-2%;top:-4%;width:38%;height:62%;transform-origin:85% 8%;transform:rotate(var(--ar,-18deg));transition:transform .8s var(--ease)}
+.vin.play .arm{--ar:6deg}
+.arm svg{width:100%;height:100%}
+.now{margin-top:26px;text-align:center;min-height:56px}
+.now small{display:block;color:var(--mut);font-size:14px}
+.now b{font-size:19px;font-weight:600}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-right:10px;vertical-align:-1px}
+.eq i{width:3px;background:var(--ac);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite;transition:background .6s}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}.eq i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.al{list-style:none;margin:22px 0 0;padding:0}
+.al li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 14px;border-radius:16px;cursor:pointer;transition:background .3s,transform .4s var(--ease)}
+.al li:hover,.al li.on{background:rgba(255,255,255,.07);transform:translateX(6px)}
+.al .k{color:var(--mut);font-size:15px;font-weight:600}
+.al b{display:block;font-size:18px;font-weight:600;line-height:1.25}
+.al span{color:var(--mut);font-size:15px}
+.al .eq{opacity:0;transition:opacity .3s}.al li:hover .eq,.al li.on .eq{opacity:1}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.vin{max-width:380px}}
+.songs{margin-top:clamp(80px,10vw,140px)}
+.sl{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.sl li{display:grid;grid-template-columns:28px 64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border-radius:18px;transition:background .3s,transform .4s var(--ease)}
+.sl li:hover{background:rgba(255,255,255,.07);transform:scale(1.02)}
+.sl .k{color:var(--mut);font-weight:600;font-size:15px}
+.sl .cv{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.sl li:hover .cv{transform:scale(1.12) rotate(-3deg);box-shadow:0 16px 30px -10px rgba(0,0,0,.8)}
+.sl .cv img{width:100%;height:100%;object-fit:cover}
+.sl .cv .eq{position:absolute;inset:0;margin:0;justify-content:center;align-items:center;height:auto;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s}
+.sl .cv .eq i{height:28%;max-height:22px;background:#fff}
+.sl li:hover .cv .eq{opacity:1}
+.sl b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl small{display:block;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl .c{text-align:right;font-size:14px;color:var(--mut);white-space:nowrap}
+.sl .c b{display:inline;font-size:20px;color:var(--ink);font-weight:700}
+@media(max-width:860px){.sl{grid-template-columns:minmax(0,1fr)}}
+.gen{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.gen span{font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;padding:14px 26px;border-radius:999px;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.gen span:hover{transform:translateY(-5px) rotate(-1deg);border-color:rgba(var(--acr),.6)}
+.gen span:first-child{background:var(--ac);border-color:transparent;transition:transform .4s var(--ease),background .6s}
+.src{color:#6e6e73;font-size:13px;margin-top:40px}
+</style>
+<section class="mus" id="hudba"><div class="wrap">
+  <div class="age"><span class="eyebrow rv">Hudba · Spotify Wrapped 2026</span><h2 class="h2 rv">Můj posluchačský věk.</h2><span class="n cnt rv" data-to="26">0</span><p class="rv">Nejvíc mě bavila hudba z <b>pozdních 10. let</b>. Mixuju hity s retro stálicemi.</p></div>
+  <div class="st3">
+    <div class="glass rv"><b class="cnt" data-to="31961">0</b><span>minut poslechu</span><br><em>Top 10 % posluchačů</em></div>
+    <div class="glass rv" style="transition-delay:.1s"><b class="cnt" data-to="1934">0</b><span>různých skladeb</span></div>
+    <div class="glass rv" style="transition-delay:.2s"><b class="cnt" data-to="402">0</b><span>žánrů</span></div>
+  </div>
+  <div class="player">
+    <div class="rv"><div class="vin" id="vin"><div class="disc"><div class="lab"><img src="foto/alba.jpg" alt="Obaly mých top alb" loading="lazy"></div></div>
+      <div class="arm" aria-hidden="true"><svg viewBox="0 0 100 160"><circle cx="85" cy="12" r="11" fill="#2a2a2e" stroke="#444"/><circle cx="85" cy="12" r="4" fill="#777"/><path d="M85 12 L70 120 L50 150" stroke="#c7c7cc" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="38" y="140" width="22" height="14" rx="3" transform="rotate(30 49 147)" fill="#e5e5ea"/></svg></div></div>
+      <div class="now" id="now"><small>Najeď na album</small><b>Top alba roku</b></div></div>
+    <div class="rv"><span class="eyebrow">Top alba</span><h2 class="h2" style="font-size:clamp(36px,4.4vw,60px)">Alba, která točím.</h2>
+      <ol class="al" id="al"></ol></div>
+  </div>
+  <div class="songs"><span class="eyebrow rv">Top skladby</span><h2 class="h2 rv" style="font-size:clamp(36px,4.4vw,60px)">Nejhranější skladby.</h2><ol class="sl" id="sl"></ol></div>
+  <div class="songs"><span class="eyebrow rv">Top žánry</span><h2 class="h2 rv" style="font-size:clamp(36px,4.4vw,60px)">Co mi hraje v uších.</h2><div class="gen rv" id="gen"></div>
+  <p class="src">Data ze Spotify Wrapped 2026.</p></div>
+</div></section>
+
+<style>
+.foto{padding:clamp(110px,13vw,190px) 0 clamp(60px,8vw,100px)}
+.fhd{text-align:center;margin-bottom:clamp(50px,6vw,80px)}
+.fhd .lead{margin-left:auto;margin-right:auto}
+.fwide{position:relative;overflow:hidden;height:min(78vh,760px);margin:0 14px;border-radius:28px;background:#111;cursor:zoom-in}
+.fwide img{width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--fy,-8%),0);will-change:transform}
+.fwide figcaption,.fgr figcaption{position:absolute;left:22px;bottom:18px;font-size:15px;font-weight:600;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.fgr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
+.fgr figure{margin:0;position:relative;overflow:hidden;border-radius:24px;background:#111;cursor:zoom-in}
+.fgr img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease),filter .6s}
+.fgr figure.in img{transform:scale(1)}
+.fgr figure:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.fa{grid-column:span 7;aspect-ratio:3/2}.fb{grid-column:span 5;grid-row:span 2}.fc2{grid-column:span 7;aspect-ratio:3/2}
+.fd{grid-column:span 6;aspect-ratio:1}.fe{grid-column:span 6;aspect-ratio:1}.ff{grid-column:span 12;aspect-ratio:16/9}
+@media(max-width:760px){.fgr{grid-template-columns:minmax(0,1fr)}.fa,.fb,.fc2,.fd,.fe,.ff{grid-column:auto;grid-row:auto;aspect-ratio:4/5}.fa,.ff{aspect-ratio:3/2}.fwide{height:60vh}}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+#lb.open{opacity:1;pointer-events:auto}
+#lb img{max-width:92vw;max-height:84vh;border-radius:10px;transform:scale(.96);transition:transform .5s var(--ease)}
+#lb.open img{transform:none}
+#lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;backdrop-filter:blur(10px)}
+#lb button:hover{background:rgba(255,255,255,.2)}
+#lbX{top:22px;right:22px}#lbP{left:22px;top:50%;margin-top:-26px}#lbN{right:22px;top:50%;margin-top:-26px}
+#lbC{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#d2d2d7;font-size:15px}
+</style>
+<section class="foto" id="foto">
+  <div class="wrap fhd rv"><span class="eyebrow">Fotografie</span><h2 class="h2">Zima v černobílé.</h2><p class="lead">Mrazivé ráno v lese. Jinovatka, mlha a stromy, které míří do nebe.</p></div>
+  <figure class="fwide rv" data-lb="0"><img id="fImg" src="foto/f-borovice.jpg" alt="Siluety borovic v mlze" loading="lazy"><figcaption>Borovice v mlze</figcaption></figure>
+  <div class="wrap fgr" style="max-width:1440px">
+    <figure class="fa rv" data-lb="1"><img src="foto/f-cesta.jpg" alt="Cesta přes zamrzlou louku mezi stromy" loading="lazy"><figcaption>Cesta</figcaption></figure>
+    <figure class="fb rv" data-lb="2" style="transition-delay:.1s"><img src="foto/f-les.jpg" alt="Vysoké borovice na okraji lesa" loading="lazy"><figcaption>Okraj lesa</figcaption></figure>
+    <figure class="fc2 rv" data-lb="3"><img src="foto/f-koruna.jpg" alt="Koruna stromu pokrytá jinovatkou" loading="lazy" style="object-position:50% 40%"><figcaption>Jinovatka</figcaption></figure>
+    <figure class="fd rv" data-lb="4"><img src="foto/f-kmen.jpg" alt="Pohled vzhůru kmenem zamrzlé borovice" loading="lazy"><figcaption>Pohled vzhůru</figcaption></figure>
+    <figure class="fe rv" data-lb="5" style="transition-delay:.1s"><img src="foto/f-modriny.jpg" alt="Kmeny modřínů z žabí perspektivy" loading="lazy" style="object-position:40% 50%"><figcaption>Modříny</figcaption></figure>
+  </div>
+  <p class="wrap" style="color:#6e6e73;font-size:13px;margin-top:22px;text-align:center">Foto: Krombi25 · klikni na fotku pro zvětšení</p>
+</section>
+<div id="lb" role="dialog" aria-label="Fotografie" aria-hidden="true"><img id="lbI" alt=""><button id="lbX" aria-label="Zavřít">✕</button><button id="lbP" aria-label="Předchozí">‹</button><button id="lbN" aria-label="Další">›</button><div id="lbC"></div></div>
+
+<style>
+.srv{padding:clamp(110px,13vw,190px) 0}
+.shd{text-align:center;margin-bottom:56px}
+.shd .lead{margin-left:auto;margin-right:auto}
+.shero{border-radius:28px;overflow:hidden;aspect-ratio:21/10;position:relative;background:#111}
+.shero img{width:100%;height:118%;object-fit:cover;transform:translate3d(0,var(--sy,-6%),0);will-change:transform}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.sg figure{margin:0;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#111}
+.sg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sg figure:hover img{transform:scale(1.08)}
+.sg figcaption{position:absolute;left:14px;bottom:12px;font-size:14px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.join{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.ipc{border-radius:28px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:20px;justify-content:center}
+.ipc small{color:var(--mut);font-size:15px;font-weight:500}
+.ip{font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
+.ipr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;font-weight:500}
+.st i{width:9px;height:9px;border-radius:50%;background:#636366}
+.st.on i{background:#30d158;box-shadow:0 0 0 5px rgba(48,209,88,.2)}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes span{font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+.skc{border-radius:28px;position:relative;overflow:hidden;min-height:340px;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 40%,rgba(var(--acr),.25),transparent 70%),#0d0d10;transition:background .6s}
+#sv{width:100%;height:100%;position:absolute;inset:0;cursor:grab}
+#skinImg{height:78%;image-rendering:pixelated;display:none}
+.skc small{position:absolute;left:22px;bottom:18px;color:var(--mut);font-size:14px;font-weight:500}
+@media(max-width:900px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.join{grid-template-columns:minmax(0,1fr)}.shero{aspect-ratio:16/10}}
+</style>
+<section class="srv" id="server"><div class="wrap">
+  <div class="shd rv"><span class="eyebrow">Minecraft server</span><h2 class="h2">KrombiMC.</h2><p class="lead">Vlastní Java server s lobby, duely a minihrami. Postavený blok po bloku.</p></div>
+  <div class="shero rv"><img id="sImg" src="foto/mc-spawn.jpg" alt="Spawn serveru KrombiMC s obřími sochami a nápisem KrombiMC" loading="lazy"></div>
+  <div class="sg">
+    <figure class="rv"><img src="foto/mc-fontana.jpg" alt="Fontána v lobby" loading="lazy"><figcaption>Lobby při západu slunce</figcaption></figure>
+    <figure class="rv" style="transition-delay:.08s"><img src="foto/mc-bridge.jpg" alt="Vstup do minihry Bridge" loading="lazy"><figcaption>Bridge duel</figcaption></figure>
+    <figure class="rv" style="transition-delay:.16s"><img src="foto/mc-den.jpg" alt="Spawn KrombiMC ve dne" loading="lazy"><figcaption>Spawn</figcaption></figure>
+    <figure class="rv" style="transition-delay:.24s"><img src="foto/mc-tnt.jpg" alt="Výbuch TNT" loading="lazy"><figcaption>Když se něco pokazí</figcaption></figure>
+  </div>
+  <div class="join">
+    <div class="ipc glass rv"><small>Adresa serveru · Java Edition</small><div class="ip" id="ip">Krombik25.aternos.me</div>
+      <div class="ipr"><button class="btn" id="copyIp" type="button">Kopírovat IP</button><span class="st" id="st"><i></i><span>Zjišťuji stav…</span></span></div>
+      <div class="modes"><span>Duely</span><span>Bridge</span><span>Egg Wars</span><span>Towers</span><span>Gun duel</span></div></div>
+    <div class="skc glass rv"><canvas id="sv" aria-label="3D Minecraft skin Krombi25, dá se otáčet"></canvas><img id="skinImg" alt="Minecraft skin Krombi25"><small>Můj skin · chyť a otoč</small></div>
+  </div>
+</div></section>
+
+<style>
+.yt{padding:clamp(90px,11vw,160px) 20px;text-align:center;border-top:1px solid var(--line)}
+.yt h2{font-size:clamp(40px,5.4vw,72px);font-weight:800;letter-spacing:-.04em}
+.yt .lead{margin:16px auto 32px}
+.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.ig:hover{box-shadow:0 10px 40px -10px rgba(220,39,67,.7)}
+footer{background:#0d0d0f;color:#86868b;font-size:13px;padding:40px 0 34px}
+footer .wrap{display:grid;gap:22px}
+.fl{display:flex;flex-wrap:wrap;gap:10px 26px;padding-bottom:22px;border-bottom:1px solid #2a2a2e}
+.fl a:hover{color:#f5f5f7}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+#gem{background:none;border:0;color:#86868b;opacity:.25;cursor:pointer;padding:4px 6px;font-size:12px;transition:opacity .3s}#gem:hover{opacity:.8}
+#eggs{transition:opacity .6s}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% calc(100% + 90px);z-index:80;display:flex;gap:14px;align-items:center;padding:14px 22px 14px 14px;border-radius:20px;transition:translate .7s var(--ease),visibility 0s .7s;visibility:hidden;max-width:calc(100vw - 32px)}
+#toast.show{translate:-50% 0;visibility:visible;transition:translate .7s var(--ease)}
+#toast i{width:40px;height:40px;flex:none;border-radius:12px;background:var(--ac);display:grid;place-items:center;font-style:normal;transition:background .6s}
+#toast small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+#toast b{font-size:15px;font-weight:600}
+.shake{animation:sh .5s}
+@keyframes sh{20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+body.party{animation:hue 1.2s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+</style>
+<section class="yt rv"><h2>Sleduj, co dělám.</h2><p class="lead">Nová videa, buildy, fotky a výzvy.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn big ytL" href="#" target="_blank" rel="noopener" style="margin-top:0">YouTube</a><a class="btn big ig" href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener" style="margin-top:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></div><p style="color:var(--mut);margin-top:18px">@67_dominik_7</p></section>
+<footer><div class="wrap">
+  <nav class="fl" aria-label="Odkazy v patičce"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <div class="fb"><span>© 2026 Krombi25. Vyrobeno v Česku.</span><span id="eggs" style="opacity:0">Easter eggy 0/5</span><span>krombi25.cz <button id="gem" type="button" aria-label="Diamant">◆</button></span></div>
+</div></footer>
+<div id="toast" class="glass" role="status" aria-live="polite"><i>◆</i><div><small id="tS">Easter egg</small><b id="tB"></b></div></div>
+
+<script src="https://unpkg.com/skinview3d@3.1.0/bundles/skinview3d.bundle.js"></script>
 <script>
 {
-const D='#16161c';
-const IC={
-block:`<path d="M50 14 86 32 50 50 14 32z" fill="#6ee06e"/><path d="M14 32 50 50v38L14 70z" fill="#9a6538"/><path d="M86 32 50 50v38l36-18z" fill="#744a28"/><path d="M14 32 50 50 86 32v9L50 59 14 41z" fill="#4cb84c"/><path d="M24 52v6M34 62v6M62 60v6M74 52v6" stroke="#5a3a1e" stroke-width="4"/>`,
-pick:`<path d="M28 82 66 40" stroke="#9a6538" stroke-width="10" stroke-linecap="round"/><path d="M30 26c20-12 44-8 54 10l-8 6c-8-10-22-14-38-8z" fill="#7fe8ff"/><path d="M58 22c10 0 20 6 26 14" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`,
-gem:`<path d="M30 24h40l16 20-36 42-36-42z" fill="#5ee7ff"/><path d="M30 24l10 20h20l10-20M14 44h72M40 44l10 42 10-42" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>`,
-portal:`<rect x="24" y="10" width="52" height="80" rx="4" fill="#24133a"/><rect x="32" y="18" width="36" height="64" fill="#b45cff"/><path d="M42 30c12-6 22 6 12 14s-18 12-8 22c6 6 14 2 14-4" stroke="#f0dcff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-disc:`<circle cx="50" cy="50" r="38" fill="${D}"/><circle cx="50" cy="50" r="28" fill="none" stroke="#3a3a46" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="none" stroke="#3a3a46" stroke-width="2"/><circle cx="50" cy="50" r="11" fill="#ff3d6e"/><circle cx="50" cy="50" r="3" fill="#fff"/><path d="M30 26a34 34 0 0 1 22-10" stroke="#fff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>`,
-eye:`<circle cx="50" cy="50" r="34" fill="#1f8a70"/><ellipse cx="50" cy="50" rx="24" ry="13" fill="#c6f7df"/><circle cx="50" cy="50" r="10" fill="#0b3a2d"/><circle cx="46" cy="46" r="3.5" fill="#fff"/>`,
-book:`<path d="M50 28c-10-8-26-8-36-4v54c10-4 26-4 36 4 10-8 26-8 36-4V24c-10-4-26-4-36 4z" fill="#fff"/><path d="M50 28v54" stroke="#cfcfdc" stroke-width="3"/><path d="M22 38h20M22 48h20M22 58h14M58 38h20M58 48h20M58 58h14" stroke="#cfcfdc" stroke-width="3" stroke-linecap="round"/>`,
-stack:`<rect x="16" y="54" width="32" height="32" rx="5" fill="#ffd2a6"/><rect x="52" y="54" width="32" height="32" rx="5" fill="#fff"/><rect x="34" y="16" width="32" height="32" rx="5" fill="#fff"/><text x="50" y="40" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="${D}">64</text>`,
-crown:`<path d="M16 72 20 30l17 18 13-26 13 26 17-18 4 42z" fill="#fff"/><rect x="16" y="72" width="68" height="11" rx="3" fill="${D}"/><circle cx="50" cy="56" r="6" fill="#ff3d6e"/>`,
-coin:`<circle cx="50" cy="50" r="36" fill="#fff"/><circle cx="50" cy="50" r="27" fill="none" stroke="#e0b800" stroke-width="5"/><path d="M50 32 65 41v18L50 68 35 59V41z" fill="#e0b800"/>`,
-code:`<rect x="10" y="18" width="80" height="64" rx="10" fill="${D}"/><circle cx="21" cy="28" r="3" fill="#ff3d6e"/><circle cx="31" cy="28" r="3" fill="#ffe14d"/><path d="M38 44 28 56l10 12M62 44l10 12-10 12M55 40l-10 32" stroke="#3db8ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-cal:`<rect x="16" y="22" width="68" height="62" rx="9" fill="#fff"/><path d="M16 31a9 9 0 0 1 9-9h50a9 9 0 0 1 9 9v9H16z" fill="${D}"/><path d="M33 16v12M67 16v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g fill="#cfcfdc"><rect x="26" y="48" width="11" height="10" rx="2"/><rect x="44" y="48" width="11" height="10" rx="2"/><rect x="62" y="48" width="11" height="10" rx="2"/><rect x="26" y="64" width="11" height="10" rx="2"/><rect x="62" y="64" width="11" height="10" rx="2"/></g><rect x="44" y="64" width="11" height="10" rx="2" fill="#ff3d6e"/>`,
-pad:`<path d="M28 32h44c13 0 19 11 21 26s-2 24-11 24c-7 0-11-7-15-13H33c-4 6-8 13-15 13-9 0-13-9-11-24s8-26 21-26z" fill="#fff"/><path d="M30 46v16M22 54h16" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cx="67" cy="48" r="5" fill="#ff3d6e"/><circle cx="76" cy="57" r="5" fill="#3db8ff"/><circle cx="58" cy="57" r="5" fill="#ffe14d"/>`,
-target:`<circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="50" r="6" fill="#fff"/><path d="M50 10v20M50 70v20M10 50h20M70 50h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
-sword:`<path d="M76 12 86 16 48 60 40 52z" fill="#eef3f8"/><path d="M76 12 86 16 63 42z" fill="#c9d4e0"/><path d="M30 50l20 20" stroke="#ffe14d" stroke-width="8" stroke-linecap="round"/><path d="M38 62 20 80" stroke="#9a6538" stroke-width="9" stroke-linecap="round"/>`,
-city:`<g fill="#fff"><rect x="10" y="50" width="18" height="38" rx="2"/><rect x="30" y="30" width="18" height="58" rx="2"/><rect x="50" y="16" width="20" height="72" rx="2"/><rect x="72" y="42" width="18" height="46" rx="2"/></g><g fill="${D}"><rect x="35" y="38" width="8" height="6"/><rect x="35" y="52" width="8" height="6"/><rect x="56" y="26" width="8" height="6"/><rect x="56" y="40" width="8" height="6"/><rect x="56" y="54" width="8" height="6"/><rect x="77" y="52" width="8" height="6"/><rect x="15" y="60" width="8" height="6"/></g>`,
-bricks:`<g stroke="${D}" stroke-width="3"><rect x="18" y="62" width="21" height="21" fill="#3db8ff"/><rect x="39" y="62" width="21" height="21" fill="#3db8ff"/><rect x="60" y="62" width="21" height="21" fill="#3db8ff"/><rect x="39" y="41" width="21" height="21" fill="#3db8ff"/><rect x="50" y="10" width="21" height="21" fill="#fff"/><rect x="71" y="10" width="21" height="21" fill="#fff"/><rect x="71" y="31" width="21" height="21" fill="#fff"/></g>`,
-globe:`<circle cx="50" cy="50" r="36" fill="#3db8ff"/><path d="M28 28c8 4 6 12 14 14s4 12-2 16 2 14 2 18M64 18c-4 8 6 10 4 18s10 6 16 4M58 64c6-2 10 4 18 2" fill="none" stroke="#6ee06e" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>`,
-mountain:`<path d="M6 86 38 28l16 26 10-14 30 46z" fill="#fff"/><path d="M38 28 28 46l8 4 6-6 6 4z" fill="#cfe6ff"/><path d="M6 86 38 28l6 58z" fill="#000" opacity=".12"/>`,
-wave:`<path d="M6 58c10-10 20-10 30 0s18 10 28 0 20-10 30 0v30H6z" fill="#fff"/><path d="M6 40c10-10 20-10 30 0s18 10 28 0 20-10 30 0" stroke="#fff" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>`,
-pin:`<path d="M50 90S20 60 20 40a30 30 0 0 1 60 0c0 20-30 50-30 50z" fill="#fff"/><circle cx="50" cy="40" r="11" fill="${D}"/>`,
-tower:`<rect x="38" y="32" width="24" height="56" fill="#fff"/><path d="M34 32 50 8 66 32z" fill="${D}"/><circle cx="50" cy="48" r="9" fill="${D}"/><path d="M50 43v5h4" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="44" y="66" width="12" height="22" rx="6" fill="#cfcfdc"/>`,
-spider:`<path d="M38 46 18 30M37 53 12 50M38 60 18 72M41 66 28 86M62 46l20-16M63 53l25-3M62 60l20 12M59 66l13 20" stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="56" r="15" fill="${D}"/><circle cx="50" cy="36" r="9" fill="${D}"/><circle cx="46" cy="34" r="2.5" fill="#ff3d6e"/><circle cx="54" cy="34" r="2.5" fill="#ff3d6e"/>`,
-planet:`<circle cx="50" cy="50" r="22" fill="#fff"/><path d="M38 42c8-4 20-2 28 4" stroke="#ffd2a6" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="42" ry="12" fill="none" stroke="${D}" stroke-width="5" transform="rotate(-20 50 50)"/>`,
-leaf:`<path d="M18 82C18 40 46 16 86 16c0 42-26 66-68 66z" fill="#6ee06e"/><path d="M20 80 66 34" stroke="#2e8b3e" stroke-width="5" stroke-linecap="round"/>`,
-palette:`<path d="M50 12c24 0 40 15 40 34 0 12-10 15-19 12-8-2-12 6-6 12s0 18-15 18C28 88 10 72 10 50s17-38 40-38z" fill="#fff"/><circle cx="32" cy="38" r="7" fill="#ff3d6e"/><circle cx="52" cy="28" r="7" fill="#3db8ff"/><circle cx="70" cy="38" r="7" fill="#ffe14d"/><circle cx="28" cy="60" r="7" fill="#6ee06e"/>`,
-calc:`<rect x="20" y="12" width="60" height="76" rx="10" fill="#fff"/><rect x="28" y="20" width="44" height="18" rx="4" fill="${D}"/><g fill="#cfcfdc"><rect x="28" y="46" width="12" height="11" rx="2"/><rect x="44" y="46" width="12" height="11" rx="2"/><rect x="28" y="63" width="12" height="11" rx="2"/><rect x="44" y="63" width="12" height="11" rx="2"/></g><rect x="60" y="46" width="12" height="28" rx="2" fill="#ff3d6e"/>`,
-chip:`<rect x="24" y="24" width="52" height="52" rx="7" fill="${D}"/><rect x="37" y="37" width="26" height="26" rx="4" fill="#3db8ff"/><path d="M36 12v12M50 12v12M64 12v12M36 76v12M50 76v12M64 76v12M12 36h12M12 50h12M12 64h12M76 36h12M76 50h12M76 64h12" stroke="${D}" stroke-width="5"/>`,
-bolt:`<path d="M58 6 20 56h26l-8 38 40-54H52z" fill="#fff"/>`,
-watch:`<circle cx="50" cy="56" r="32" fill="#fff"/><rect x="42" y="10" width="16" height="10" rx="3" fill="#fff"/><path d="M50 56V36M50 56l13 9" stroke="${D}" stroke-width="6" stroke-linecap="round"/><path d="M74 26l6-6" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
-bone:`<path d="M32 36 68 72" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="24" cy="34" r="9" fill="#fff"/><circle cx="34" cy="24" r="9" fill="#fff"/><circle cx="66" cy="78" r="9" fill="#fff"/><circle cx="76" cy="68" r="9" fill="#fff"/>`,
-ball:`<circle cx="50" cy="50" r="36" fill="#fff"/><path d="M50 36l13 10-5 15H42l-5-15z" fill="${D}"/><path d="M50 14v22M63 46l21-6M58 61l12 18M42 61 30 79M37 46l-21-6" stroke="${D}" stroke-width="3"/>`,
-phone:`<rect x="28" y="8" width="44" height="84" rx="10" fill="${D}"/><rect x="32" y="16" width="36" height="66" rx="4" fill="#fff"/><g fill="#3db8ff"><rect x="37" y="24" width="11" height="11" rx="3"/><rect x="52" y="24" width="11" height="11" rx="3" fill="#ff3d6e"/><rect x="37" y="40" width="11" height="11" rx="3" fill="#ffe14d"/><rect x="52" y="40" width="11" height="11" rx="3" fill="#ff8a3d"/></g>`,
-plug:`<path d="M38 12v18M62 12v18" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="M24 30h52v16c0 14-11 24-26 24S24 60 24 46z" fill="${D}"/><path d="M50 70v20" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="M48 38l-6 10h8l-4 10" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linejoin="round"/>`,
-battery:`<rect x="14" y="30" width="64" height="40" rx="7" fill="${D}"/><rect x="78" y="42" width="8" height="16" rx="2" fill="${D}"/><rect x="21" y="37" width="30" height="26" rx="3" fill="#6ee06e"/><path d="M64 44v12M58 50h12" stroke="#fff" stroke-width="4"/>`,
-bulb:`<path d="M50 10c-16 0-28 12-28 27 0 10 5 16 11 22 3 3 5 7 5 11h24c0-4 2-8 5-11 6-6 11-12 11-22 0-15-12-27-28-27z" fill="#fff"/><rect x="38" y="74" width="24" height="7" rx="3" fill="${D}"/><rect x="41" y="84" width="18" height="6" rx="3" fill="${D}"/><path d="M42 54l8-12 8 12" stroke="#ff8a3d" stroke-width="4" fill="none" stroke-linejoin="round"/>`,
-meter:`<rect x="14" y="18" width="72" height="64" rx="10" fill="${D}"/><path d="M26 60a24 24 0 0 1 48 0" stroke="#fff" stroke-width="4" fill="none"/><path d="M50 60 62 40" stroke="#ff3d6e" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="60" r="5" fill="#fff"/><text x="50" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Rubik,sans-serif">V</text>`,
-cap:`<path d="M8 50h32M60 50h32" stroke="${D}" stroke-width="6" stroke-linecap="round"/><rect x="37" y="20" width="8" height="60" rx="2" fill="${D}"/><rect x="55" y="20" width="8" height="60" rx="2" fill="${D}"/>`,
-coil:`<path d="M10 68c8-34 22-34 22 0s14 34 22 0 14-34 22 0" stroke="#b5561f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M10 68c8-34 22-34 22 0s14 34 22 0 14-34 22 0" stroke="#ffb27a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-dbolt:`<path d="M58 6 20 56h26l-8 38 40-54H52z" fill="${D}"/>`,
-gpu:`<rect x="6" y="26" width="88" height="42" rx="6" fill="${D}"/><circle cx="32" cy="47" r="15" fill="#2b2b36"/><circle cx="68" cy="47" r="15" fill="#2b2b36"/><path d="M32 34v26M19 47h26M68 34v26M55 47h26" stroke="#fff" stroke-width="3" opacity=".6"/><rect x="16" y="68" width="44" height="7" fill="#e0b800"/>`,
-ram:`<rect x="6" y="32" width="88" height="28" rx="3" fill="#1f7a4d"/><g fill="${D}"><rect x="12" y="38" width="13" height="15"/><rect x="29" y="38" width="13" height="15"/><rect x="58" y="38" width="13" height="15"/><rect x="75" y="38" width="13" height="15"/></g><rect x="8" y="60" width="84" height="7" fill="#e0b800"/><rect x="47" y="60" width="5" height="7" fill="#1f7a4d"/>`,
-fan:`<circle cx="50" cy="50" r="38" fill="${D}"/><g fill="#fff"><path d="M50 50c-4-14 0-26 12-28-2 12-6 20-12 28z"/><path d="M50 50c14-4 26 0 28 12-12-2-20-6-28-12z"/><path d="M50 50c4 14 0 26-12 28 2-12 6-20 12-28z"/><path d="M50 50c-14 4-26 0-28-12 12 2 20 6 28 12z"/></g><circle cx="50" cy="50" r="6" fill="#ff3d6e"/>`,
-monitor:`<rect x="8" y="14" width="84" height="54" rx="6" fill="${D}"/><rect x="14" y="20" width="72" height="42" rx="3" fill="#3db8ff"/><path d="M14 50 34 36l14 10 14-14 24 18v12H14z" fill="#6ee06e"/><path d="M42 68h16l4 12H38z" fill="${D}"/><rect x="28" y="80" width="44" height="6" rx="3" fill="${D}"/>`,
-ssd:`<rect x="8" y="32" width="84" height="34" rx="5" fill="${D}"/><rect x="15" y="39" width="32" height="20" rx="2" fill="#3a3a46"/><rect x="52" y="39" width="16" height="20" rx="2" fill="#3a3a46"/><path d="M83 38v22" stroke="#e0b800" stroke-width="5" stroke-dasharray="2 2"/>`,
-usb:`<path d="M50 14v66" stroke="${D}" stroke-width="5"/><path d="M50 6 41 20h18z" fill="${D}"/><circle cx="50" cy="84" r="8" fill="${D}"/><path d="M50 54 30 40v-8M50 62l20-14v-8" stroke="${D}" stroke-width="5" fill="none"/><circle cx="30" cy="29" r="5" fill="${D}"/><rect x="65" y="30" width="10" height="10" fill="${D}"/>`,
-os:`<rect x="12" y="16" width="76" height="64" rx="8" fill="#fff"/><path d="M12 24a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v8H12z" fill="${D}"/><circle cx="22" cy="24" r="3" fill="#ff3d6e"/><circle cx="31" cy="24" r="3" fill="#ffe14d"/><path d="M24 46h30M24 56h44M24 66h22" stroke="#cfcfdc" stroke-width="5" stroke-linecap="round"/>`,
-trophy:`<path d="M30 14h40v22c0 14-9 24-20 24S30 50 30 36z" fill="${D}"/><path d="M30 22H16c0 14 6 20 16 20M70 22h14c0 14-6 20-16 20" stroke="${D}" stroke-width="6" fill="none"/><rect x="44" y="58" width="12" height="14" fill="${D}"/><rect x="30" y="72" width="40" height="12" rx="3" fill="${D}"/>`
-};
-const FL={
-cz:'<rect width="90" height="30" fill="#fff"/><rect y="30" width="90" height="30" fill="#d7141a"/><path d="M0 0 45 30 0 60z" fill="#11457e"/>',
-de:'<rect width="90" height="20" fill="#000"/><rect y="20" width="90" height="20" fill="#dd0000"/><rect y="40" width="90" height="20" fill="#ffce00"/>',
-fr:'<rect width="30" height="60" fill="#0055a4"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ef4135"/>',
-it:'<rect width="30" height="60" fill="#009246"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ce2b37"/>',
-jp:'<rect width="90" height="60" fill="#fff"/><circle cx="45" cy="30" r="18" fill="#bc002d"/>',
-ua:'<rect width="90" height="30" fill="#0057b7"/><rect y="30" width="90" height="30" fill="#ffd700"/>',
-pl:'<rect width="90" height="30" fill="#fff"/><rect y="30" width="90" height="30" fill="#dc143c"/>',
-at:'<rect width="90" height="60" fill="#c8102e"/><rect y="20" width="90" height="20" fill="#fff"/>',
-se:'<rect width="90" height="60" fill="#006aa7"/><rect x="25" width="11" height="60" fill="#fecc00"/><rect y="24.5" width="90" height="11" fill="#fecc00"/>',
-fi:'<rect width="90" height="60" fill="#fff"/><rect x="25" width="13" height="60" fill="#002f6c"/><rect y="23.5" width="90" height="13" fill="#002f6c"/>',
-no:'<rect width="90" height="60" fill="#ba0c2f"/><rect x="23" width="16" height="60" fill="#fff"/><rect y="22" width="90" height="16" fill="#fff"/><rect x="27" width="8" height="60" fill="#00205b"/><rect y="26" width="90" height="8" fill="#00205b"/>',
-dk:'<rect width="90" height="60" fill="#c8102e"/><rect x="25" width="10" height="60" fill="#fff"/><rect y="25" width="90" height="10" fill="#fff"/>',
-ch:'<rect width="90" height="60" fill="#da291c"/><rect x="39" y="12" width="12" height="36" fill="#fff"/><rect x="27" y="24" width="36" height="12" fill="#fff"/>',
-nl:'<rect width="90" height="20" fill="#ae1c28"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#21468b"/>',
-ru:'<rect width="90" height="20" fill="#fff"/><rect y="20" width="90" height="20" fill="#0039a6"/><rect y="40" width="90" height="20" fill="#d52b1e"/>',
-hu:'<rect width="90" height="20" fill="#ce2939"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#477050"/>',
-ee:'<rect width="90" height="20" fill="#0072ce"/><rect y="20" width="90" height="20" fill="#000"/><rect y="40" width="90" height="20" fill="#fff"/>',
-ie:'<rect width="30" height="60" fill="#169b62"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ff883e"/>',
-be:'<rect width="30" height="60" fill="#000"/><rect x="30" width="30" height="60" fill="#fdda24"/><rect x="60" width="30" height="60" fill="#ef3340"/>'
-};
-const Q=[
-["m","Kolik bloků obsidiánu stačí na portál do Netheru, když vynecháš rohy?","10","8","12","14","portal"],
-["m","Co padne z Creepera, kterého zabije šíp od Skeletona?","Hudební disk","Diamant","TNT","Ender perla","disc"],
-["m","Kolik železných bloků potřebuješ na stavbu železného golema?","4","3","5","2","block"],
-["m","Jaký nejslabší krumpáč vytěží diamantovou rudu?","Železný","Kamenný","Zlatý","Dřevěný","pick"],
-["m","Z čeho vyrobíš Eye of Ender?","Ender perla a blaze prášek","Ender perla a redstone","Oko pavouka a zlato","Blaze tyč a obsidián","eye"],
-["m","Který blok udělá z vesničana knihovníka?","Řečnický pult","Knihovna","Kartografický stůl","Varný stojan","book"],
-["m","Kolik kusů většiny bloků se vejde do jednoho slotu?","64","99","100","32","stack"],
-["m","Ve kterém biomu se objevuje Warden?","Deep Dark","Nether","End","Lush Caves","block"],
-["m","Který boss čeká hráče v Endu?","Ender Dragon","Wither","Warden","Elder Guardian","crown"],
-["m","Jak se jmenuje měna v Robloxu?","Robux","V-Bucks","Coins","Gems","coin"],
-["m","V jakém jazyce se programuje v Roblox Studiu?","Luau","Python","C#","JavaScript","code"],
-["m","Ve kterém roce vyšel Roblox?","2006","2004","2009","2012","cal"],
-["m","Z jakého materiálu je nejlepší brnění a meče v Minecraftu?","Netherit","Diamant","Smaragd","Železo","gem"],
-["h","Kolik hráčů má jeden tým ve Valorantu?","5","4","6","3","target"],
-["h","Jak se jmenuje hlavní hrdina série The Legend of Zelda?","Link","Zelda","Ganon","Navi","sword"],
-["h","Ve které hře najdeš slavnou mapu Dust II?","Counter-Strike","Valorant","Call of Duty","Overwatch","target"],
-["h","Která firma vyrábí PlayStation?","Sony","Microsoft","Nintendo","Samsung","pad"],
-["h","Která firma udělala Fortnite?","Epic Games","Valve","Riot Games","Mojang","pad"],
-["h","Jak se jmenuje Mariův bratr?","Luigi","Wario","Toad","Yoshi","pad"],
-["h","Ve kterém městě se odehrává GTA V?","Los Santos","Vice City","Liberty City","San Fierro","city"],
-["h","Jakou barvu má duch Blinky v Pac-Manovi?","Červenou","Růžovou","Modrou","Oranžovou","pad"],
-["h","Ze které země pochází Tetris?","SSSR (Rusko)","Japonsko","USA","Finsko","bricks"],
-["h","Které české studio vytvořilo první Mafii?","Illusion Softworks","Warhorse Studios","Bohemia Interactive","Amanita Design","city"],
-["h","Jak se jmenuje česká hra o Jindřichovi ze Skalice?","Kingdom Come: Deliverance","Mafia","Arma","Machinarium","sword"],
-["h","Jak se jmenuje herní obchod od firmy Valve?","Steam","Epic Games Store","GOG","Origin","pad"],
-["h","Kolik hráčů nastoupí do jednoho klasického zápasu Fortnite Battle Royale?","100","50","64","150","target"],
-["h","Které studio vytvořilo Minecraft?","Mojang","Valve","Ubisoft","Blizzard","block"],
-["p","Jak se česky řekne CPU?","Procesor","Grafická karta","Operační paměť","Pevný disk","chip"],
-["p","Která součástka v PC počítá grafiku ve hrách?","Grafická karta","Zdroj","Síťová karta","Zvuková karta","gpu"],
-["p","Co znamená zkratka RAM?","Random Access Memory","Rapid Action Module","Read And Memory","Real Audio Mode","ram"],
-["p","Do které součástky se zapojují všechny ostatní?","Základní deska","Procesor","Skříň","Zdroj","chip"],
-["p","Která součástka dodává do PC elektřinu?","Zdroj","Základní deska","Chladič","Baterie BIOSu","plug"],
-["p","Který z těchto disků je nejrychlejší?","NVMe SSD","Pevný disk HDD","DVD","Disketa","ssd"],
-["p","Která firma vyrábí grafické karty GeForce?","NVIDIA","AMD","Intel","ASUS","gpu"],
-["p","Která firma vyrábí procesory Ryzen?","AMD","Intel","NVIDIA","Apple","chip"],
-["p","K čemu slouží teplovodivá pasta?","Převádí teplo z procesoru do chladiče","Lepí procesor k desce","Chrání desku proti vodě","Zrychluje RAM","fan"],
-["p","Co znamená FPS ve hrách?","Snímky za sekundu","Rychlost připojení","Počet hráčů","Velikost mapy","monitor"],
-["p","Co znamená zkratka USB?","Universal Serial Bus","Ultra Speed Boost","United System Board","Universal Sound Box","usb"],
-["p","Kolik bitů mají dnešní běžné procesory v PC?","64","32","16","128","chip"],
-["p","Jak se jmenuje operační systém od Microsoftu?","Windows","macOS","Linux","Android","os"],
-["e","V jakých jednotkách se měří elektrické napětí?","Volt","Ampér","Ohm","Watt","meter"],
-["e","V jakých jednotkách se měří elektrický odpor?","Ohm","Volt","Joule","Hertz","coil"],
-["e","V jakých jednotkách se měří elektrický proud?","Ampér","Volt","Watt","Ohm","dbolt"],
-["e","Jaké napětí je v běžné zásuvce v Česku?","230 V","110 V","400 V","12 V","plug"],
-["e","Co znamená zkratka LED?","Dioda vyzařující světlo","Lampa s elektrickým drátem","Laserový energetický displej","Lehká elektrická deska","bulb"],
-["e","Která součástka uchovává elektrický náboj?","Kondenzátor","Rezistor","Dioda","Transformátor","cap"],
-["e","Který kov se nejčastěji používá v elektrických kabelech?","Měď","Železo","Zlato","Olovo","coil"],
-["e","Jak zní Ohmův zákon?","U = R · I","U = R / I","U = I / R","U = R + I","calc"],
-["e","Jakou frekvenci má proud v zásuvce v Česku?","50 Hz","60 Hz","100 Hz","230 Hz","dbolt"],
-["e","Kolik voltů má běžná tužková baterie AA?","1,5 V","3 V","9 V","12 V","battery"],
-["e","Čím se měří elektrické napětí?","Voltmetrem","Teploměrem","Barometrem","Tachometrem","meter"],
-["f","Které zemi patří tahle vlajka?","Česko","Slovensko","Polsko","Slovinsko","f:cz"],
-["f","Které zemi patří tahle vlajka?","Německo","Belgie","Rakousko","Španělsko","f:de"],
-["f","Které zemi patří tahle vlajka?","Francie","Itálie","Nizozemsko","Rusko","f:fr"],
-["f","Které zemi patří tahle vlajka?","Itálie","Irsko","Maďarsko","Mexiko","f:it"],
-["f","Které zemi patří tahle vlajka?","Japonsko","Jižní Korea","Čína","Bangladéš","f:jp"],
-["f","Které zemi patří tahle vlajka?","Ukrajina","Švédsko","Kazachstán","Rumunsko","f:ua"],
-["f","Které zemi patří tahle vlajka?","Polsko","Indonésie","Monako","Rakousko","f:pl"],
-["f","Které zemi patří tahle vlajka?","Rakousko","Polsko","Lotyšsko","Dánsko","f:at"],
-["f","Které zemi patří tahle vlajka?","Švédsko","Finsko","Norsko","Island","f:se"],
-["f","Které zemi patří tahle vlajka?","Finsko","Švédsko","Island","Řecko","f:fi"],
-["f","Které zemi patří tahle vlajka?","Norsko","Island","Dánsko","Velká Británie","f:no"],
-["f","Které zemi patří tahle vlajka?","Dánsko","Švýcarsko","Norsko","Anglie","f:dk"],
-["f","Které zemi patří tahle vlajka?","Švýcarsko","Dánsko","Rakousko","Gruzie","f:ch"],
-["f","Které zemi patří tahle vlajka?","Nizozemsko","Chorvatsko","Francie","Rusko","f:nl"],
-["f","Které zemi patří tahle vlajka?","Rusko","Slovensko","Srbsko","Slovinsko","f:ru"],
-["f","Které zemi patří tahle vlajka?","Maďarsko","Itálie","Bulharsko","Írán","f:hu"],
-["f","Které zemi patří tahle vlajka?","Estonsko","Lotyšsko","Litva","Finsko","f:ee"],
-["f","Které zemi patří tahle vlajka?","Irsko","Itálie","Mexiko","Indie","f:ie"],
-["f","Které zemi patří tahle vlajka?","Belgie","Německo","Rumunsko","Moldavsko","f:be"],
-["z","Jaké je hlavní město Austrálie?","Canberra","Sydney","Melbourne","Perth","globe"],
-["z","Která řeka je nejdelší na území Česka?","Vltava","Labe","Morava","Odra","wave"],
-["z","Jak se jmenuje nejvyšší hora Česka?","Sněžka","Praděd","Lysá hora","Ještěd","mountain"],
-["z","Kolik krajů má Česko i s Prahou?","14","13","12","16","pin"],
-["z","Ve kterém městě stojí Big Ben?","Londýn","Dublin","Edinburgh","Manchester","tower"],
-["z","Jaké je hlavní město Polska?","Varšava","Krakov","Gdaňsk","Vratislav","pin"],
-["z","Jak se jmenuje nejvyšší hora světa?","Mount Everest","K2","Mont Blanc","Kilimandžáro","mountain"],
-["z","Který oceán je největší?","Tichý","Atlantský","Indický","Severní ledový","wave"],
-["z","Jaké je hlavní město Kanady?","Ottawa","Toronto","Vancouver","Montreal","globe"],
-["z","Ve které zemi leží Machu Picchu?","Peru","Mexiko","Chile","Brazílie","mountain"],
-["z","Jaké je hlavní město Turecka?","Ankara","Istanbul","Izmir","Antalya","pin"],
-["z","Které moře omývá Chorvatsko?","Jaderské","Černé","Baltské","Egejské","wave"],
-["v","Kolik nohou má pavouk?","8","6","10","12","spider"],
-["v","Kolik planet má Sluneční soustava?","8","9","7","10","planet"],
-["v","Jakou chemickou značku má zlato?","Au","Ag","Zl","Go","coin"],
-["v","Kdo namaloval Monu Lisu?","Leonardo da Vinci","Michelangelo","Picasso","Van Gogh","palette"],
-["v","Kolik je 7 × 8?","56","54","63","48","calc"],
-["v","Jaký plyn rostliny potřebují k fotosyntéze?","Oxid uhličitý","Kyslík","Dusík","Helium","leaf"],
-["v","Kolik bitů má jeden bajt?","8","4","16","10","chip"],
-["v","Kdo spolu s Paulem Allenem založil Microsoft?","Bill Gates","Steve Jobs","Elon Musk","Mark Zuckerberg","code"],
-["v","Jak rychle zhruba letí světlo?","300 000 km/s","30 000 km/s","3 000 km/s","3 000 000 km/s","bolt"],
-["v","Které suchozemské zvíře je nejrychlejší?","Gepard","Lev","Antilopa","Kůň","watch"],
-["v","Ve kterém roce začala druhá světová válka?","1939","1914","1945","1938","cal"],
-["v","Ve kterém roce vyšel první iPhone?","2007","2005","2009","2010","phone"],
-["v","Kolik kostí má dospělý člověk?","206","180","250","312","bone"],
-["v","Kolik hráčů má fotbalový tým na hřišti?","11","10","12","9","ball"]
+/* ===== Nastavení: doplň odkazy ===== */
+const YT='';    // odkaz na YouTube kanál, např. https://www.youtube.com/@tvujkanal
+const STEAM=''; // odkaz na Steam profil, např. https://steamcommunity.com/id/tvojeid
+const SKIN='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGnklEQVR42u1ba0wUVxT+RlnGHRZXWuLEBqqNoDZpU1oTk2JjQl+kadNIjJSUNphIMW1/NBGMP2yXh5pIq03TWB+IKZSQYNEuiTEt9iHpD0yNtrQ1imgLCOm6RgsI7GR2dac/hjt7Z3Zmdlm2sKvzJZO5O/fOnTnnnvPdO/ecZRABrdgrmdX3FLaY3v9J5+8MEhjzIjUoRRVKUWXaZlJkkOGwKecMhw3JgpQoLMBUCdvwFADgaM+IfGFIPhVmpyONlZJfAUQJhi6AFiQzolKAmQsQC7ivFWBkAWaKuXHDh+VL7cmvgEgESFCYna5zVbo/SNB0GkRLUpCdERgyz5eiSmH8SEIbWQm5T9tHuSTXNzJ79e5lEnIdEK3pJztSojH1jPoBsLZU2BcshDB5B5g/DyM3/oH48TNhSjPrh1gCgZ5FzLkFEAHI2fZRH4IBBrdHJuC5eRv9npsIBoIYHb8D4d0uQ66gLaiR2asc9O+EXQpfL/kGwuZOAADHsnht1+fY2FiJBQE/lvKL8eJnW1D+5UkszHwkJuIsl6rCrCGhZoF7fgF+lsWtN09A6E/HycrN+I5dhFM//QIAmP+BH19dv4pLl24jFyum9UAy8gmpgB9faMHalcuwWHwYt0ZHMTIRwAKeg3/4b7zX3AVpyRUwnpX44soxMJ6VqN3wbMzTZ6K4QMrghjYAQOaiRcgZtUG6J+Lu3XtISWUhMQH0e7wIBoO6N4sBf8QHDG5ow8hEAHmdb4d9Rmc4bMCJOV4HaC8Uv3Jetar5o/8tVX1vb6/5vH3+vLRtx2b9vYHdR4H9+83fqKmJibQ/sSsl5D4Fz+XBMzaJJc40eMYm4f7tKhP3b4HpYlL8/9Y2tPCzsiGS6KBHf4kzLTEUkMZKukc88OHd+JInk7dqqwQAPtELjuUhXvtU1YDN2arUAcDih1YrdRPCMLpf94UaX7sGrFsH2GyoPXUEj/EL0e+9AwCofvWdKVYcVPVvr6md1gsv0+y2Xd5RbdqfwICJyAE+0atcyF7TqpSHzpWavozDngWgD/BO3Z+TAzidisC1p46EhM/ICCnAG3qecKwNYFmdKUaUz12h1ab94CFcbnfDvr4IQod8Rg1C/fE8hA63pqOi6FyAjPC0QQkjmwwrHxyHPcfPYs/xswDHmbfXA7nOh95LqKlWhAegI+xckOD4uNoF9ASjy3R7qiwVbVdGXilHgH190exsiXEsr/DAhDCsrkxPVwlCXkrocCtmSr+ocLxUrQTa3HWs4MDAzwCAyqYzAIBmVwWAb+X6XyvwV+8PcHKp8u+BK8gMetTrmlgsYEIYxoQwrPABzRGmFpCeriuYylTpNlNlqcRlzAFT2LepQClvbGxQyk4uFWM+f3xdwGHPgsOepSJBwhGkjhxhQlMC298okUmOkJ3WcshU1FYXEnrKXYhSyMjrgVYEjbK6BpTVNUTvAjEToIakVOVo2kciQg32bSoAHgXayyt068d8fmQqbjJDDtAb/WhgyMx6QvI8pKLtYNz1YNz1IYugyq7itaj8+kyYG9BQOCAWEnTyF2TteVeHCZ+9phU3/5XrSbvcJ9S+eRqZqpFVER6Z4ynT1oMe6zPuekAU4eRSsW9Tga4rtJdXANevhimirK4Bza4K2Q12RmkBtIBD54Dnt7wPoBvixYumHeQdG4dPHAfHcvCJXiz7vpXeWgHgk1eMrtDGyYrO8SnL4lCYX63MLN3bl0IqcYE5XIn8uj6ZY3KN/b+9vAJjPr9ChLQlRMsBcf0WMHIVhz0L+XV9isK0bQmh5tcPgjlciZebHVOrzPBZgCY+7WxgwYIFCxYsWLBgwYIFCxYsWLCAWPIDZoqZ5hc8nqJOL131ZK4q+nugq4exwuMPkgLo0feMTT54Ckh4DtDmF9D5A0PnSsPyCzg7r9rwPP1Sn5oDdqvj+wMB8+dHiv9jLnKE9HILiBK0u70AVPH9gQCUoKrQ4QZqelQhdfvBQ5rgS1HiuQAdWJlJ6C0s/M3zycMBdKZJLDAKscUjKSLuLkD7eKS0Gm1+AYn/A8DYpT+xXBP/L6urDcUEY4j/z5oFaHMIwhIpIkAb2jIKfWMu/jSFKDNIEJZABYPEKpjG/I3C35VNZ9DsylXH/XYmgAK0vq/nBkZEqB150JFf6IfE6fh/MRoSwwVmlGQB8+AmCY27itcm3izg5C8ooXWzdQBpl/t0t+rQCm5k/kRJxPyjDX/PmgXQAsq5BZAFNFCQ1g3o82wRYMJ8CxixPykbpcbEA/8BR1WqifZwlbMAAAAASUVORK5CYII=';
+/* ================================== */
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.ytL').forEach(a=>a.href=YT||'https://www.youtube.com/results?search_query=Krombi25');
+if(STEAM){$('steamWrap').hidden=false;$('steamBtn').href=STEAM}
+console.log('%cKrombi25','font:800 36px Inter,Arial;letter-spacing:-2px');
+console.log('Na stránce je pět tajemství. Jedno zná každý hráč: ↑ ↑ ↓ ↓ ← → ← → B A');
+
+/* hero letters */
+const bn=$('bigName');bn.innerHTML=[...'Krombi25'].map((c,i)=>`<i style="animation-delay:${.45+i*.06}s">${c}</i>`).join('');
+
+/* hero mouse */
+if(!still&&matchMedia('(hover:hover)').matches){const hr=document.querySelector('.hero');hr.addEventListener('pointermove',e=>{const r=hr.getBoundingClientRect();hr.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));hr.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});hr.addEventListener('pointerleave',()=>{hr.style.setProperty('--mx',0);hr.style.setProperty('--my',0)})}
+/* nav */
+const nav=$('nav'),mm=$('mm'),mb=$('mbtn');
+mb.onclick=()=>{const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mm.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o)};
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+
+/* games */
+const GAMES=[
+ {n:'Valorant',s:'Riot Games',img:'valorant',tag:'Denně',h:null,hl:'Hlavní hra',note:'Vandal main · skin Xerofang',url:'https://playvalorant.com/'},
+ {n:'Rainbow Six Siege',s:'Ubisoft · Steam',img:'r6',tag:'200 h',h:200,a:[41,48],url:'https://store.steampowered.com/app/359550/'},
+ {n:'Fortnite',s:'Epic Games',img:'fortnite',tag:'113 h',h:113,hm:'113 h 29 min',url:'https://www.fortnite.com/'},
+ {n:'Counter-Strike 2',s:'Valve · Steam',img:'cs2',tag:'Denně',h:102,a:[1,1],note:'Premier',url:'https://store.steampowered.com/app/730/'},
+ {n:'Minecraft',s:'Mojang',img:'minecraft',tag:'Vlastní server',h:null,hl:'Nespočet',note:'Server KrombiMC · Lunar Client',url:'#server'},
+ {n:'Cyberpunk 2077',s:'CD Projekt Red · Steam',img:'cyberpunk',h:28.6,a:[7,57],url:'https://store.steampowered.com/app/1091500/'},
+ {n:'Grand Theft Auto V',s:'Rockstar Games',img:'gta',h:null,hl:'Los Santos',note:'Volná jízda a mise',url:'https://www.rockstargames.com/gta-v'},
+ {n:'Forza Horizon 5',s:'Playground Games',img:'forza',h:null,hl:'Mexiko',note:'Rychlá auta, otevřený svět',url:'https://forza.net/'}
 ];
-const CATS={m:["Minecraft a Roblox","#ff8a3d","block"],h:["Počítačové hry","#ff3d6e","pad"],p:["PC a komponenty","#9b7bff","gpu"],e:["Elektro","#ffe14d","dbolt"],f:["Vlajky","#e9e9f2","f:cz"],z:["Zeměpis","#3db8ff","globe"],v:["Všeobecné","#39d9b0","bolt"]};
-const LOB=['m','h','p','f'];
-const svg=k=>k.startsWith('f:')?`<svg viewBox="-6 -6 102 72" class="flag"><rect x="-1" y="-1" width="92" height="62" rx="5" fill="rgba(0,0,0,.25)"/><clipPath id="fc${k.slice(2)}"><rect width="90" height="60" rx="4"/></clipPath><g clip-path="url(#fc${k.slice(2)})">${FL[k.slice(2)]||''}</g></svg>`:`<svg viewBox="0 0 100 100">${IC[k]||IC.bolt}</svg>`;
-const SH=['<path d="M15 3 28 27H2z" fill="currentColor"/>','<path d="M15 2 28 15 15 28 2 15z" fill="currentColor"/>','<circle cx="15" cy="15" r="13" fill="currentColor"/>','<rect x="3" y="3" width="24" height="24" rx="4" fill="currentColor"/>'];
-const COL=['#ff3d6e','#3db8ff','#ffe14d','#ff8a3d','#6ee06e','#fff'];
-const T=15000;
-const $=s=>document.querySelector(s), game=$('#game'), lobby=$('#lobby'), rmsg=$('#rmsg'), chip=$('#chip');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
-let peer=null, conns=[], hostConn=null, myId=null, isHost=false, list=[], online=false, R=null, solo=false, me={}, code='', hostT=0, qKey='', qStart=0, sig='', cats=new Set(['m']), rs='wait';
-try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
-$('#arena').innerHTML=LOB.map(k=>CATS[k]).map((c,i)=>`<div class="fc f${i+1}" style="background:${c[1]}">${svg(c[2])}</div>`).join('')+'<div class="vs">VS</div>';
+$('gg').innerHTML=GAMES.map((g,i)=>{
+  const hrs=g.h!=null?`<div class="hrs"><b>${esc(String(g.h).replace('.',','))} h</b><span>${esc(g.hm||'odehraný čas')}</span></div>`:`<div class="hrs"><b style="font-size:clamp(30px,3vw,40px)">${esc(g.hl)}</b><span>${esc(g.note||'')}</span></div>`;
+  const ach=g.a?`<div class="ach"><b>${g.a[0]}/${g.a[1]}</b> <span>achievementů</span><div class="bar"><i style="width:${Math.round(g.a[0]/g.a[1]*100)}%"></i></div></div>`:(g.h!=null&&g.note?`<div class="ach"><span>${esc(g.note)}</span></div>`:'');
+  const ext=g.url.startsWith('#')?'':' target="_blank" rel="noopener"';
+  return `<div class="fc rv" tabindex="0" style="transition-delay:${(i%4)*.07}s"><div class="fi">
+    <div class="fs fr"><img src="foto/hra-${g.img}.jpg" alt="${esc(g.n)}" loading="lazy">${g.tag?`<span class="tag">${esc(g.tag)}</span>`:''}<div class="nm"><b>${esc(g.n)}</b><span>${esc(g.s)}</span></div></div>
+    <div class="fs bk"><h4>${esc(g.n)}</h4>${hrs}${ach}<a class="lnk" href="${g.url}"${ext}>${g.url.startsWith('#')?'Na server ›':'Otevřít hru ›'}</a></div>
+  </div></div>`}).join('');
+document.querySelectorAll('.fc').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a'))return;if(matchMedia('(hover:none)').matches)c.classList.toggle('f')}));
 
-function lobbyMsg(t,err){rmsg.textContent=t;rmsg.className=err?'err':''}
-function updLobby(){
-  const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').disabled=!ok;
-  if(rs==='ok')lobbyMsg('Online hra je připravená. Založ hru a pošli kamarádovi kód.');
-  else if(rs==='none')lobbyMsg('Nepodařilo se načíst online část. Zkontroluj internet a obnov stránku. Trénink jde i tak.',true);
-}
-function libCheck(n){if(window.Peer){rs='ok';updLobby()}else if(n>40){rs='none';updLobby()}else setTimeout(()=>libCheck(n+1),250)}
-libCheck(0);
+/* music */
+const ALB=[['HIT ME HARD AND SOFT','Billie Eilish'],['PRIMA','ADÉLA'],["Short n' Sweet",'Sabrina Carpenter'],['WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?','Billie Eilish'],['Minecraft – Volume Alpha','C418']];
+const SONGS=[['I Only Smoke When I Drink','nimino',86],['Fame is a Gun','Addison Rae',79],['Lemonade','Internet Money, Gunna, Don Toliver',79],['Fly N Ghetto','Ayo & Teo',61],["Why's this dealer?",'Niko B',61],['Gut Genug (mit Blumengarten)','KITSCHKRIEG, Blumengarten',57],['WORTH NOTHING','TWISTED, Oliver Tree',54],['BUTTERFLY EFFECT','Travis Scott',52],['FREAKED OUT','Fat Papi, prodshushy',51],['HIGHEST IN THE ROOM','Travis Scott',49]];
+const EQ='<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+$('al').innerHTML=ALB.map((a,i)=>`<li data-i="${i}"><span class="k">${i+1}</span><span><b>${esc(a[0])}</b><span>${esc(a[1])}</span></span>${EQ}</li>`).join('');
+$('sl').innerHTML=SONGS.map((s,i)=>`<li class="rv" style="transition-delay:${(i%2)*.06}s"><span class="k">${i+1}</span><span class="cv"><img src="foto/s${i+1}.jpg" alt="" loading="lazy">${EQ}</span><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span><span class="c"><b class="cnt" data-to="${s[2]}">0</b> ×</span></li>`).join('');
+$('gen').innerHTML=['Pop rap','Taneční pop','Stutter house','Soft rock','Emo rap'].map(g=>`<span class="glass">${g}</span>`).join('');
+const vin=$('vin'),now=$('now');
+document.querySelectorAll('#al li').forEach(li=>{
+  const set=()=>{document.querySelectorAll('#al li').forEach(x=>x.classList.remove('on'));li.classList.add('on');const a=ALB[+li.dataset.i];vin.classList.add('play','fast');now.innerHTML=`<small>${EQ}Právě hraje</small><b>${esc(a[0])}</b>`};
+  li.addEventListener('mouseenter',set);li.addEventListener('click',set)});
+$('al').addEventListener('mouseleave',()=>{vin.classList.remove('fast')});
+vin.addEventListener('mouseenter',()=>vin.classList.add('play','fast'));vin.addEventListener('mouseleave',()=>vin.classList.remove('fast'));
 
-function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
-  if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
-const pres={};
-function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
-function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;
-  if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);
-  if(p.ans===null)o.ans=null;else if(p.ans&&typeof p.ans==='object')o.ans={g:String(p.ans.g).slice(0,12),q:+p.ans.q|0,c:+p.ans.c|0,ms:Math.max(0,+p.ans.ms||0)};
-  return o}
-function players(){
-  if(solo)return[{peer:'me',presence:me,sameTab:true}];
-  const out=[];let self=false;
-  for(const [id,pr] of list){
-    if(id===myId){self=true;out.push({peer:id,presence:me,sameTab:true})}
-    else if(pr&&typeof pr.nick==='string')out.push({peer:id,presence:pr,sameTab:false})}
-  if(!self&&me.nick)out.unshift({peer:'me',presence:me,sameTab:true});
-  return out.filter(p=>p.presence&&p.presence.nick);
-}
-const hostP=()=>players().find(p=>p.presence.host===true);
-function validG(g){return g&&typeof g==='object'&&typeof g.id==='string'&&Array.isArray(g.qs)&&g.qs.length>0&&g.qs.every(x=>Array.isArray(x)&&Q[x[0]]&&/^[0-3]{4}$/.test(x[1])&&new Set(x[1]).size===4)&&Number.isInteger(g.q)&&g.q>=0&&g.q<g.qs.length&&['q','r','end'].includes(g.ph)}
-function curG(){const h=hostP();const g=h&&h.presence.g;return validG(g)?g:null}
-const nameOf=(g,peer,ps)=>{const p=ps.find(x=>x.peer===peer);return p?p.presence.nick:(g&&g.nm&&g.nm[peer])||'Hráč'};
-const av=(n,i)=>`<i class="av" style="background:${COL[i%COL.length]}">${esc(String(n).trim().charAt(0).toUpperCase()||'?')}</i>`;
+/* reveal + count-up */
+const fmt=n=>n.toLocaleString('cs-CZ');
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to,dur=to>1000?2400:1800,t0=performance.now();
+  if(still){el.textContent=fmt(to);return}
+  const st=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.4});
+document.querySelectorAll('.cnt').forEach(el=>cio.observe(el));
 
-function render(){
-  const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!inGame;
-  chip.textContent=solo?'Trénink':code?'Místnost '+code.toUpperCase():'';
-  if(!inGame){sig='';return}
-  const ps=players(),h=hostP(),g=curG();
-  const s=JSON.stringify([ps.map(p=>[p.peer,p.presence.nick,p.presence.ans,!!p.presence.host]),h&&h.peer,g,[...cats]]);
-  if(s===sig)return;sig=s;
-  if(!h){game.innerHTML=`<div class="card stack"><h2>Hledám hostitele…</h2><p style="margin:0;color:var(--mut)">V místnosti ${esc(code.toUpperCase())} zatím nikdo není. Zkontroluj kód, nebo počkej, až kamarád hru založí.</p><div class="acts"><button class="btn ghost" data-a="leave">Zpět</button></div></div>`;return}
-  if(!g)return renderWait(ps,h);
-  if(g.ph==='end')return renderEnd(g,ps);
-  const it=g.qs[g.q],q=Q[it[0]],perm=it[1],corr=perm.indexOf('0'),cat=CATS[q[0]];
-  const key=g.id+':'+g.q;if(key!==qKey){qKey=key;qStart=Date.now();if(me.host)hostT=qStart}
-  const mine=me.ans&&me.ans.g===g.id&&me.ans.q===g.q?me.ans.c:-1, rev=g.ph==='r', res=rev&&g.res||{};
-  const sb=ps.map((p,i)=>{const a=p.presence.ans,done=a&&a.g===g.id&&a.q===g.q,r=res[p.peer];
-    const badge=rev?(r&&r[1]>0?`<em>+${esc(r[1])}</em>`:`<em class="no">+0</em>`):(done?'<em>hotovo</em>':'<em class="no">přemýšlí</em>');
-    return `<div>${av(p.presence.nick,i)}<span>${esc(p.presence.nick)}${p.sameTab?' (ty)':''}</span>${badge}<b>${esc((g.sc&&g.sc[p.peer])||0)}</b></div>`}).join('');
-  const tiles=[0,1,2,3].map(i=>{const txt=q[2+ +perm[i]];let cl='tile t'+i,mk='';
-    if(rev){const who=ps.filter(p=>res[p.peer]&&res[p.peer][0]===i).map(p=>p.sameTab?'ty':p.presence.nick);
-      if(i===corr)mk=`<span class="mk">${who.length?'správně: '+esc(who.join(', ')):'správně'}</span>`;else{cl+=' dim';if(who.length)mk=`<span class="mk">${esc(who.join(', '))}</span>`}}
-    else if(mine>=0){cl+=i===mine?' pick':' dim'}
-    return `<button class="${cl}" data-a="ans" data-i="${i}" ${rev||mine>=0?'disabled':''}><svg viewBox="0 0 30 30">${SH[i]}</svg>${esc(txt)}${mk}</button>`}).join('');
-  const msg=rev?(mine===corr?'Správně!':mine<0?'Nestihl jsi odpovědět.':'Tohle nevyšlo.'):(mine>=0?'Odpověď je zamčená. Čekáme na ostatní…':'');
-  game.innerHTML=`<div class="sb">${sb}</div>
-  <div class="card qc"><div class="art${q[6].startsWith('f:')?' fa':''}" style="background:${cat[1]}">${svg(q[6])}</div>
-  <div><div class="qmeta"><span>Otázka ${g.q+1} / ${g.qs.length}</span><span class="tag" style="background:${cat[1]}">${esc(cat[0])}</span><span class="tnum" id="tnum">${rev?'':'15'}</span></div>
-  <div class="tbar"><i id="tbar"></i></div><h2 class="qt">${esc(q[1])}</h2></div></div>
-  <div class="tiles">${tiles}</div>${msg?`<p class="msg">${msg}</p>`:''}`;
-  tick();
-}
+/* statement words */
+const say=$('say');
+say.innerHTML=say.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<]+)/g,(m,em,w)=>em?`<span>${em}</span>`:`<span>${w}</span>`);
+const words=[...say.querySelectorAll(':scope>span')];
 
-function renderWait(ps,h){
-  const host=!!me.host;
-  const list=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':'hráč'}</small></li>`).join('');
-  const chips=Object.entries(CATS).map(([k,v])=>`<button class="cat" role="radio" data-a="cat" data-k="${k}" aria-pressed="${cats.has(k)}" aria-checked="${cats.has(k)}"><i style="background:${v[1]}"${k==='f'?' data-f':''}>${svg(v[2])}</i>${v[0]}</button>`).join('');
-  game.innerHTML=`<div class="card stack">
-  ${solo?'<h2>Trénink</h2><p style="margin:0;color:var(--mut)">Zkus si otázky sám, než vyzveš kamaráda.</p>':`<div><p class="lbl">Kód místnosti</p><div class="code disp">${esc(code.toUpperCase())}</div></div>
-  <div class="acts"><button class="btn" data-a="copy">Zkopírovat kód</button></div>
-  <p style="margin:0;color:#c9c9d8">Pošli kamarádovi odkaz na tuhle stránku a kód. Otevře ji, napíše přezdívku, zadá kód a klikne na Připojit.</p><div class="acts"><button class="btn ghost" data-a="link">Zkopírovat odkaz na hru</button></div>
-  <div><p class="lbl">Hráči v místnosti (${ps.length})</p><ul class="pl">${list}</ul></div>`}
-  ${host?`<div><p class="lbl">Vyber mód (hraje se vždycky jen jeden)</p><div class="cats" role="radiogroup">${chips}</div></div>
-  ${!solo&&ps.length<2?'<p class="lbl" style="margin:0">Kamarád ještě není připojený. Až se objeví v seznamu, spusť kvíz.</p>':''}
-  <div class="acts"><button class="btn" data-a="start" ${cats.size?'':'disabled'}>Spustit kvíz</button><button class="btn ghost" data-a="leave">Odejít</button></div>`
-  :`<p class="msg" style="text-align:left">Čekáme, až ${esc(h.presence.nick)} spustí kvíz…</p><div class="acts"><button class="btn ghost" data-a="leave">Odejít</button></div>`}
-  </div>`;
+/* scroll scenes (one rAF) */
+const hbg=$('hbg'),hct=$('hct'),hero=document.querySelector('.hero'),win=document.querySelector('.win'),gal=document.querySelector('.gal'),track=$('track'),gp=$('gp'),pcImg=$('pcImg'),sImg=$('sImg');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function sizeGal(){const extra=Math.max(0,track.scrollWidth-innerWidth);gal.style.setProperty('--gh',(innerHeight+extra)+'px');gal.dataset.extra=extra}
+function frame(){
+  const y=scrollY,H=innerHeight;
+  nav.classList.toggle('sm',y>30);
+  if(still){words.forEach(w=>w.classList.add('on'));return}
+  const hp=cl(y/H);hbg.style.setProperty('--py',(y*.35)+'px');hbg.style.setProperty('--hs',(1.12-hp*.06).toFixed(3));
+  hero.style.setProperty('--ho',(1-hp*1.6).toFixed(3));hct.style.setProperty('--hy',(y*-.15)+'px');hct.style.setProperty('--hsc',(1-hp*.08).toFixed(3));
+  const sr=say.getBoundingClientRect(),spp=cl((H*.85-sr.top)/(sr.height+H*.35));const on=Math.round(spp*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<on));
+  const r=win.getBoundingClientRect(),p=cl(-r.top/(r.height-H)),e=1-Math.pow(1-cl(p/.7),3);
+  win.style.setProperty('--ci',(12*(1-e))+'%');win.style.setProperty('--cx',(18*(1-e))+'%');win.style.setProperty('--cr',(32*(1-e))+'px');win.style.setProperty('--sc',(1.2-.2*e).toFixed(3));
+  win.style.setProperty('--op',cl(1-p*2.4).toFixed(2));win.style.setProperty('--ts',(1+p*.3).toFixed(3));win.style.setProperty('--co',cl((p-.6)/.25).toFixed(2));
+  const g=gal.getBoundingClientRect(),q=cl(-g.top/(g.height-H));track.style.transform=`translate3d(${-q*(+gal.dataset.extra||0)}px,0,0)`;gp.style.setProperty('--p',(q*100)+'%');
+  const pr=pcImg.getBoundingClientRect();pcImg.style.setProperty('--ps',(1.14-.1*cl(1-(pr.top+pr.height/2)/H)).toFixed(3));
+  const s2=sImg.parentElement.getBoundingClientRect();sImg.style.setProperty('--sy',(-12+12*cl(1-(s2.top+s2.height)/(H+s2.height)))+'%');
 }
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{frame();tk=false})}},{passive:true});
+addEventListener('resize',()=>{sizeGal();frame()});addEventListener('load',()=>{sizeGal();frame()});sizeGal();frame();
 
-function renderEnd(g,ps){
-  const ids=Object.keys(g.sc||{}).sort((a,b)=>(g.sc[b]||0)-(g.sc[a]||0));
-  const top=ids.length?g.sc[ids[0]]:0, tie=ids.length>1&&g.sc[ids[1]]===top;
-  const title=solo?`Máš ${top} bodů`:tie?'Remíza!':`Vyhrává ${nameOf(g,ids[0],ps)}!`;
-  const rows=ids.map((id,i)=>`<li><span class="n">${i+1}.</span>${esc(nameOf(g,id,ps))}<span class="s">${esc(g.sc[id]||0)}</span></li>`).join('');
-  game.innerHTML=`<div class="card stack end"><div class="trophy">${svg('trophy')}</div><h2>${esc(title)}</h2><ol class="rank">${rows}</ol>
-  <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':`<p class="msg" style="text-align:left">Hostitel může spustit další kolo.</p>`}<button class="btn ghost" data-a="leave">Odejít</button></div></div>`;
-}
+/* skin */
+let viewer=null;
+(()=>{const src=new Image();src.onload=()=>{const c=document.createElement('canvas');c.width=16;c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  const d=(sx,sy,w,h,dx,dy)=>x.drawImage(src,sx,sy,w,h,dx,dy,w,h);
+  d(8,8,8,8,4,0);d(20,20,8,12,4,8);d(44,20,4,12,0,8);d(36,52,4,12,12,8);d(4,20,4,12,4,20);d(20,52,4,12,8,20);
+  d(40,8,8,8,4,0);d(20,36,8,12,4,8);d(44,36,4,12,0,8);d(52,52,4,12,12,8);d(4,36,4,12,4,20);d(4,52,4,12,8,20);
+  const o=document.createElement('canvas');o.width=160;o.height=320;const ox=o.getContext('2d');ox.imageSmoothingEnabled=false;ox.drawImage(c,0,0,160,320);$('skinImg').src=o.toDataURL()};src.src=SKIN})();
+try{if(!window.skinview3d)throw 0;const c=$('sv'),box=c.parentElement;
+  viewer=new skinview3d.SkinViewer({canvas:c,width:box.clientWidth,height:box.clientHeight,skin:SKIN});
+  viewer.fov=30;viewer.zoom=.9;viewer.autoRotate=!still;viewer.autoRotateSpeed=.5;if(viewer.controls)viewer.controls.enableZoom=false;
+  if(!still&&skinview3d.IdleAnimation)viewer.animation=new skinview3d.IdleAnimation();
+  new ResizeObserver(()=>viewer.setSize(box.clientWidth,box.clientHeight)).observe(box);
+}catch(e){$('sv').style.display='none';$('skinImg').style.display='block'}
 
-function start(){
-  const pool=shuffle(Q.map((q,i)=>i).filter(i=>cats.has(Q[i][0]))).slice(0,10);if(!pool.length)return;
-  const qs=pool.map(i=>[i,shuffle(['0','1','2','3']).join('')]);
-  const sc={},nm={};for(const p of players()){sc[p.peer]=0;nm[p.peer]=p.presence.nick}
-  hostT=Date.now();setMe({ans:null,g:{id:rid(6),qs,q:0,ph:'q',sc,nm,res:null}});
-}
-function answer(i){
-  const g=curG();if(!g||g.ph!=='q')return;
-  if(me.ans&&me.ans.g===g.id&&me.ans.q===g.q)return;
-  const ms=Date.now()-qStart;if(ms>T)return;
-  setMe({ans:{g:g.id,q:g.q,c:i,ms}});
-}
-function tick(){
-  const g=curG();
-  if(g&&g.ph==='q'){const left=Math.max(0,T-(Date.now()-qStart)),b=$('#tbar'),n=$('#tnum');
-    if(b){b.style.width=(left/T*100)+'%';b.style.background=left<5000?'var(--c)':'var(--y)'}if(n)n.textContent=Math.ceil(left/1000)}
-  else{const b=$('#tbar');if(b)b.style.width='0%'}
-  if(!me.host||!g)return;
-  const now=Date.now(),ps=players();
-  if(g.ph==='q'){
-    const all=ps.every(p=>{const a=p.presence.ans;return a&&a.g===g.id&&a.q===g.q});
-    if(all||now-hostT>T+1500){
-      const corr=g.qs[g.q][1].indexOf('0'),res={},sc={...g.sc},nm={...(g.nm||{})};
-      for(const p of ps){const a=p.presence.ans;let c=-1,pts=0;
-        if(a&&a.g===g.id&&a.q===g.q&&Number.isInteger(a.c)){c=a.c;const ms=Math.max(0,+a.ms||0);if(c===corr)pts=100+Math.round(100*Math.max(0,1-ms/T))}
-        res[p.peer]=[c,pts];sc[p.peer]=(sc[p.peer]||0)+pts;nm[p.peer]=String(p.presence.nick).slice(0,16)}
-      hostT=now;setMe({g:{...g,ph:'r',res,sc,nm}});
-    }
-  }else if(g.ph==='r'&&now-hostT>4500){
-    hostT=now;setMe({g:g.q+1<g.qs.length?{...g,q:g.q+1,ph:'q',res:null}:{...g,ph:'end'}});
-  }
-}
-setInterval(tick,150);
+/* server */
+$('copyIp').onclick=()=>navigator.clipboard.writeText('Krombik25.aternos.me').then(()=>toast('IP adresa zkopírována.','KrombiMC'),()=>toast('Označ adresu a zkopíruj ji ručně.','KrombiMC'));
+fetch('https://api.mcsrvstat.us/3/Krombik25.aternos.me').then(r=>r.json()).then(d=>{const on=d&&d.online&&!(d.motd&&/offline/i.test((d.motd.clean||[]).join(' ')));
+  $('st').classList.toggle('on',!!on);$('st').lastElementChild.textContent=on?`Online · hráčů ${d.players?d.players.online:0}`:'Teď offline · na Aternosu se zapíná ručně'}).catch(()=>{$('st').lastElementChild.textContent='Stav nedostupný'});
 
-const PFX='kvizduel-krombi-';
-function enter(c,host,tries){
-  const nick=$('#nick').value.trim().slice(0,16);
-  if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
-  try{localStorage.setItem('kd-nick',nick)}catch(e){}
-  if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
-  lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
-  const pr=host?new Peer(PFX+c):new Peer();peer=pr;
-  pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
-    if(host){code=c;list=[[myId,me]];render();
-      pr.on('connection',cn=>{conns.push(cn);
-        cn.on('data',d=>{if(d&&d.t==='p'){pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in pres[cn.peer])if(pres[cn.peer][k]===null)delete pres[cn.peer][k];broadcast();sig='';render()}});
-        cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
-    else{const cn=pr.connect(PFX+c,{reliable:true});hostConn=cn;
-      cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
-      cn.on('data',d=>{if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
-      cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
-  pr.on('error',e=>{const t=e&&e.type;
-    if(t==='unavailable-id'&&host&&(tries||0)<5){pr.destroy();return enter(rid(4),true,(tries||0)+1)}
-    if(code&&t!=='peer-unavailable')return;
-    pr.destroy();peer=null;online=false;
-    lobbyMsg(t==='peer-unavailable'?'Místnost s tímhle kódem neexistuje. Zkontroluj kód.':'Připojení se nepovedlo. Zkus to znovu.',true)});
-}
-function leave(){if(peer)try{peer.destroy()}catch(e){};peer=null;hostConn=null;conns=[];for(const k in pres)delete pres[k];list=[];online=false;isHost=false;code='';solo=false;me={};sig='';qKey='';render();updLobby()}
-
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
-  if(a==='create')enter(rid(4),true);
-  else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
-  else if(a==='solo'){solo=true;me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
-  else if(a==='leave')leave();
-  else if(a==='link'){navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Odkaz zkopírován'},()=>{b.textContent=location.href.split('#')[0]})}
-  else if(a==='copy'){navigator.clipboard.writeText(code.toUpperCase()).then(()=>{b.textContent='Zkopírováno'},()=>{b.textContent='Kód: '+code.toUpperCase()})}
-  else if(a==='cat'){cats=new Set([b.dataset.k]);render()}
-  else if(a==='start')start();
-  else if(a==='again'){qKey='';setMe({g:null,ans:null})}
-  else if(a==='ans')answer(+b.dataset.i);
-});
-$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
+/* phone evolution */
+const PH=[
+ {n:'iPhone 4S',y:2011,w:58.6,h:115.2,r:9,bx:4.6,bt:19,bb:19,sr:.8,f:'home',fc:'#d8d8dc',fr:.9,wp:'linear-gradient(160deg,#1b3a6b,#0a1426 70%)',glow:'rgba(80,140,255,.3)',tp:12,fs:12,d:'3,5"',c:'8 MP',o:'iOS',t:'Kde to všechno začalo. Malý, kovový a s legendárním tlačítkem.'},
+ {n:'Samsung Galaxy A20e',y:2019,w:69.8,h:147.4,r:8,bx:2.6,bt:2.8,bb:6,sr:5,f:'drop',fc:'#2a2a2e',wp:'linear-gradient(160deg,#00a7a0,#05304a 75%)',glow:'rgba(0,200,190,.3)',d:'5,8"',c:'13 MP + 5 MP',o:'Android',t:'První Android. Displej skoro přes celou plochu a výřez jako kapka.'},
+ {n:'Samsung Galaxy A13',y:2022,w:76.4,h:165.1,r:8,bx:2.6,bt:2.6,bb:6.4,sr:5,f:'drop',fc:'#2a2a2e',wp:'linear-gradient(160deg,#6a5cff,#141448 75%)',glow:'rgba(110,90,255,.35)',d:'6,6"',c:'50 MP',o:'Android',t:'Největší z celé řady. Obří displej a čtyři foťáky vzadu.'},
+ {n:'iPhone 8',y:2017,w:67.3,h:138.4,r:10,bx:4,bt:17.5,bb:17.5,sr:.8,f:'home2',fc:'#3a3a3e',wp:'linear-gradient(160deg,#ff7a45,#5a1630 75%)',glow:'rgba(255,120,70,.3)',tp:12,fs:13,d:'4,7"',c:'12 MP',o:'iOS',t:'Návrat k Applu. Skleněná záda a Touch ID.'},
+ {n:'iPhone 11',y:2019,w:75.7,h:150.9,r:11,bx:3.8,bt:3.8,bb:3.8,sr:8.5,f:'notch',fc:'#3a3a3e',wp:'linear-gradient(160deg,#2fd19a,#0b3b33 75%)',glow:'rgba(48,209,150,.3)',tp:16,d:'6,1"',c:'2× 12 MP',o:'iOS',t:'Konec tlačítka Home. Face ID a noční režim.'},
+ {n:'iPhone 14 Pro',y:2022,w:71.5,h:147.5,r:11,bx:2.2,bt:2.2,bb:2.2,sr:9.5,f:'island',fc:'#4a4152',wp:'linear-gradient(160deg,#8f6bff,#2a0f45 60%,#0a0612)',glow:'rgba(143,107,255,.45)',tp:16,d:'6,1" ProMotion',c:'48 MP',o:'iOS',t:'Současný parťák. Dynamic Island, 120 Hz a 48 MP foťák.'}
+];
+const devHTML=p=>{const st=`--w:${p.w};--h:${p.h};--r:${p.r};--bx:${p.bx};--bt:${p.bt};--bb:${p.bb};--sr:${p.sr};--fc:${p.fc};--fr:${p.fr||.6};--wp:${p.wp};--glow:${p.glow};--tp:${p.tp||14};--fs:${p.fs||15}`;
+  const extra=p.f==='home'?'<span class="ear"></span><span class="cam"></span><span class="home sq"></span>':p.f==='home2'?'<span class="ear"></span><span class="cam"></span><span class="home"></span>':'';
+  const cut=p.f==='drop'?'<span class="drop"></span>':p.f==='notch'?'<span class="notch"></span>':p.f==='island'?'<span class="isl"></span>':'';
+  return `<div class="dev" style="${st}">${extra}<div class="scr">${cut}<span class="dt">${p.y}</span><span class="tm">0:30</span><span class="nm">Krombi25</span></div></div>`};
+$('devs').innerHTML=PH.map((p,i)=>`<div class="pv" data-i="${i}">${devHTML(p)}</div>`).join('');
+$('inf').innerHTML=PH.map((p,i)=>`<div data-i="${i}"><span class="gen6">Generace ${i+1} ze 6</span><div class="yr">${p.y}</div><h3>${esc(p.n)}</h3><ul><li><span>Displej</span><b>${p.d}</b></li><li><span>Fotoaparát</span><b>${p.c}</b></li><li><span>Systém</span><b>${p.o}</b></li></ul><p>${esc(p.t)}</p></div>`).join('');
+$('lineup').innerHTML=PH.map((p,i)=>`<button class="lu" data-i="${i}" aria-label="${esc(p.n)}">${devHTML(p)}<span>${esc(p.n.replace('Samsung ',''))}</span></button>`).join('');
+const phs=$('phs');let phI=-1;
+function setPh(i){if(i===phI)return;phI=i;document.querySelectorAll('#devs .pv').forEach((el,j)=>{el.classList.toggle('on',j===i);el.classList.toggle('past',j<i)});
+  document.querySelectorAll('#inf>div').forEach((el,j)=>el.classList.toggle('on',j===i));document.querySelectorAll('.lu').forEach((el,j)=>el.classList.toggle('on',j===i))}
+setPh(0);
+document.querySelectorAll('.lu').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(still){setPh(i);return}const t=phs.offsetTop+(phs.offsetHeight-innerHeight)*((i+.5)/PH.length);scrollTo({top:t,behavior:'smooth'})}));
+addEventListener('scroll',()=>{if(still)return;const r=phs.getBoundingClientRect(),p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));setPh(Math.floor(p*PH.length))},{passive:true});
+/* photo lightbox + parallax */
+const fImg=$('fImg'),lb=$('lb'),lbI=$('lbI'),lbC=$('lbC');const LB=[...document.querySelectorAll('[data-lb]')].sort((a,b)=>a.dataset.lb-b.dataset.lb);let li=0;
+function showLb(i){li=(i+LB.length)%LB.length;const im=LB[li].querySelector('img');lbI.src=im.src;lbI.alt=im.alt;lbC.textContent=LB[li].querySelector('figcaption').textContent+` · ${li+1}/${LB.length}`;lb.classList.add('open');lb.setAttribute('aria-hidden','false')}
+function hideLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true')}
+LB.forEach((f,i)=>f.addEventListener('click',()=>showLb(i)));
+$('lbX').onclick=hideLb;$('lbP').onclick=e=>{e.stopPropagation();showLb(li-1)};$('lbN').onclick=e=>{e.stopPropagation();showLb(li+1)};lb.addEventListener('click',e=>{if(e.target===lb)hideLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')hideLb();if(e.key==='ArrowRight')showLb(li+1);if(e.key==='ArrowLeft')showLb(li-1)});
+addEventListener('scroll',()=>{if(still)return;const r=fImg.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;fImg.style.setProperty('--fy',(-16+16*Math.min(1,Math.max(0,1-(r.top+r.height)/(innerHeight+r.height))))+'%')},{passive:true});
+/* easter eggs */
+const EG={konami:1,gold:1,gem:1,logo:1,fps:1};
+let found=[];try{found=JSON.parse(localStorage.getItem('k25-eggs')||'[]').filter(k=>EG[k])}catch(e){}
+const eggs=$('eggs');const upd=()=>{eggs.textContent=`Easter eggy ${found.length}/5`;eggs.style.opacity=found.length?1:0};upd();
+let tt;function toast(t,s){$('tB').textContent=t;$('tS').textContent=s;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),3600)}
+function egg(k,msg){if(!found.includes(k)){found.push(k);try{localStorage.setItem('k25-eggs',JSON.stringify(found))}catch(e){}upd()}
+  toast(msg,found.length===5?'Všech 5 nalezeno. Respekt.':`Easter egg ${found.length}/5`)}
+const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0,typed='';
+addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;kp=k===KC[kp]?kp+1:(k===KC[0]?1:0);
+  if(kp===KC.length){kp=0;boom()}
+  if(e.key==='Escape'){mm.classList.remove('open')}
+  if(e.key.length===1){typed=(typed+e.key.toLowerCase()).slice(-6);if(typed==='krombi'){document.body.classList.toggle('gold');egg('gold',document.body.classList.contains('gold')?'Gold Edition aktivována.':'Zpátky k modré.')}}});
+function boom(){scrollTo({top:0,behavior:still?'auto':'smooth'});setTimeout(()=>{document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),500);
+  const ls=[...bn.children];ls.forEach(l=>{l.style.animation='none';l.style.opacity=1;l.style.filter='none';l.style.transform=`translate(${(Math.random()-.5)*900}px,${(Math.random()-.5)*700}px) rotate(${(Math.random()-.5)*540}deg)`;l.style.opacity=0});
+  setTimeout(()=>ls.forEach(l=>{l.style.transform='';l.style.opacity=1}),1300)},350);egg('konami','Bum. Konami kód funguje i tady.')}
+$('gem').onclick=()=>egg('gem','Našel jsi diamant. Na Y = −58, kde jinde.');
+let mc=0,mt;$('logo').addEventListener('click',()=>{mc++;clearTimeout(mt);mt=setTimeout(()=>mc=0,1200);
+  if(mc>=5){mc=0;if(!still){document.body.classList.add('party');setTimeout(()=>document.body.classList.remove('party'),3600)}
+    if(viewer&&window.skinview3d&&skinview3d.RunningAnimation){const p=viewer.animation;viewer.animation=new skinview3d.RunningAnimation();viewer.animation.speed=2.2;viewer.autoRotateSpeed=6;setTimeout(()=>{viewer.animation=p;viewer.autoRotateSpeed=.5},3600)}
+    egg('logo','Párty mód. Pět kliků na logo.')}});
+let fc=0;$('fps').addEventListener('click',()=>{if(++fc<3)return;fc=0;const n=$('fpsN'),t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/1500);n.textContent=Math.round(430+9569*k*k);if(k<1)requestAnimationFrame(st);else setTimeout(()=>n.textContent='430',1600)};requestAnimationFrame(st);
+  egg('fps','Overclock na 9999 FPS. Monitor to ale neukáže.')});
 }
 </script>
 </body>

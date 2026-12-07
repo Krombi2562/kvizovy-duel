@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvízový duel</title>
+<meta name="description" content="Online kvízová hra pro dva a více hráčů. Jeden založí místnost s kódem, kamarád se připojí a oba odpovídají na stejné otázky na čas, rychlejší správná odpověď dává víc bodů. Otázky v kategoriích Minecraft a Roblox, počítačové hry, PC a komponenty, elektro, vlajky, zeměpis a všeobecné znalosti, každá s vlastní ilustrací. Tmavý moderní vzhled s barevnými dlaždicemi odpovědí a živou tabulkou skóre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, modern, gamer — like a polished esports match screen
+   IDEA: a quiz arena: floating category cards, a live scoreboard, big shaped answer tiles
+   PICTURE: floating illustrated category cards around a VS badge; each question has its own drawn icon
+   COLOUR and TYPE: near-black arena, coral + yellow accents, four vivid answer colours; Unbounded + Rubik
+   LAYOUT: one centred column; question art left of the question, stacking on phones */
+:root{color-scheme:dark;--bg:#0c0c11;--card:#16161e;--line:rgba(255,255,255,.09);--ink:#f5f5fa;--mut:#9a9ab0;--c:#ff3d6e;--y:#ffe14d;--s:#3db8ff;--o:#ff8a3d;--dk:#111116}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(600px 400px at 85% -5%,rgba(255,61,110,.22),transparent 70%),radial-gradient(700px 500px at -10% 30%,rgba(61,184,255,.14),transparent 70%);background-attachment:fixed}
+h1,h2,.disp{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.btn{min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--y);color:var(--dk);font-weight:800;font-size:16px;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 24px -8px rgba(255,225,77,.55)}
+.btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn.alt{background:var(--c);color:#fff;box-shadow:0 8px 24px -8px rgba(255,61,110,.6)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+input{width:100%;min-height:50px;font-size:16px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#0f0f15;color:var(--ink)}
+input:focus{border-color:var(--y);outline:none}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--c),var(--o));display:grid;place-items:center;font-style:normal;font-size:16px}
+#chip{margin-left:auto;font-weight:700;font-size:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+#chip:empty{display:none}
+</style>
+<header class="top"><a class="logo" href="./" style="text-decoration:none;color:inherit"><i>?</i>Kvízový duel</a><a href="./" style="color:var(--mut);font-weight:700;font-size:14px;text-decoration:none">← Krombi25</a><span id="chip"></span></header>
+
+<style>
+main{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 72px}
+.lob{display:grid;gap:32px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"intro ctl" "stage ctl";align-items:start}
+.intro{grid-area:intro}.stage{grid-area:stage;margin:0}.ctl{grid-area:ctl;display:grid;gap:14px}
+.intro h1{font-size:clamp(34px,5.4vw,54px)}.intro h1 span{color:var(--c)}
+.intro p{font-size:17px;max-width:46ch;margin:14px 0 0;color:#c9c9d8}
+.arena{position:relative;aspect-ratio:16/10;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1a24,#101016);overflow:hidden}
+.arena::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,61,110,.35),transparent)}
+.fc{position:absolute;width:22%;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:fl 5s ease-in-out infinite}
+.fc svg{width:66%;height:66%}
+.fc small{position:absolute;bottom:-26px;font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.f1{left:9%;top:7%;background:var(--o);rotate:-8deg}.f2{right:9%;top:7%;background:var(--c);rotate:7deg;animation-delay:-1.2s}
+.f3{left:9%;bottom:7%;background:var(--s);rotate:6deg;animation-delay:-2.4s}.f4{right:9%;bottom:7%;background:var(--y);rotate:-6deg;animation-delay:-3.6s}
+.vs{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);padding:10px 18px;border-radius:16px;background:#0c0c11;border:1px solid var(--line);box-shadow:0 0 40px rgba(255,61,110,.45)}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.or{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:700}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px}.row input{text-transform:uppercase;letter-spacing:.2em;font-weight:800}
+#rmsg{font-size:14px;color:var(--mut);margin:0}#rmsg.err{color:#ff8aa6;font-weight:700}
+@media(max-width:780px){.lob{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "ctl"}}
+</style>
+<main>
+<section class="lob" id="lobby">
+  <div class="intro">
+    <h1>Ty proti <span>kamarádovi</span></h1>
+    <p>Oba dostanete stejné otázky. Kdo odpoví správně, bere body, a kdo je rychlejší, bere jich víc. Deset otázek, patnáct vteřin na každou.</p>
+  </div>
+  <figure class="stage" aria-hidden="true"><div class="arena" id="arena"></div></figure>
+  <div class="card ctl">
+    <div><label class="lbl" for="nick">Tvoje přezdívka</label><input id="nick" maxlength="16" autocomplete="off" placeholder="např. Krombi"></div>
+    <button class="btn" data-a="create" id="bcreate" disabled>Založit hru</button>
+    <div class="or">nebo se připoj kódem</div>
+    <div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="KÓD" aria-label="Kód místnosti"><button class="btn alt" data-a="join" id="bjoin" disabled>Připojit</button></div>
+    <p id="rmsg">Načítám online hru…</p>
+    <button class="btn ghost" data-a="solo">Trénink sám</button>
+  </div>
+</section>
+
+<style>
+#game[hidden],#lobby[hidden]{display:none}
+#game{max-width:860px;margin:0 auto;display:grid;gap:18px}
+.code{font-size:clamp(46px,9vw,76px);background:linear-gradient(90deg,var(--y),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.1em}
+.pl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pl li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#0f0f15;border:1px solid var(--line);font-weight:700}
+.pl small{margin-left:auto;font-weight:500;color:var(--mut)}
+.av{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--dk)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.cat{display:grid;justify-items:center;gap:8px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:#0f0f15;color:var(--ink);font-weight:700;font-size:13px;text-align:center;transition:border-color .15s,background .15s}
+.cat i{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;opacity:.45;transition:opacity .15s}.cat i svg{width:70%;height:70%}
+.cat[aria-pressed=true]{border-color:var(--y);background:#1c1c26}.cat[aria-pressed=true] i{opacity:1}
+.stack{display:grid;gap:18px}.acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cat i[data-f]{background:#22222c!important}
+</style>
+<section id="game" hidden></section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<style>
+.sb{display:flex;gap:10px;flex-wrap:wrap}
+.sb>div{flex:1 1 160px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.sb b{font-family:Unbounded,sans-serif;font-size:20px;margin-left:auto}
+.sb span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb em{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--y);color:var(--dk);white-space:nowrap}
+.sb em.no{background:rgba(255,255,255,.08);color:var(--mut)}
+.qc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.art{aspect-ratio:1;border-radius:24px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -16px rgba(0,0,0,.8);animation:pop .35s ease-out}
+.art svg{width:72%;height:72%}.art svg.flag{width:86%;height:auto}.art.fa{background:#22222c!important;border:1px solid var(--line)}.cat i svg.flag,.fc svg.flag{width:84%;height:auto}
+@keyframes pop{from{transform:scale(.8) rotate(-6deg);opacity:0}}
+.qmeta{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.tag{padding:3px 10px;border-radius:999px;color:var(--dk);font-weight:800;font-size:12px}
+.tnum{margin-left:auto;font-family:Unbounded,sans-serif;font-size:24px;color:var(--ink)}
+.tbar{height:8px;border-radius:99px;background:#0f0f15;overflow:hidden;margin:12px 0 16px}
+.tbar i{display:block;height:100%;width:100%;background:var(--y);border-radius:99px;transition:background .3s}
+.qt{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(21px,3.2vw,30px);line-height:1.22}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;align-items:center;gap:14px;min-height:86px;padding:14px 18px;border:0;border-radius:18px;text-align:left;font-weight:800;font-size:18px;color:var(--dk);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),0 14px 30px -14px rgba(0,0,0,.8);transition:transform .12s,opacity .2s,filter .2s}
+.tile svg{width:28px;height:28px;flex:none;opacity:.85}
+.t0{background:var(--c);color:#fff}.t1{background:var(--y)}.t2{background:var(--s)}.t3{background:var(--o)}
+.tile:not(:disabled):hover{transform:translateY(-3px)}
+.tile:disabled{cursor:default;opacity:1}
+.tile.dim{opacity:.3;filter:saturate(.4)}.tile.pick{outline:4px solid #fff;outline-offset:3px}
+.tile .mk{margin-left:auto;font-size:12px;background:rgba(17,17,22,.9);color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.msg{text-align:center;font-weight:700;margin:0;color:#c9c9d8}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#0f0f15;border:1px solid var(--line);font-weight:800;font-size:18px}
+.rank li:first-child{background:linear-gradient(90deg,var(--y),var(--o));color:var(--dk);border:0}
+.rank .n{font-family:Unbounded,sans-serif;width:1.8em}.rank .s{margin-left:auto;font-family:Unbounded,sans-serif}
+.end h2{font-size:clamp(28px,5vw,44px)}
+.trophy{width:96px;height:96px;border-radius:24px;background:var(--y);display:grid;place-items:center;animation:pop .4s ease-out}.trophy svg{width:70%;height:70%}
+@media(max-width:600px){.qc{grid-template-columns:minmax(0,1fr);gap:16px}.art{width:110px;justify-self:center}.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:64px;font-size:17px}}
+</style>
+
+<script>
+{
+const D='#16161c';
+const IC={
+block:`<path d="M50 14 86 32 50 50 14 32z" fill="#6ee06e"/><path d="M14 32 50 50v38L14 70z" fill="#9a6538"/><path d="M86 32 50 50v38l36-18z" fill="#744a28"/><path d="M14 32 50 50 86 32v9L50 59 14 41z" fill="#4cb84c"/><path d="M24 52v6M34 62v6M62 60v6M74 52v6" stroke="#5a3a1e" stroke-width="4"/>`,
+pick:`<path d="M28 82 66 40" stroke="#9a6538" stroke-width="10" stroke-linecap="round"/><path d="M30 26c20-12 44-8 54 10l-8 6c-8-10-22-14-38-8z" fill="#7fe8ff"/><path d="M58 22c10 0 20 6 26 14" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`,
+gem:`<path d="M30 24h40l16 20-36 42-36-42z" fill="#5ee7ff"/><path d="M30 24l10 20h20l10-20M14 44h72M40 44l10 42 10-42" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>`,
+portal:`<rect x="24" y="10" width="52" height="80" rx="4" fill="#24133a"/><rect x="32" y="18" width="36" height="64" fill="#b45cff"/><path d="M42 30c12-6 22 6 12 14s-18 12-8 22c6 6 14 2 14-4" stroke="#f0dcff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+disc:`<circle cx="50" cy="50" r="38" fill="${D}"/><circle cx="50" cy="50" r="28" fill="none" stroke="#3a3a46" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="none" stroke="#3a3a46" stroke-width="2"/><circle cx="50" cy="50" r="11" fill="#ff3d6e"/><circle cx="50" cy="50" r="3" fill="#fff"/><path d="M30 26a34 34 0 0 1 22-10" stroke="#fff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>`,
+eye:`<circle cx="50" cy="50" r="34" fill="#1f8a70"/><ellipse cx="50" cy="50" rx="24" ry="13" fill="#c6f7df"/><circle cx="50" cy="50" r="10" fill="#0b3a2d"/><circle cx="46" cy="46" r="3.5" fill="#fff"/>`,
+book:`<path d="M50 28c-10-8-26-8-36-4v54c10-4 26-4 36 4 10-8 26-8 36-4V24c-10-4-26-4-36 4z" fill="#fff"/><path d="M50 28v54" stroke="#cfcfdc" stroke-width="3"/><path d="M22 38h20M22 48h20M22 58h14M58 38h20M58 48h20M58 58h14" stroke="#cfcfdc" stroke-width="3" stroke-linecap="round"/>`,
+stack:`<rect x="16" y="54" width="32" height="32" rx="5" fill="#ffd2a6"/><rect x="52" y="54" width="32" height="32" rx="5" fill="#fff"/><rect x="34" y="16" width="32" height="32" rx="5" fill="#fff"/><text x="50" y="40" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="${D}">64</text>`,
+crown:`<path d="M16 72 20 30l17 18 13-26 13 26 17-18 4 42z" fill="#fff"/><rect x="16" y="72" width="68" height="11" rx="3" fill="${D}"/><circle cx="50" cy="56" r="6" fill="#ff3d6e"/>`,
+coin:`<circle cx="50" cy="50" r="36" fill="#fff"/><circle cx="50" cy="50" r="27" fill="none" stroke="#e0b800" stroke-width="5"/><path d="M50 32 65 41v18L50 68 35 59V41z" fill="#e0b800"/>`,
+code:`<rect x="10" y="18" width="80" height="64" rx="10" fill="${D}"/><circle cx="21" cy="28" r="3" fill="#ff3d6e"/><circle cx="31" cy="28" r="3" fill="#ffe14d"/><path d="M38 44 28 56l10 12M62 44l10 12-10 12M55 40l-10 32" stroke="#3db8ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+cal:`<rect x="16" y="22" width="68" height="62" rx="9" fill="#fff"/><path d="M16 31a9 9 0 0 1 9-9h50a9 9 0 0 1 9 9v9H16z" fill="${D}"/><path d="M33 16v12M67 16v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g fill="#cfcfdc"><rect x="26" y="48" width="11" height="10" rx="2"/><rect x="44" y="48" width="11" height="10" rx="2"/><rect x="62" y="48" width="11" height="10" rx="2"/><rect x="26" y="64" width="11" height="10" rx="2"/><rect x="62" y="64" width="11" height="10" rx="2"/></g><rect x="44" y="64" width="11" height="10" rx="2" fill="#ff3d6e"/>`,
+pad:`<path d="M28 32h44c13 0 19 11 21 26s-2 24-11 24c-7 0-11-7-15-13H33c-4 6-8 13-15 13-9 0-13-9-11-24s8-26 21-26z" fill="#fff"/><path d="M30 46v16M22 54h16" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cx="67" cy="48" r="5" fill="#ff3d6e"/><circle cx="76" cy="57" r="5" fill="#3db8ff"/><circle cx="58" cy="57" r="5" fill="#ffe14d"/>`,
+target:`<circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="50" r="6" fill="#fff"/><path d="M50 10v20M50 70v20M10 50h20M70 50h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+sword:`<path d="M76 12 86 16 48 60 40 52z" fill="#eef3f8"/><path d="M76 12 86 16 63 42z" fill="#c9d4e0"/><path d="M30 50l20 20" stroke="#ffe14d" stroke-width="8" stroke-linecap="round"/><path d="M38 62 20 80" stroke="#9a6538" stroke-width="9" stroke-linecap="round"/>`,
+city:`<g fill="#fff"><rect x="10" y="50" width="18" height="38" rx="2"/><rect x="30" y="30" width="18" height="58" rx="2"/><rect x="50" y="16" width="20" height="72" rx="2"/><rect x="72" y="42" width="18" height="46" rx="2"/></g><g fill="${D}"><rect x="35" y="38" width="8" height="6"/><rect x="35" y="52" width="8" height="6"/><rect x="56" y="26" width="8" height="6"/><rect x="56" y="40" width="8" height="6"/><rect x="56" y="54" width="8" height="6"/><rect x="77" y="52" width="8" height="6"/><rect x="15" y="60" width="8" height="6"/></g>`,
+bricks:`<g stroke="${D}" stroke-width="3"><rect x="18" y="62" width="21" height="21" fill="#3db8ff"/><rect x="39" y="62" width="21" height="21" fill="#3db8ff"/><rect x="60" y="62" width="21" height="21" fill="#3db8ff"/><rect x="39" y="41" width="21" height="21" fill="#3db8ff"/><rect x="50" y="10" width="21" height="21" fill="#fff"/><rect x="71" y="10" width="21" height="21" fill="#fff"/><rect x="71" y="31" width="21" height="21" fill="#fff"/></g>`,
+globe:`<circle cx="50" cy="50" r="36" fill="#3db8ff"/><path d="M28 28c8 4 6 12 14 14s4 12-2 16 2 14 2 18M64 18c-4 8 6 10 4 18s10 6 16 4M58 64c6-2 10 4 18 2" fill="none" stroke="#6ee06e" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>`,
+mountain:`<path d="M6 86 38 28l16 26 10-14 30 46z" fill="#fff"/><path d="M38 28 28 46l8 4 6-6 6 4z" fill="#cfe6ff"/><path d="M6 86 38 28l6 58z" fill="#000" opacity=".12"/>`,
+wave:`<path d="M6 58c10-10 20-10 30 0s18 10 28 0 20-10 30 0v30H6z" fill="#fff"/><path d="M6 40c10-10 20-10 30 0s18 10 28 0 20-10 30 0" stroke="#fff" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>`,
+pin:`<path d="M50 90S20 60 20 40a30 30 0 0 1 60 0c0 20-30 50-30 50z" fill="#fff"/><circle cx="50" cy="40" r="11" fill="${D}"/>`,
+tower:`<rect x="38" y="32" width="24" height="56" fill="#fff"/><path d="M34 32 50 8 66 32z" fill="${D}"/><circle cx="50" cy="48" r="9" fill="${D}"/><path d="M50 43v5h4" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="44" y="66" width="12" height="22" rx="6" fill="#cfcfdc"/>`,
+spider:`<path d="M38 46 18 30M37 53 12 50M38 60 18 72M41 66 28 86M62 46l20-16M63 53l25-3M62 60l20 12M59 66l13 20" stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="56" r="15" fill="${D}"/><circle cx="50" cy="36" r="9" fill="${D}"/><circle cx="46" cy="34" r="2.5" fill="#ff3d6e"/><circle cx="54" cy="34" r="2.5" fill="#ff3d6e"/>`,
+planet:`<circle cx="50" cy="50" r="22" fill="#fff"/><path d="M38 42c8-4 20-2 28 4" stroke="#ffd2a6" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="42" ry="12" fill="none" stroke="${D}" stroke-width="5" transform="rotate(-20 50 50)"/>`,
+leaf:`<path d="M18 82C18 40 46 16 86 16c0 42-26 66-68 66z" fill="#6ee06e"/><path d="M20 80 66 34" stroke="#2e8b3e" stroke-width="5" stroke-linecap="round"/>`,
+palette:`<path d="M50 12c24 0 40 15 40 34 0 12-10 15-19 12-8-2-12 6-6 12s0 18-15 18C28 88 10 72 10 50s17-38 40-38z" fill="#fff"/><circle cx="32" cy="38" r="7" fill="#ff3d6e"/><circle cx="52" cy="28" r="7" fill="#3db8ff"/><circle cx="70" cy="38" r="7" fill="#ffe14d"/><circle cx="28" cy="60" r="7" fill="#6ee06e"/>`,
+calc:`<rect x="20" y="12" width="60" height="76" rx="10" fill="#fff"/><rect x="28" y="20" width="44" height="18" rx="4" fill="${D}"/><g fill="#cfcfdc"><rect x="28" y="46" width="12" height="11" rx="2"/><rect x="44" y="46" width="12" height="11" rx="2"/><rect x="28" y="63" width="12" height="11" rx="2"/><rect x="44" y="63" width="12" height="11" rx="2"/></g><rect x="60" y="46" width="12" height="28" rx="2" fill="#ff3d6e"/>`,
+chip:`<rect x="24" y="24" width="52" height="52" rx="7" fill="${D}"/><rect x="37" y="37" width="26" height="26" rx="4" fill="#3db8ff"/><path d="M36 12v12M50 12v12M64 12v12M36 76v12M50 76v12M64 76v12M12 36h12M12 50h12M12 64h12M76 36h12M76 50h12M76 64h12" stroke="${D}" stroke-width="5"/>`,
+bolt:`<path d="M58 6 20 56h26l-8 38 40-54H52z" fill="#fff"/>`,
+watch:`<circle cx="50" cy="56" r="32" fill="#fff"/><rect x="42" y="10" width="16" height="10" rx="3" fill="#fff"/><path d="M50 56V36M50 56l13 9" stroke="${D}" stroke-width="6" stroke-linecap="round"/><path d="M74 26l6-6" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+bone:`<path d="M32 36 68 72" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="24" cy="34" r="9" fill="#fff"/><circle cx="34" cy="24" r="9" fill="#fff"/><circle cx="66" cy="78" r="9" fill="#fff"/><circle cx="76" cy="68" r="9" fill="#fff"/>`,
+ball:`<circle cx="50" cy="50" r="36" fill="#fff"/><path d="M50 36l13 10-5 15H42l-5-15z" fill="${D}"/><path d="M50 14v22M63 46l21-6M58 61l12 18M42 61 30 79M37 46l-21-6" stroke="${D}" stroke-width="3"/>`,
+phone:`<rect x="28" y="8" width="44" height="84" rx="10" fill="${D}"/><rect x="32" y="16" width="36" height="66" rx="4" fill="#fff"/><g fill="#3db8ff"><rect x="37" y="24" width="11" height="11" rx="3"/><rect x="52" y="24" width="11" height="11" rx="3" fill="#ff3d6e"/><rect x="37" y="40" width="11" height="11" rx="3" fill="#ffe14d"/><rect x="52" y="40" width="11" height="11" rx="3" fill="#ff8a3d"/></g>`,
+plug:`<path d="M38 12v18M62 12v18" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="M24 30h52v16c0 14-11 24-26 24S24 60 24 46z" fill="${D}"/><path d="M50 70v20" stroke="${D}" stroke-width="7" stroke-linecap="round"/><path d="M48 38l-6 10h8l-4 10" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linejoin="round"/>`,
+battery:`<rect x="14" y="30" width="64" height="40" rx="7" fill="${D}"/><rect x="78" y="42" width="8" height="16" rx="2" fill="${D}"/><rect x="21" y="37" width="30" height="26" rx="3" fill="#6ee06e"/><path d="M64 44v12M58 50h12" stroke="#fff" stroke-width="4"/>`,
+bulb:`<path d="M50 10c-16 0-28 12-28 27 0 10 5 16 11 22 3 3 5 7 5 11h24c0-4 2-8 5-11 6-6 11-12 11-22 0-15-12-27-28-27z" fill="#fff"/><rect x="38" y="74" width="24" height="7" rx="3" fill="${D}"/><rect x="41" y="84" width="18" height="6" rx="3" fill="${D}"/><path d="M42 54l8-12 8 12" stroke="#ff8a3d" stroke-width="4" fill="none" stroke-linejoin="round"/>`,
+meter:`<rect x="14" y="18" width="72" height="64" rx="10" fill="${D}"/><path d="M26 60a24 24 0 0 1 48 0" stroke="#fff" stroke-width="4" fill="none"/><path d="M50 60 62 40" stroke="#ff3d6e" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="60" r="5" fill="#fff"/><text x="50" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Rubik,sans-serif">V</text>`,
+cap:`<path d="M8 50h32M60 50h32" stroke="${D}" stroke-width="6" stroke-linecap="round"/><rect x="37" y="20" width="8" height="60" rx="2" fill="${D}"/><rect x="55" y="20" width="8" height="60" rx="2" fill="${D}"/>`,
+coil:`<path d="M10 68c8-34 22-34 22 0s14 34 22 0 14-34 22 0" stroke="#b5561f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M10 68c8-34 22-34 22 0s14 34 22 0 14-34 22 0" stroke="#ffb27a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+dbolt:`<path d="M58 6 20 56h26l-8 38 40-54H52z" fill="${D}"/>`,
+gpu:`<rect x="6" y="26" width="88" height="42" rx="6" fill="${D}"/><circle cx="32" cy="47" r="15" fill="#2b2b36"/><circle cx="68" cy="47" r="15" fill="#2b2b36"/><path d="M32 34v26M19 47h26M68 34v26M55 47h26" stroke="#fff" stroke-width="3" opacity=".6"/><rect x="16" y="68" width="44" height="7" fill="#e0b800"/>`,
+ram:`<rect x="6" y="32" width="88" height="28" rx="3" fill="#1f7a4d"/><g fill="${D}"><rect x="12" y="38" width="13" height="15"/><rect x="29" y="38" width="13" height="15"/><rect x="58" y="38" width="13" height="15"/><rect x="75" y="38" width="13" height="15"/></g><rect x="8" y="60" width="84" height="7" fill="#e0b800"/><rect x="47" y="60" width="5" height="7" fill="#1f7a4d"/>`,
+fan:`<circle cx="50" cy="50" r="38" fill="${D}"/><g fill="#fff"><path d="M50 50c-4-14 0-26 12-28-2 12-6 20-12 28z"/><path d="M50 50c14-4 26 0 28 12-12-2-20-6-28-12z"/><path d="M50 50c4 14 0 26-12 28 2-12 6-20 12-28z"/><path d="M50 50c-14 4-26 0-28-12 12 2 20 6 28 12z"/></g><circle cx="50" cy="50" r="6" fill="#ff3d6e"/>`,
+monitor:`<rect x="8" y="14" width="84" height="54" rx="6" fill="${D}"/><rect x="14" y="20" width="72" height="42" rx="3" fill="#3db8ff"/><path d="M14 50 34 36l14 10 14-14 24 18v12H14z" fill="#6ee06e"/><path d="M42 68h16l4 12H38z" fill="${D}"/><rect x="28" y="80" width="44" height="6" rx="3" fill="${D}"/>`,
+ssd:`<rect x="8" y="32" width="84" height="34" rx="5" fill="${D}"/><rect x="15" y="39" width="32" height="20" rx="2" fill="#3a3a46"/><rect x="52" y="39" width="16" height="20" rx="2" fill="#3a3a46"/><path d="M83 38v22" stroke="#e0b800" stroke-width="5" stroke-dasharray="2 2"/>`,
+usb:`<path d="M50 14v66" stroke="${D}" stroke-width="5"/><path d="M50 6 41 20h18z" fill="${D}"/><circle cx="50" cy="84" r="8" fill="${D}"/><path d="M50 54 30 40v-8M50 62l20-14v-8" stroke="${D}" stroke-width="5" fill="none"/><circle cx="30" cy="29" r="5" fill="${D}"/><rect x="65" y="30" width="10" height="10" fill="${D}"/>`,
+os:`<rect x="12" y="16" width="76" height="64" rx="8" fill="#fff"/><path d="M12 24a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v8H12z" fill="${D}"/><circle cx="22" cy="24" r="3" fill="#ff3d6e"/><circle cx="31" cy="24" r="3" fill="#ffe14d"/><path d="M24 46h30M24 56h44M24 66h22" stroke="#cfcfdc" stroke-width="5" stroke-linecap="round"/>`,
+trophy:`<path d="M30 14h40v22c0 14-9 24-20 24S30 50 30 36z" fill="${D}"/><path d="M30 22H16c0 14 6 20 16 20M70 22h14c0 14-6 20-16 20" stroke="${D}" stroke-width="6" fill="none"/><rect x="44" y="58" width="12" height="14" fill="${D}"/><rect x="30" y="72" width="40" height="12" rx="3" fill="${D}"/>`
+};
+const FL={
+cz:'<rect width="90" height="30" fill="#fff"/><rect y="30" width="90" height="30" fill="#d7141a"/><path d="M0 0 45 30 0 60z" fill="#11457e"/>',
+de:'<rect width="90" height="20" fill="#000"/><rect y="20" width="90" height="20" fill="#dd0000"/><rect y="40" width="90" height="20" fill="#ffce00"/>',
+fr:'<rect width="30" height="60" fill="#0055a4"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ef4135"/>',
+it:'<rect width="30" height="60" fill="#009246"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ce2b37"/>',
+jp:'<rect width="90" height="60" fill="#fff"/><circle cx="45" cy="30" r="18" fill="#bc002d"/>',
+ua:'<rect width="90" height="30" fill="#0057b7"/><rect y="30" width="90" height="30" fill="#ffd700"/>',
+pl:'<rect width="90" height="30" fill="#fff"/><rect y="30" width="90" height="30" fill="#dc143c"/>',
+at:'<rect width="90" height="60" fill="#c8102e"/><rect y="20" width="90" height="20" fill="#fff"/>',
+se:'<rect width="90" height="60" fill="#006aa7"/><rect x="25" width="11" height="60" fill="#fecc00"/><rect y="24.5" width="90" height="11" fill="#fecc00"/>',
+fi:'<rect width="90" height="60" fill="#fff"/><rect x="25" width="13" height="60" fill="#002f6c"/><rect y="23.5" width="90" height="13" fill="#002f6c"/>',
+no:'<rect width="90" height="60" fill="#ba0c2f"/><rect x="23" width="16" height="60" fill="#fff"/><rect y="22" width="90" height="16" fill="#fff"/><rect x="27" width="8" height="60" fill="#00205b"/><rect y="26" width="90" height="8" fill="#00205b"/>',
+dk:'<rect width="90" height="60" fill="#c8102e"/><rect x="25" width="10" height="60" fill="#fff"/><rect y="25" width="90" height="10" fill="#fff"/>',
+ch:'<rect width="90" height="60" fill="#da291c"/><rect x="39" y="12" width="12" height="36" fill="#fff"/><rect x="27" y="24" width="36" height="12" fill="#fff"/>',
+nl:'<rect width="90" height="20" fill="#ae1c28"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#21468b"/>',
+ru:'<rect width="90" height="20" fill="#fff"/><rect y="20" width="90" height="20" fill="#0039a6"/><rect y="40" width="90" height="20" fill="#d52b1e"/>',
+hu:'<rect width="90" height="20" fill="#ce2939"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#477050"/>',
+ee:'<rect width="90" height="20" fill="#0072ce"/><rect y="20" width="90" height="20" fill="#000"/><rect y="40" width="90" height="20" fill="#fff"/>',
+ie:'<rect width="30" height="60" fill="#169b62"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ff883e"/>',
+be:'<rect width="30" height="60" fill="#000"/><rect x="30" width="30" height="60" fill="#fdda24"/><rect x="60" width="30" height="60" fill="#ef3340"/>'
+};
+const Q=[
+["m","Kolik bloků obsidiánu stačí na portál do Netheru, když vynecháš rohy?","10","8","12","14","portal"],
+["m","Co padne z Creepera, kterého zabije šíp od Skeletona?","Hudební disk","Diamant","TNT","Ender perla","disc"],
+["m","Kolik železných bloků potřebuješ na stavbu železného golema?","4","3","5","2","block"],
+["m","Jaký nejslabší krumpáč vytěží diamantovou rudu?","Železný","Kamenný","Zlatý","Dřevěný","pick"],
+["m","Z čeho vyrobíš Eye of Ender?","Ender perla a blaze prášek","Ender perla a redstone","Oko pavouka a zlato","Blaze tyč a obsidián","eye"],
+["m","Který blok udělá z vesničana knihovníka?","Řečnický pult","Knihovna","Kartografický stůl","Varný stojan","book"],
+["m","Kolik kusů většiny bloků se vejde do jednoho slotu?","64","99","100","32","stack"],
+["m","Ve kterém biomu se objevuje Warden?","Deep Dark","Nether","End","Lush Caves","block"],
+["m","Který boss čeká hráče v Endu?","Ender Dragon","Wither","Warden","Elder Guardian","crown"],
+["m","Jak se jmenuje měna v Robloxu?","Robux","V-Bucks","Coins","Gems","coin"],
+["m","V jakém jazyce se programuje v Roblox Studiu?","Luau","Python","C#","JavaScript","code"],
+["m","Ve kterém roce vyšel Roblox?","2006","2004","2009","2012","cal"],
+["m","Z jakého materiálu je nejlepší brnění a meče v Minecraftu?","Netherit","Diamant","Smaragd","Železo","gem"],
+["h","Kolik hráčů má jeden tým ve Valorantu?","5","4","6","3","target"],
+["h","Jak se jmenuje hlavní hrdina série The Legend of Zelda?","Link","Zelda","Ganon","Navi","sword"],
+["h","Ve které hře najdeš slavnou mapu Dust II?","Counter-Strike","Valorant","Call of Duty","Overwatch","target"],
+["h","Která firma vyrábí PlayStation?","Sony","Microsoft","Nintendo","Samsung","pad"],
+["h","Která firma udělala Fortnite?","Epic Games","Valve","Riot Games","Mojang","pad"],
+["h","Jak se jmenuje Mariův bratr?","Luigi","Wario","Toad","Yoshi","pad"],
+["h","Ve kterém městě se odehrává GTA V?","Los Santos","Vice City","Liberty City","San Fierro","city"],
+["h","Jakou barvu má duch Blinky v Pac-Manovi?","Červenou","Růžovou","Modrou","Oranžovou","pad"],
+["h","Ze které země pochází Tetris?","SSSR (Rusko)","Japonsko","USA","Finsko","bricks"],
+["h","Které české studio vytvořilo první Mafii?","Illusion Softworks","Warhorse Studios","Bohemia Interactive","Amanita Design","city"],
+["h","Jak se jmenuje česká hra o Jindřichovi ze Skalice?","Kingdom Come: Deliverance","Mafia","Arma","Machinarium","sword"],
+["h","Jak se jmenuje herní obchod od firmy Valve?","Steam","Epic Games Store","GOG","Origin","pad"],
+["h","Kolik hráčů nastoupí do jednoho klasického zápasu Fortnite Battle Royale?","100","50","64","150","target"],
+["h","Které studio vytvořilo Minecraft?","Mojang","Valve","Ubisoft","Blizzard","block"],
+["p","Jak se česky řekne CPU?","Procesor","Grafická karta","Operační paměť","Pevný disk","chip"],
+["p","Která součástka v PC počítá grafiku ve hrách?","Grafická karta","Zdroj","Síťová karta","Zvuková karta","gpu"],
+["p","Co znamená zkratka RAM?","Random Access Memory","Rapid Action Module","Read And Memory","Real Audio Mode","ram"],
+["p","Do které součástky se zapojují všechny ostatní?","Základní deska","Procesor","Skříň","Zdroj","chip"],
+["p","Která součástka dodává do PC elektřinu?","Zdroj","Základní deska","Chladič","Baterie BIOSu","plug"],
+["p","Který z těchto disků je nejrychlejší?","NVMe SSD","Pevný disk HDD","DVD","Disketa","ssd"],
+["p","Která firma vyrábí grafické karty GeForce?","NVIDIA","AMD","Intel","ASUS","gpu"],
+["p","Která firma vyrábí procesory Ryzen?","AMD","Intel","NVIDIA","Apple","chip"],
+["p","K čemu slouží teplovodivá pasta?","Převádí teplo z procesoru do chladiče","Lepí procesor k desce","Chrání desku proti vodě","Zrychluje RAM","fan"],
+["p","Co znamená FPS ve hrách?","Snímky za sekundu","Rychlost připojení","Počet hráčů","Velikost mapy","monitor"],
+["p","Co znamená zkratka USB?","Universal Serial Bus","Ultra Speed Boost","United System Board","Universal Sound Box","usb"],
+["p","Kolik bitů mají dnešní běžné procesory v PC?","64","32","16","128","chip"],
+["p","Jak se jmenuje operační systém od Microsoftu?","Windows","macOS","Linux","Android","os"],
+["e","V jakých jednotkách se měří elektrické napětí?","Volt","Ampér","Ohm","Watt","meter"],
+["e","V jakých jednotkách se měří elektrický odpor?","Ohm","Volt","Joule","Hertz","coil"],
+["e","V jakých jednotkách se měří elektrický proud?","Ampér","Volt","Watt","Ohm","dbolt"],
+["e","Jaké napětí je v běžné zásuvce v Česku?","230 V","110 V","400 V","12 V","plug"],
+["e","Co znamená zkratka LED?","Dioda vyzařující světlo","Lampa s elektrickým drátem","Laserový energetický displej","Lehká elektrická deska","bulb"],
+["e","Která součástka uchovává elektrický náboj?","Kondenzátor","Rezistor","Dioda","Transformátor","cap"],
+["e","Který kov se nejčastěji používá v elektrických kabelech?","Měď","Železo","Zlato","Olovo","coil"],
+["e","Jak zní Ohmův zákon?","U = R · I","U = R / I","U = I / R","U = R + I","calc"],
+["e","Jakou frekvenci má proud v zásuvce v Česku?","50 Hz","60 Hz","100 Hz","230 Hz","dbolt"],
+["e","Kolik voltů má běžná tužková baterie AA?","1,5 V","3 V","9 V","12 V","battery"],
+["e","Čím se měří elektrické napětí?","Voltmetrem","Teploměrem","Barometrem","Tachometrem","meter"],
+["f","Které zemi patří tahle vlajka?","Česko","Slovensko","Polsko","Slovinsko","f:cz"],
+["f","Které zemi patří tahle vlajka?","Německo","Belgie","Rakousko","Španělsko","f:de"],
+["f","Které zemi patří tahle vlajka?","Francie","Itálie","Nizozemsko","Rusko","f:fr"],
+["f","Které zemi patří tahle vlajka?","Itálie","Irsko","Maďarsko","Mexiko","f:it"],
+["f","Které zemi patří tahle vlajka?","Japonsko","Jižní Korea","Čína","Bangladéš","f:jp"],
+["f","Které zemi patří tahle vlajka?","Ukrajina","Švédsko","Kazachstán","Rumunsko","f:ua"],
+["f","Které zemi patří tahle vlajka?","Polsko","Indonésie","Monako","Rakousko","f:pl"],
+["f","Které zemi patří tahle vlajka?","Rakousko","Polsko","Lotyšsko","Dánsko","f:at"],
+["f","Které zemi patří tahle vlajka?","Švédsko","Finsko","Norsko","Island","f:se"],
+["f","Které zemi patří tahle vlajka?","Finsko","Švédsko","Island","Řecko","f:fi"],
+["f","Které zemi patří tahle vlajka?","Norsko","Island","Dánsko","Velká Británie","f:no"],
+["f","Které zemi patří tahle vlajka?","Dánsko","Švýcarsko","Norsko","Anglie","f:dk"],
+["f","Které zemi patří tahle vlajka?","Švýcarsko","Dánsko","Rakousko","Gruzie","f:ch"],
+["f","Které zemi patří tahle vlajka?","Nizozemsko","Chorvatsko","Francie","Rusko","f:nl"],
+["f","Které zemi patří tahle vlajka?","Rusko","Slovensko","Srbsko","Slovinsko","f:ru"],
+["f","Které zemi patří tahle vlajka?","Maďarsko","Itálie","Bulharsko","Írán","f:hu"],
+["f","Které zemi patří tahle vlajka?","Estonsko","Lotyšsko","Litva","Finsko","f:ee"],
+["f","Které zemi patří tahle vlajka?","Irsko","Itálie","Mexiko","Indie","f:ie"],
+["f","Které zemi patří tahle vlajka?","Belgie","Německo","Rumunsko","Moldavsko","f:be"],
+["z","Jaké je hlavní město Austrálie?","Canberra","Sydney","Melbourne","Perth","globe"],
+["z","Která řeka je nejdelší na území Česka?","Vltava","Labe","Morava","Odra","wave"],
+["z","Jak se jmenuje nejvyšší hora Česka?","Sněžka","Praděd","Lysá hora","Ještěd","mountain"],
+["z","Kolik krajů má Česko i s Prahou?","14","13","12","16","pin"],
+["z","Ve kterém městě stojí Big Ben?","Londýn","Dublin","Edinburgh","Manchester","tower"],
+["z","Jaké je hlavní město Polska?","Varšava","Krakov","Gdaňsk","Vratislav","pin"],
+["z","Jak se jmenuje nejvyšší hora světa?","Mount Everest","K2","Mont Blanc","Kilimandžáro","mountain"],
+["z","Který oceán je největší?","Tichý","Atlantský","Indický","Severní ledový","wave"],
+["z","Jaké je hlavní město Kanady?","Ottawa","Toronto","Vancouver","Montreal","globe"],
+["z","Ve které zemi leží Machu Picchu?","Peru","Mexiko","Chile","Brazílie","mountain"],
+["z","Jaké je hlavní město Turecka?","Ankara","Istanbul","Izmir","Antalya","pin"],
+["z","Které moře omývá Chorvatsko?","Jaderské","Černé","Baltské","Egejské","wave"],
+["v","Kolik nohou má pavouk?","8","6","10","12","spider"],
+["v","Kolik planet má Sluneční soustava?","8","9","7","10","planet"],
+["v","Jakou chemickou značku má zlato?","Au","Ag","Zl","Go","coin"],
+["v","Kdo namaloval Monu Lisu?","Leonardo da Vinci","Michelangelo","Picasso","Van Gogh","palette"],
+["v","Kolik je 7 × 8?","56","54","63","48","calc"],
+["v","Jaký plyn rostliny potřebují k fotosyntéze?","Oxid uhličitý","Kyslík","Dusík","Helium","leaf"],
+["v","Kolik bitů má jeden bajt?","8","4","16","10","chip"],
+["v","Kdo spolu s Paulem Allenem založil Microsoft?","Bill Gates","Steve Jobs","Elon Musk","Mark Zuckerberg","code"],
+["v","Jak rychle zhruba letí světlo?","300 000 km/s","30 000 km/s","3 000 km/s","3 000 000 km/s","bolt"],
+["v","Které suchozemské zvíře je nejrychlejší?","Gepard","Lev","Antilopa","Kůň","watch"],
+["v","Ve kterém roce začala druhá světová válka?","1939","1914","1945","1938","cal"],
+["v","Ve kterém roce vyšel první iPhone?","2007","2005","2009","2010","phone"],
+["v","Kolik kostí má dospělý člověk?","206","180","250","312","bone"],
+["v","Kolik hráčů má fotbalový tým na hřišti?","11","10","12","9","ball"]
+];
+const CATS={m:["Minecraft a Roblox","#ff8a3d","block"],h:["Počítačové hry","#ff3d6e","pad"],p:["PC a komponenty","#9b7bff","gpu"],e:["Elektro","#ffe14d","dbolt"],f:["Vlajky","#e9e9f2","f:cz"],z:["Zeměpis","#3db8ff","globe"],v:["Všeobecné","#39d9b0","bolt"]};
+const LOB=['m','h','p','f'];
+const svg=k=>k.startsWith('f:')?`<svg viewBox="-6 -6 102 72" class="flag"><rect x="-1" y="-1" width="92" height="62" rx="5" fill="rgba(0,0,0,.25)"/><clipPath id="fc${k.slice(2)}"><rect width="90" height="60" rx="4"/></clipPath><g clip-path="url(#fc${k.slice(2)})">${FL[k.slice(2)]||''}</g></svg>`:`<svg viewBox="0 0 100 100">${IC[k]||IC.bolt}</svg>`;
+const SH=['<path d="M15 3 28 27H2z" fill="currentColor"/>','<path d="M15 2 28 15 15 28 2 15z" fill="currentColor"/>','<circle cx="15" cy="15" r="13" fill="currentColor"/>','<rect x="3" y="3" width="24" height="24" rx="4" fill="currentColor"/>'];
+const COL=['#ff3d6e','#3db8ff','#ffe14d','#ff8a3d','#6ee06e','#fff'];
+const T=15000;
+const $=s=>document.querySelector(s), game=$('#game'), lobby=$('#lobby'), rmsg=$('#rmsg'), chip=$('#chip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
+let peer=null, conns=[], hostConn=null, myId=null, isHost=false, list=[], online=false, R=null, solo=false, me={}, code='', hostT=0, qKey='', qStart=0, sig='', cats=new Set(['m']), rs='wait';
+try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
+$('#arena').innerHTML=LOB.map(k=>CATS[k]).map((c,i)=>`<div class="fc f${i+1}" style="background:${c[1]}">${svg(c[2])}</div>`).join('')+'<div class="vs">VS</div>';
+
+function lobbyMsg(t,err){rmsg.textContent=t;rmsg.className=err?'err':''}
+function updLobby(){
+  const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').disabled=!ok;
+  if(rs==='ok')lobbyMsg('Online hra je připravená. Založ hru a pošli kamarádovi kód.');
+  else if(rs==='none')lobbyMsg('Nepodařilo se načíst online část. Zkontroluj internet a obnov stránku. Trénink jde i tak.',true);
+}
+function libCheck(n){if(window.Peer){rs='ok';updLobby()}else if(n>40){rs='none';updLobby()}else setTimeout(()=>libCheck(n+1),250)}
+libCheck(0);
+
+function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
+  if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
+const pres={};
+function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
+function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;
+  if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);
+  if(p.ans===null)o.ans=null;else if(p.ans&&typeof p.ans==='object')o.ans={g:String(p.ans.g).slice(0,12),q:+p.ans.q|0,c:+p.ans.c|0,ms:Math.max(0,+p.ans.ms||0)};
+  return o}
+function players(){
+  if(solo)return[{peer:'me',presence:me,sameTab:true}];
+  const out=[];let self=false;
+  for(const [id,pr] of list){
+    if(id===myId){self=true;out.push({peer:id,presence:me,sameTab:true})}
+    else if(pr&&typeof pr.nick==='string')out.push({peer:id,presence:pr,sameTab:false})}
+  if(!self&&me.nick)out.unshift({peer:'me',presence:me,sameTab:true});
+  return out.filter(p=>p.presence&&p.presence.nick);
+}
+const hostP=()=>players().find(p=>p.presence.host===true);
+function validG(g){return g&&typeof g==='object'&&typeof g.id==='string'&&Array.isArray(g.qs)&&g.qs.length>0&&g.qs.every(x=>Array.isArray(x)&&Q[x[0]]&&/^[0-3]{4}$/.test(x[1])&&new Set(x[1]).size===4)&&Number.isInteger(g.q)&&g.q>=0&&g.q<g.qs.length&&['q','r','end'].includes(g.ph)}
+function curG(){const h=hostP();const g=h&&h.presence.g;return validG(g)?g:null}
+const nameOf=(g,peer,ps)=>{const p=ps.find(x=>x.peer===peer);return p?p.presence.nick:(g&&g.nm&&g.nm[peer])||'Hráč'};
+const av=(n,i)=>`<i class="av" style="background:${COL[i%COL.length]}">${esc(String(n).trim().charAt(0).toUpperCase()||'?')}</i>`;
+
+function render(){
+  const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!inGame;
+  chip.textContent=solo?'Trénink':code?'Místnost '+code.toUpperCase():'';
+  if(!inGame){sig='';return}
+  const ps=players(),h=hostP(),g=curG();
+  const s=JSON.stringify([ps.map(p=>[p.peer,p.presence.nick,p.presence.ans,!!p.presence.host]),h&&h.peer,g,[...cats]]);
+  if(s===sig)return;sig=s;
+  if(!h){game.innerHTML=`<div class="card stack"><h2>Hledám hostitele…</h2><p style="margin:0;color:var(--mut)">V místnosti ${esc(code.toUpperCase())} zatím nikdo není. Zkontroluj kód, nebo počkej, až kamarád hru založí.</p><div class="acts"><button class="btn ghost" data-a="leave">Zpět</button></div></div>`;return}
+  if(!g)return renderWait(ps,h);
+  if(g.ph==='end')return renderEnd(g,ps);
+  const it=g.qs[g.q],q=Q[it[0]],perm=it[1],corr=perm.indexOf('0'),cat=CATS[q[0]];
+  const key=g.id+':'+g.q;if(key!==qKey){qKey=key;qStart=Date.now();if(me.host)hostT=qStart}
+  const mine=me.ans&&me.ans.g===g.id&&me.ans.q===g.q?me.ans.c:-1, rev=g.ph==='r', res=rev&&g.res||{};
+  const sb=ps.map((p,i)=>{const a=p.presence.ans,done=a&&a.g===g.id&&a.q===g.q,r=res[p.peer];
+    const badge=rev?(r&&r[1]>0?`<em>+${esc(r[1])}</em>`:`<em class="no">+0</em>`):(done?'<em>hotovo</em>':'<em class="no">přemýšlí</em>');
+    return `<div>${av(p.presence.nick,i)}<span>${esc(p.presence.nick)}${p.sameTab?' (ty)':''}</span>${badge}<b>${esc((g.sc&&g.sc[p.peer])||0)}</b></div>`}).join('');
+  const tiles=[0,1,2,3].map(i=>{const txt=q[2+ +perm[i]];let cl='tile t'+i,mk='';
+    if(rev){const who=ps.filter(p=>res[p.peer]&&res[p.peer][0]===i).map(p=>p.sameTab?'ty':p.presence.nick);
+      if(i===corr)mk=`<span class="mk">${who.length?'správně: '+esc(who.join(', ')):'správně'}</span>`;else{cl+=' dim';if(who.length)mk=`<span class="mk">${esc(who.join(', '))}</span>`}}
+    else if(mine>=0){cl+=i===mine?' pick':' dim'}
+    return `<button class="${cl}" data-a="ans" data-i="${i}" ${rev||mine>=0?'disabled':''}><svg viewBox="0 0 30 30">${SH[i]}</svg>${esc(txt)}${mk}</button>`}).join('');
+  const msg=rev?(mine===corr?'Správně!':mine<0?'Nestihl jsi odpovědět.':'Tohle nevyšlo.'):(mine>=0?'Odpověď je zamčená. Čekáme na ostatní…':'');
+  game.innerHTML=`<div class="sb">${sb}</div>
+  <div class="card qc"><div class="art${q[6].startsWith('f:')?' fa':''}" style="background:${cat[1]}">${svg(q[6])}</div>
+  <div><div class="qmeta"><span>Otázka ${g.q+1} / ${g.qs.length}</span><span class="tag" style="background:${cat[1]}">${esc(cat[0])}</span><span class="tnum" id="tnum">${rev?'':'15'}</span></div>
+  <div class="tbar"><i id="tbar"></i></div><h2 class="qt">${esc(q[1])}</h2></div></div>
+  <div class="tiles">${tiles}</div>${msg?`<p class="msg">${msg}</p>`:''}`;
+  tick();
+}
+
+function renderWait(ps,h){
+  const host=!!me.host;
+  const list=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':'hráč'}</small></li>`).join('');
+  const chips=Object.entries(CATS).map(([k,v])=>`<button class="cat" role="radio" data-a="cat" data-k="${k}" aria-pressed="${cats.has(k)}" aria-checked="${cats.has(k)}"><i style="background:${v[1]}"${k==='f'?' data-f':''}>${svg(v[2])}</i>${v[0]}</button>`).join('');
+  game.innerHTML=`<div class="card stack">
+  ${solo?'<h2>Trénink</h2><p style="margin:0;color:var(--mut)">Zkus si otázky sám, než vyzveš kamaráda.</p>':`<div><p class="lbl">Kód místnosti</p><div class="code disp">${esc(code.toUpperCase())}</div></div>
+  <div class="acts"><button class="btn" data-a="copy">Zkopírovat kód</button></div>
+  <p style="margin:0;color:#c9c9d8">Pošli kamarádovi odkaz na tuhle stránku a kód. Otevře ji, napíše přezdívku, zadá kód a klikne na Připojit.</p><div class="acts"><button class="btn ghost" data-a="link">Zkopírovat odkaz na hru</button></div>
+  <div><p class="lbl">Hráči v místnosti (${ps.length})</p><ul class="pl">${list}</ul></div>`}
+  ${host?`<div><p class="lbl">Vyber mód (hraje se vždycky jen jeden)</p><div class="cats" role="radiogroup">${chips}</div></div>
+  ${!solo&&ps.length<2?'<p class="lbl" style="margin:0">Kamarád ještě není připojený. Až se objeví v seznamu, spusť kvíz.</p>':''}
+  <div class="acts"><button class="btn" data-a="start" ${cats.size?'':'disabled'}>Spustit kvíz</button><button class="btn ghost" data-a="leave">Odejít</button></div>`
+  :`<p class="msg" style="text-align:left">Čekáme, až ${esc(h.presence.nick)} spustí kvíz…</p><div class="acts"><button class="btn ghost" data-a="leave">Odejít</button></div>`}
+  </div>`;
+}
+
+function renderEnd(g,ps){
+  const ids=Object.keys(g.sc||{}).sort((a,b)=>(g.sc[b]||0)-(g.sc[a]||0));
+  const top=ids.length?g.sc[ids[0]]:0, tie=ids.length>1&&g.sc[ids[1]]===top;
+  const title=solo?`Máš ${top} bodů`:tie?'Remíza!':`Vyhrává ${nameOf(g,ids[0],ps)}!`;
+  const rows=ids.map((id,i)=>`<li><span class="n">${i+1}.</span>${esc(nameOf(g,id,ps))}<span class="s">${esc(g.sc[id]||0)}</span></li>`).join('');
+  game.innerHTML=`<div class="card stack end"><div class="trophy">${svg('trophy')}</div><h2>${esc(title)}</h2><ol class="rank">${rows}</ol>
+  <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':`<p class="msg" style="text-align:left">Hostitel může spustit další kolo.</p>`}<button class="btn ghost" data-a="leave">Odejít</button></div></div>`;
+}
+
+function start(){
+  const pool=shuffle(Q.map((q,i)=>i).filter(i=>cats.has(Q[i][0]))).slice(0,10);if(!pool.length)return;
+  const qs=pool.map(i=>[i,shuffle(['0','1','2','3']).join('')]);
+  const sc={},nm={};for(const p of players()){sc[p.peer]=0;nm[p.peer]=p.presence.nick}
+  hostT=Date.now();setMe({ans:null,g:{id:rid(6),qs,q:0,ph:'q',sc,nm,res:null}});
+}
+function answer(i){
+  const g=curG();if(!g||g.ph!=='q')return;
+  if(me.ans&&me.ans.g===g.id&&me.ans.q===g.q)return;
+  const ms=Date.now()-qStart;if(ms>T)return;
+  setMe({ans:{g:g.id,q:g.q,c:i,ms}});
+}
+function tick(){
+  const g=curG();
+  if(g&&g.ph==='q'){const left=Math.max(0,T-(Date.now()-qStart)),b=$('#tbar'),n=$('#tnum');
+    if(b){b.style.width=(left/T*100)+'%';b.style.background=left<5000?'var(--c)':'var(--y)'}if(n)n.textContent=Math.ceil(left/1000)}
+  else{const b=$('#tbar');if(b)b.style.width='0%'}
+  if(!me.host||!g)return;
+  const now=Date.now(),ps=players();
+  if(g.ph==='q'){
+    const all=ps.every(p=>{const a=p.presence.ans;return a&&a.g===g.id&&a.q===g.q});
+    if(all||now-hostT>T+1500){
+      const corr=g.qs[g.q][1].indexOf('0'),res={},sc={...g.sc},nm={...(g.nm||{})};
+      for(const p of ps){const a=p.presence.ans;let c=-1,pts=0;
+        if(a&&a.g===g.id&&a.q===g.q&&Number.isInteger(a.c)){c=a.c;const ms=Math.max(0,+a.ms||0);if(c===corr)pts=100+Math.round(100*Math.max(0,1-ms/T))}
+        res[p.peer]=[c,pts];sc[p.peer]=(sc[p.peer]||0)+pts;nm[p.peer]=String(p.presence.nick).slice(0,16)}
+      hostT=now;setMe({g:{...g,ph:'r',res,sc,nm}});
+    }
+  }else if(g.ph==='r'&&now-hostT>4500){
+    hostT=now;setMe({g:g.q+1<g.qs.length?{...g,q:g.q+1,ph:'q',res:null}:{...g,ph:'end'}});
+  }
+}
+setInterval(tick,150);
+
+const PFX='kvizduel-krombi-';
+function enter(c,host,tries){
+  const nick=$('#nick').value.trim().slice(0,16);
+  if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
+  try{localStorage.setItem('kd-nick',nick)}catch(e){}
+  if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
+  lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
+  const pr=host?new Peer(PFX+c):new Peer();peer=pr;
+  pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
+    if(host){code=c;list=[[myId,me]];render();
+      pr.on('connection',cn=>{conns.push(cn);
+        cn.on('data',d=>{if(d&&d.t==='p'){pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in pres[cn.peer])if(pres[cn.peer][k]===null)delete pres[cn.peer][k];broadcast();sig='';render()}});
+        cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
+    else{const cn=pr.connect(PFX+c,{reliable:true});hostConn=cn;
+      cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
+      cn.on('data',d=>{if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
+      cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
+  pr.on('error',e=>{const t=e&&e.type;
+    if(t==='unavailable-id'&&host&&(tries||0)<5){pr.destroy();return enter(rid(4),true,(tries||0)+1)}
+    if(code&&t!=='peer-unavailable')return;
+    pr.destroy();peer=null;online=false;
+    lobbyMsg(t==='peer-unavailable'?'Místnost s tímhle kódem neexistuje. Zkontroluj kód.':'Připojení se nepovedlo. Zkus to znovu.',true)});
+}
+function leave(){if(peer)try{peer.destroy()}catch(e){};peer=null;hostConn=null;conns=[];for(const k in pres)delete pres[k];list=[];online=false;isHost=false;code='';solo=false;me={};sig='';qKey='';render();updLobby()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='create')enter(rid(4),true);
+  else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
+  else if(a==='solo'){solo=true;me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
+  else if(a==='leave')leave();
+  else if(a==='link'){navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Odkaz zkopírován'},()=>{b.textContent=location.href.split('#')[0]})}
+  else if(a==='copy'){navigator.clipboard.writeText(code.toUpperCase()).then(()=>{b.textContent='Zkopírováno'},()=>{b.textContent='Kód: '+code.toUpperCase()})}
+  else if(a==='cat'){cats=new Set([b.dataset.k]);render()}
+  else if(a==='start')start();
+  else if(a==='again'){qKey='';setMe({g:null,ans:null})}
+  else if(a==='ans')answer(+b.dataset.i);
+});
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
+}
+</script>
+</body>
+</html>
