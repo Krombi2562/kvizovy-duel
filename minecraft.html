@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft kvíz · Krombi25</title>
+<meta name="description" content="Minecraft kvíz pro dva hráče. Odpověď se píše, kdo napíše správně a rychleji, bere víc bodů.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23000%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#161618;--line:rgba(255,255,255,.1);--ink:#f5f5f7;--mut:#a1a1a6;--ac:#2997ff;--acr:41,151,255;--ok:#30d158;--bad:#ff453a;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;background-image:radial-gradient(900px 600px at 80% -10%,rgba(94,190,80,.16),transparent 70%),radial-gradient(800px 600px at -10% 40%,rgba(var(--acr),.12),transparent 70%);background-attachment:fixed}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600;font-size:17px;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:scale(1.03);box-shadow:0 10px 40px -10px rgba(var(--acr),.7)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.gh{background:rgba(255,255,255,.08);color:var(--ink)}
+.btn.gh:hover{box-shadow:none;background:rgba(255,255,255,.14)}
+.glass{background:rgba(30,30,32,.6);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line)}
+input{width:100%;min-height:56px;font-size:18px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--acr),.2)}
+.lbl{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:0 auto;padding:0 max(20px,4vw);height:56px;display:flex;align-items:center;gap:18px}
+.top b{font-weight:700;font-size:18px}
+.top a.bk{color:var(--mut);font-size:14px}
+#chip{margin-left:auto;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+#chip:empty{display:none}
+main{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,64px) max(20px,4vw) 80px}
+</style>
+<header class="top"><div class="in"><a class="bk" href="./">← Krombi25</a><b>Minecraft kvíz</b><span id="chip"></span></div></header>
+<main>
+
+<style>
+.lob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lob .ey{color:#6fd44f;font-weight:600;font-size:17px}
+.lob h1{font-size:clamp(48px,7vw,92px);font-weight:800;letter-spacing:-.05em;margin:10px 0 0}
+.lob p{color:var(--mut);font-size:clamp(18px,1.7vw,22px);font-weight:500;max-width:34ch;margin:18px 0 0}
+.how{display:grid;gap:10px;margin-top:28px;max-width:420px}
+.how div{display:flex;gap:12px;align-items:center;color:#d2d2d7;font-size:16px}
+.how i{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:rgba(111,212,79,.15);color:#6fd44f}
+.ctl{border-radius:28px;padding:clamp(24px,3vw,36px);display:grid;gap:16px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px}.row input{text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+#rmsg{margin:0;font-size:14px;color:var(--mut)}#rmsg.err{color:var(--bad);font-weight:600}
+@media(max-width:820px){.lob{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lob" id="lobby">
+  <div>
+    <span class="ey">Krombi25 · Herna</span>
+    <h1>Minecraft kvíz.</h1>
+    <p>Žádné možnosti na výběr. Odpověď musíš napsat sám, a rychleji než kamarád.</p>
+    <div class="how"><div><i>1</i>Založ místnost a pošli kamarádovi kód.</div><div><i>2</i>Na každou otázku máš 20 vteřin.</div><div><i>3</i>Háčky ani malé překlepy nevadí. Česky i anglicky.</div></div>
+  </div>
+  <div class="ctl glass">
+    <div><label class="lbl" for="nick">Tvoje přezdívka</label><input id="nick" maxlength="16" autocomplete="off" placeholder="např. Krombi25"></div>
+    <button class="btn" data-a="create" id="bcreate" disabled>Založit hru</button>
+    <div class="or">nebo se připoj kódem</div>
+    <div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="KÓD" aria-label="Kód místnosti"><button class="btn gh" data-a="join" id="bjoin" disabled>Připojit</button></div>
+    <p id="rmsg">Načítám online hru…</p>
+    <button class="btn gh" data-a="solo">Trénink sám</button>
+  </div>
+</section>
+
+<style>
+#game[hidden],#lobby[hidden]{display:none}
+#game{max-width:860px;margin:0 auto;display:grid;gap:18px}
+.card{border-radius:28px;padding:clamp(24px,3.4vw,40px)}
+.code{font-size:clamp(56px,10vw,96px);font-weight:800;letter-spacing:.12em;color:#6fd44f;line-height:1}
+.pl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pl li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);font-weight:600}
+.pl small{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px}
+.av{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#000}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.stack{display:grid;gap:20px}
+.sb{display:flex;gap:10px;flex-wrap:wrap}
+.sb>div{flex:1 1 170px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:18px}
+.sb span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb em{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--mut);white-space:nowrap}
+.sb em.y{background:rgba(var(--acr),.2);color:var(--ac)}.sb em.ok{background:rgba(48,209,88,.18);color:var(--ok)}.sb em.no{background:rgba(255,69,58,.18);color:var(--bad)}
+.sb b{margin-left:auto;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.qm{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;font-weight:600}
+.qm .t{margin-left:auto;font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.tb{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 22px}
+.tb i{display:block;height:100%;width:100%;background:var(--ac);border-radius:6px;transition:background .3s}
+.qt{font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.ans{display:flex;gap:10px;margin-top:26px}
+.ans input{font-size:20px;min-height:62px}
+.ans .btn{min-height:62px}
+.hint{color:var(--mut);font-size:14px;margin-top:10px}
+.sent{margin-top:22px;padding:16px 20px;border-radius:16px;background:rgba(var(--acr),.12);color:#cfe6ff;font-weight:500}
+.rv{text-align:center}
+.rv small{color:var(--mut);font-size:14px;font-weight:600}
+.rv .big{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.03em;color:#6fd44f;margin:6px 0 4px;line-height:1.05}
+.res{display:grid;gap:8px;margin-top:22px;text-align:left}
+.res div{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05)}
+.res .w{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res .p{margin-left:auto;font-weight:700;white-space:nowrap}
+.res .ok .p{color:var(--ok)}.res .no .p{color:var(--bad)}
+.mk{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;color:#000}
+.ok .mk{background:var(--ok)}.no .mk{background:var(--bad)}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.05);font-weight:700;font-size:19px}
+.rank li:first-child{background:linear-gradient(90deg,rgba(111,212,79,.3),rgba(var(--acr),.25))}
+.rank .s{margin-left:auto;font-size:24px}
+.end h2{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.04em}
+.pop{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.shake{animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+@media(max-width:560px){.ans{flex-direction:column}}
+</style>
+<section id="game" hidden></section>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+/* Otázky: [otázka, zobrazená odpověď, ...přijímané varianty] */
+const Q=[
+["Kolik bloků obsidiánu stačí na portál do Netheru, když vynecháš rohy?","10","deset"],
+["Jak se jmenuje boss, který čeká v Endu?","Ender Dragon","enderdragon","drak","ender drak","enderdrak","dragon"],
+["Jak se jmenuje zelený mob, který syčí a vybuchne?","Creeper","kriper"],
+["Kolik kusů většiny bloků se vejde do jednoho slotu?","64"],
+["Jak se jmenuje slepý mob, který žije v Deep Dark?","Warden"],
+["Jak se jmenuje dimenze plná lávy, ghastů a piglinů?","Nether"],
+["Jakým předmětem ochočíš vlka?","Kost","kosti","bone"],
+["Jak se jmenuje materiál, který je silnější než diamant?","Netherit","netherite"],
+["Kolik železných bloků potřebuješ na stavbu železného golema?","4","ctyri"],
+["Jaký mob ti dá ender perlu?","Enderman","endermen"],
+["Kolik lebek wither skeletona je potřeba na vyvolání Withera?","3","tri"],
+["Jakou barvu má nejvzácnější ovce, která se může přirozeně objevit?","Růžovou","ruzova","ruzovou","pink"],
+["Jak se jmenuje přezdívka tvůrce Minecraftu?","Notch"],
+["V jakém roce vyšla plná verze Minecraftu?","2011"],
+["Jak se jmenuje výchozí postava (skin) v Minecraftu? Stačí jedna.","Steve","alex"],
+["Jak se jmenuje létající mob v Netheru, který střílí ohnivé koule?","Ghast"],
+["Kolik srdíček zdraví má hráč?","10","deset"],
+["Kolik políček má hotbar?","9","devet"],
+["Jakou nejnižší výšku (souřadnice Y) má svět v Overworldu od verze 1.18?","-64","minus 64"],
+["Co dáš piglinovi, aby s tebou obchodoval?","Zlatý ingot","zlato","gold","gold ingot","zlaty ingot","ingot zlata","zlate ingoty"],
+["Kolik minut reálného času trvá jeden celý den v Minecraftu?","20","dvacet"],
+["Jaký předmět potřebuješ (kromě sedla), abys mohl řídit prase?","Mrkev na prutu","carrot on a stick","mrkev na klacku","mrkev"],
+["Co vznikne, když blesk uhodí do creepera?","Nabitý creeper","charged creeper","nabity kriper","nabity creeper"],
+["Co vznikne, když blesk uhodí do prasete?","Zombifikovaný piglin","zombified piglin","zombie pigman","zombie piglin","zombifikovany piglin","pigman"],
+["Kolik knihoven potřebuješ kolem enchantovacího stolu pro nejvyšší level?","15","patnact"],
+["Jaký je nejvyšší level, který ukáže enchantovací stůl?","30","tricet"],
+["Jak se jmenuje zelený skákající mob, který se po zabití rozdělí na menší?","Slime","sliz","slajm"],
+["Jaký mob ti dá blaze rod (ohnivou tyč)?","Blaze","blejz"],
+["Kolik netheritových úlomků potřebuješ na jeden netheritový ingot?","4","ctyri"],
+["Jaký bílý minerál se těží v Netheru a je potřeba na redstone komparátor?","Křemen","quartz","nether quartz","netherovy kremen"],
+["Jak se jmenuje vesničan, který prodává mapy?","Kartograf","cartographer"],
+["Jaký blok udělá z vesničana knihovníka?","Řečnický pult","lectern","recnicky pult","pult"],
+["Jak se jmenuje biom s růžovými stromy, který přibyl ve verzi 1.20?","Třešňový háj","cherry grove","tresnovy haj","cherry","tresnovy les","tresne"],
+["Kdo složil původní hudbu Minecraftu? Stačí umělecké jméno.","C418","daniel rosenfeld"],
+["Jakou rybou ochočíš kočku? Stačí jedna.","Treska","cod","losos","salmon","ryba","syrova treska","syrovy losos"],
+["Jak se jmenuje mob, který se schovává ve skořápce a střílí střely, po kterých levituješ?","Shulker","sulker"],
+["Jaký předmět ti umožní plachtit vzduchem a najdeš ho v End City?","Elytra","elytry","krovky"],
+["Kolik bloků soul sandu (nebo soul soil) potřebuješ na vyvolání Withera?","4","ctyri"],
+["Jak se jmenuje vzácná ruda, ze které je netherit? (anglicky)","Ancient debris","ancient debri","starobyle trosky","prastare trosky"],
+["Jaký mob se objevuje v bouřce a jezdí na pavoucích? (napiš 'pavoučí jezdec' nebo anglicky)","Spider jockey","pavouci jezdec","spider jockey"],
+["Jak se jmenuje blok, ve kterém se vaří lektvary?","Varný stojan","brewing stand","varny stojan","stojan"],
+["Kolik ingotů potřebuješ na celé železné brnění (helma, hrudník, kalhoty, boty)?","24","dvacet ctyri"]
+];
+const T=20000,N=10,PFX='krombi25-mc-';
+const COL=['#6fd44f','#2997ff','#ff9f0a','#ff375f','#bf5af2','#64d2ff'];
+const $=s=>document.querySelector(s),game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9-]+/g,' ').trim().replace(/\s+/g,' ');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function isOk(qi,txt){const t=norm(txt);if(!t)return false;const alts=Q[qi].slice(1).map(norm);
+  for(const a of alts){if(t===a||t.replace(/ /g,'')===a.replace(/ /g,''))return true;if(/^-?\d+$/.test(a))continue;const tol=a.length>=8?2:a.length>=5?1:0;if(lev(t,a)<=tol)return true}return false}
+let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',hostT=0,qKey='',qStart=0,rs='wait',scr='';
+const pres={};
+try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
+function lobbyMsg(t,err){rmsg.textContent=t;rmsg.className=err?'err':''}
+function updLobby(){const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').disabled=!ok;
+  if(ok)lobbyMsg('Online hra je připravená. Založ hru a pošli kamarádovi kód.');else if(rs==='none')lobbyMsg('Online část se nenačetla. Zkontroluj internet a obnov stránku. Trénink jde i tak.',true)}
+(function chk(n){if(window.Peer){rs='ok';updLobby()}else if(n>40){rs='none';updLobby()}else setTimeout(()=>chk(n+1),250)})(0);
+
+function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
+  if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
+function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
+function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;
+  if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);
+  if(p.ans===null)o.ans=null;else if(p.ans&&typeof p.ans==='object')o.ans={g:String(p.ans.g).slice(0,12),q:+p.ans.q|0,t:String(p.ans.t||'').slice(0,40),ms:Math.max(0,+p.ans.ms||0)};
+  return o}
+function players(){if(solo)return[{peer:'me',presence:me,sameTab:true}];const out=[];let self=false;
+  for(const [id,pr] of list){if(id===myId){self=true;out.push({peer:id,presence:me,sameTab:true})}else if(pr&&typeof pr.nick==='string')out.push({peer:id,presence:pr,sameTab:false})}
+  if(!self&&me.nick)out.unshift({peer:'me',presence:me,sameTab:true});return out.filter(p=>p.presence&&p.presence.nick)}
+const hostP=()=>players().find(p=>p.presence.host===true);
+const validG=g=>g&&typeof g==='object'&&typeof g.id==='string'&&Array.isArray(g.qs)&&g.qs.length>0&&g.qs.every(x=>Number.isInteger(x)&&Q[x])&&Number.isInteger(g.q)&&g.q>=0&&g.q<g.qs.length&&['q','r','end'].includes(g.ph);
+function curG(){const h=hostP(),g=h&&h.presence.g;return validG(g)?g:null}
+const nameOf=(g,peer,ps)=>{const p=ps.find(x=>x.peer===peer);return p?p.presence.nick:(g&&g.nm&&g.nm[peer])||'Hráč'};
+const av=(n,i)=>`<i class="av" style="background:${COL[i%COL.length]}">${esc(String(n).trim().charAt(0).toUpperCase()||'?')}</i>`;
+const answered=(p,g)=>{const a=p.presence.ans;return a&&a.g===g.id&&a.q===g.q};
+
+function sbHTML(g,ps){const rev=g.ph==='r',res=(rev&&g.res)||{};
+  return ps.map((p,i)=>{let badge;if(rev){const r=res[p.peer];badge=r&&r[1]?`<em class="ok">+${esc(r[2])}</em>`:'<em class="no">+0</em>'}else badge=answered(p,g)?'<em class="y">odesláno</em>':'<em>píše…</em>';
+    return `<div class="glass">${av(p.presence.nick,i)}<span>${esc(p.presence.nick)}${p.sameTab?' (ty)':''}</span>${badge}<b>${esc((g.sc&&g.sc[p.peer])||0)}</b></div>`}).join('')}
+
+function render(){
+  const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!inGame;
+  chip.textContent=solo?'Trénink':code?'Místnost '+code.toUpperCase():'';
+  if(!inGame){scr='';return}
+  const ps=players(),h=hostP(),g=curG();
+  if(!h){const k='nohost';if(scr!==k){scr=k;game.innerHTML=`<div class="card glass stack pop"><h2>Hledám hostitele…</h2><p style="margin:0;color:var(--mut)">Zkontroluj kód, nebo počkej, až kamarád hru založí.</p><div class="acts"><button class="btn gh" data-a="leave">Zpět</button></div></div>`}return}
+  if(!g){const k='wait'+JSON.stringify(ps.map(p=>[p.peer,p.presence.nick]));if(scr!==k){scr=k;renderWait(ps,h)}return}
+  if(g.ph==='end'){const k='end'+g.id+JSON.stringify(g.sc);if(scr!==k){scr=k;renderEnd(g,ps)}return}
+  const k=g.ph+g.id+':'+g.q;
+  if(scr!==k){scr=k;if(g.ph==='q')renderQ(g);else renderR(g,ps)}
+  const sb=$('#sb');if(sb)sb.innerHTML=sbHTML(g,ps);
+}
+function renderWait(ps,h){const host=!!me.host;
+  const pl=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':'hráč'}</small></li>`).join('');
+  game.innerHTML=`<div class="card glass stack pop">${solo?'<h2>Trénink</h2><p style="margin:0;color:var(--mut)">10 náhodných otázek z Minecraftu. Zkus si to sám.</p>':`<div><span class="lbl">Kód místnosti</span><div class="code">${esc(code.toUpperCase())}</div></div>
+  <div class="acts"><button class="btn gh" data-a="copy">Zkopírovat kód</button><button class="btn gh" data-a="link">Zkopírovat odkaz</button></div>
+  <div><span class="lbl">Hráči (${ps.length})</span><ul class="pl">${pl}</ul></div>`}
+  ${host?`${!solo&&ps.length<2?'<p style="margin:0;color:var(--mut);font-size:15px">Čekáme na kamaráda. Až se objeví v seznamu, spusť hru.</p>':''}<div class="acts"><button class="btn" data-a="start">Spustit kvíz</button><button class="btn gh" data-a="leave">Odejít</button></div>`
+  :`<p style="margin:0;color:var(--mut)">Čekáme, až ${esc(h.presence.nick)} spustí hru…</p><div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div>`}</div>`}
+function renderQ(g){const qi=g.qs[g.q];qKey=g.id+':'+g.q;qStart=Date.now();if(me.host)hostT=qStart;
+  game.innerHTML=`<div class="sb" id="sb"></div><div class="card glass pop"><div class="qm"><span>Otázka ${g.q+1} / ${g.qs.length}</span><span class="t" id="tn">20</span></div><div class="tb"><i id="tb"></i></div>
+  <div class="qt">${esc(Q[qi][0])}</div>
+  <form class="ans" id="af" autocomplete="off"><input id="ai" maxlength="40" placeholder="Napiš odpověď…" aria-label="Odpověď" enterkeyhint="send"><button class="btn" type="submit">Odeslat</button></form>
+  <div class="hint">Enter odešle odpověď. Háčky a velká písmena nevadí.</div></div>`;
+  const f=$('#af'),i=$('#ai');setTimeout(()=>i&&i.focus(),50);
+  f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}submit(v)})}
+function submit(v){const g=curG();if(!g||g.ph!=='q'||answered({presence:me},g))return;const ms=Date.now()-qStart;if(ms>T)return;
+  const f=$('#af');if(f)f.outerHTML=`<div class="sent">Odesláno: <b>${esc(v)}</b>. Čekáme na ostatní…</div>`;$('.hint')&&$('.hint').remove();
+  setMe({ans:{g:g.id,q:g.q,t:v,ms}})}
+function renderR(g,ps){const qi=g.qs[g.q],res=g.res||{};
+  const rows=ps.map((p,i)=>{const r=res[p.peer]||['',false,0];return `<div class="${r[1]?'ok':'no'}"><span class="mk">${r[1]?'✓':'✕'}</span><b>${esc(p.presence.nick)}</b><span class="w">${r[0]?esc(r[0]):'nic nenapsal'}</span><span class="p">+${esc(r[2])}</span></div>`}).join('');
+  game.innerHTML=`<div class="sb" id="sb"></div><div class="card glass rv pop"><small>Správná odpověď</small><div class="big">${esc(Q[qi][1])}</div><div style="color:var(--mut)">${esc(Q[qi][0])}</div><div class="res">${rows}</div></div>`}
+function renderEnd(g,ps){const ids=Object.keys(g.sc||{}).sort((a,b)=>(g.sc[b]||0)-(g.sc[a]||0));const top=ids.length?g.sc[ids[0]]:0,tie=ids.length>1&&g.sc[ids[1]]===top;
+  const title=solo?`${top} bodů`:tie?'Remíza!':`Vyhrává ${nameOf(g,ids[0],ps)}!`;
+  game.innerHTML=`<div class="card glass stack end pop"><span class="lbl">Konec hry</span><h2>${esc(title)}</h2><ol class="rank">${ids.map((id,i)=>`<li>${i+1}. ${esc(nameOf(g,id,ps))}<span class="s">${esc(g.sc[id]||0)}</span></li>`).join('')}</ol>
+  <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':'<p style="margin:0;color:var(--mut)">Hostitel může spustit další kolo.</p>'}<button class="btn gh" data-a="leave">Odejít</button></div></div>`}
+
+function start(){const qs=shuffle(Q.map((_,i)=>i)).slice(0,N);const sc={},nm={};for(const p of players()){sc[p.peer]=0;nm[p.peer]=p.presence.nick}
+  hostT=Date.now();setMe({ans:null,g:{id:rid(6),qs,q:0,ph:'q',sc,nm,res:null}})}
+function tick(){const g=curG();
+  if(g&&g.ph==='q'){const left=Math.max(0,T-(Date.now()-qStart)),b=$('#tb'),n=$('#tn');if(b){b.style.width=(left/T*100)+'%';b.style.background=left<5000?'var(--bad)':'var(--ac)'}if(n)n.textContent=Math.ceil(left/1000)}
+  if(!me.host||!g)return;const now=Date.now(),ps=players();
+  if(g.ph==='q'){if(ps.every(p=>answered(p,g))||now-hostT>T+1500){const qi=g.qs[g.q],res={},sc={...g.sc},nm={...(g.nm||{})};
+      for(const p of ps){const a=answered(p,g)?p.presence.ans:null;let ok=false,pts=0;if(a){ok=isOk(qi,a.t);if(ok)pts=100+Math.round(100*Math.max(0,1-a.ms/T))}
+        res[p.peer]=[a?a.t:'',ok,pts];sc[p.peer]=(sc[p.peer]||0)+pts;nm[p.peer]=String(p.presence.nick).slice(0,16)}
+      hostT=now;setMe({g:{...g,ph:'r',res,sc,nm}})}}
+  else if(g.ph==='r'&&now-hostT>5000){hostT=now;setMe({g:g.q+1<g.qs.length?{...g,q:g.q+1,ph:'q',res:null}:{...g,ph:'end'}})}}
+setInterval(tick,150);
+
+function enter(c,host,tries){const nick=$('#nick').value.trim().slice(0,16);
+  if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
+  try{localStorage.setItem('kd-nick',nick)}catch(e){}
+  if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
+  lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
+  const pr=host?new Peer(PFX+c):new Peer();peer=pr;
+  pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
+    if(host){code=c;list=[[myId,me]];render();
+      pr.on('connection',cn=>{conns.push(cn);
+        cn.on('data',d=>{if(d&&d.t==='p'){const o=pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in o)if(o[k]===null)delete o[k];broadcast();render()}});
+        cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
+    else{const cn=pr.connect(PFX+c,{reliable:true});hostConn=cn;
+      cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
+      cn.on('data',d=>{if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
+      cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
+  pr.on('error',e=>{const t=e&&e.type;if(t==='unavailable-id'&&host&&(tries||0)<5){pr.destroy();return enter(rid(4),true,(tries||0)+1)}
+    if(code&&t!=='peer-unavailable')return;pr.destroy();peer=null;online=false;
+    lobbyMsg(t==='peer-unavailable'?'Místnost s tímhle kódem neexistuje. Zkontroluj kód.':'Připojení se nepovedlo. Zkus to znovu.',true)})}
+function leave(){if(peer)try{peer.destroy()}catch(e){};peer=null;hostConn=null;conns=[];for(const k in pres)delete pres[k];list=[];online=false;isHost=false;code='';solo=false;me={};scr='';qKey='';render();updLobby()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='create')enter(rid(4),true);
+  else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
+  else if(a==='solo'){solo=true;me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
+  else if(a==='leave')leave();
+  else if(a==='copy')navigator.clipboard.writeText(code.toUpperCase()).then(()=>b.textContent='Zkopírováno',()=>b.textContent='Kód: '+code.toUpperCase());
+  else if(a==='link')navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>b.textContent='Odkaz zkopírován',()=>{});
+  else if(a==='start')start();
+  else if(a==='again'){scr='';setMe({g:null,ans:null})}});
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
+}
+</script>
+</body>
+</html>

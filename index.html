@@ -68,7 +68,7 @@ img{display:block;max-width:100%}
   <a class="btn cta" href="kviz.html">Hrát kvíz</a>
   <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<div id="mm" aria-hidden="true"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
+<div id="mm" aria-hidden="true"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
 
 <style>
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
@@ -330,13 +330,44 @@ img{display:block;max-width:100%}
 .bar3 span{margin-left:12px;font-size:12px;color:#8e8e93;background:#0e0e11;padding:3px 14px;border-radius:6px}
 .frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 @media(max-width:900px){.invc{grid-template-columns:minmax(0,1fr)}.frame{transform:rotateX(8deg)}}
+.mcq{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:14px;border-radius:32px;overflow:hidden;padding:clamp(34px,5vw,64px);border:1px solid var(--line);isolation:isolate}
+.mcq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.mcq::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 60%,rgba(0,0,0,.3))}
+.mcq:hover img{transform:scale(1.05)}
+.mcq h3{font-size:clamp(32px,4vw,54px);font-weight:800;letter-spacing:-.04em;max-width:16ch}
+.mcq p{color:#d2d2d7;font-size:18px;font-weight:500;max-width:40ch;margin:12px 0 0}
+.mcq .btn{min-height:60px;padding:0 40px;font-size:19px}
+.hry2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.gt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;border-radius:32px;padding:clamp(26px,3.6vw,48px);border:1px solid var(--line);background:#0c0c0e;overflow:hidden;position:relative;isolation:isolate;transition:transform .5s var(--ease),border-color .5s}
+.gt::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 340px at 18% 40%,var(--g),transparent 70%);opacity:.5;transition:opacity .5s}
+.gt:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}.gt:hover::before{opacity:.85}
+.gb{--g:rgba(255,159,10,.35)}.gp{--g:rgba(41,151,255,.32)}
+.gt h3{font-size:clamp(30px,3.2vw,44px);font-weight:800;letter-spacing:-.04em;margin-top:6px}
+.gt p{color:var(--mut);font-size:17px;font-weight:500;margin:10px 0 22px}
+.gv svg{width:100%;max-width:220px;display:block;margin:0 auto;filter:drop-shadow(0 24px 40px rgba(255,140,0,.25));animation:gbeat 1.1s ease-in-out infinite}
+.gv .sk{animation:gsk .18s steps(2) infinite;transform-origin:center;transform-box:fill-box}
+@keyframes gbeat{50%{transform:scale(1.04)}}@keyframes gsk{50%{opacity:.5;transform:scale(1.3)}}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:220px;margin:0 auto}
+.mini i{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center}
+.mini i.w{background:rgba(41,151,255,.16);border-color:rgba(41,151,255,.45)}
+.mini b.x{width:46%;height:46%;background:linear-gradient(45deg,transparent 42%,#2997ff 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#2997ff 42% 58%,transparent 58%);border-radius:3px}
+.mini b.o{width:48%;height:48%;border-radius:50%;border:3.5px solid #ff375f}
+@media(max-width:1000px){.hry2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gt{grid-template-columns:minmax(0,1fr)}.gv svg,.mini{max-width:160px}}
+@media(prefers-reduced-motion:reduce){.gv svg,.gv .sk{animation:none}}
 </style>
 <section class="inv" id="kviz"><div class="invc rv">
   <div><span class="eyebrow">Novinka · Kvízový duel</span><h2>Myslíš, že mě porazíš?</h2><p class="lead">Stejné otázky, patnáct vteřin. Kdo odpoví správně a rychleji, bere víc bodů.</p>
     <a class="btn big" href="kviz.html">Hrát <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
     <div class="meta"><span><b>7</b> kategorií</span><span><b>96</b> otázek</span><span><b>2+</b> hráči</span></div></div>
   <a class="shot" href="kviz.html" aria-label="Náhled Kvízového duelu"><div class="frame"><div class="bar3"><i></i><i></i><i></i><span>krombi25.cz/kviz</span></div><img src="foto/kviz-nahled.jpg" alt="Náhled hry: otázka s vlajkou a čtyři barevné odpovědi" loading="lazy"></div></a>
-</div></section>
+</div>
+<a class="mcq rv" href="minecraft.html"><img src="foto/mc-den.jpg" alt="" loading="lazy"><div><span class="eyebrow" style="color:#6fd44f">Nová hra · Minecraft kvíz</span><h3>Napiš odpověď dřív než kamarád.</h3><p>Žádné možnosti na výběr. 42 otázek ze světa Minecraftu, 20 vteřin na každou.</p></div><span class="btn">Hrát</span></a>
+<div class="hry2">
+<a class="gt gb rv" href="bomba.html"><div class="gv"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="ixb" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#6b6b76"/><stop offset=".5" stop-color="#2a2a31"/><stop offset="1" stop-color="#0c0c0e"/></radialGradient><radialGradient id="ixs"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="rgba(255,120,20,0)"/></radialGradient></defs><path d="M84 30c6-8 12-12 20-11" fill="none" stroke="#e2c99a" stroke-width="4" stroke-linecap="round"/><rect x="72" y="26" width="18" height="14" rx="3" transform="rotate(38 81 33)" fill="#2c2c31"/><circle cx="56" cy="66" r="42" fill="url(#ixb)" stroke="rgba(255,255,255,.2)"/><text x="56" y="76" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="28" fill="#fff">KRA</text><circle class="sk" cx="105" cy="18" r="13" fill="url(#ixs)"/></svg></div><div><span class="eyebrow" style="color:#ff9f0a">Nová hra · 2–8 hráčů</span><h3>Slovní bomba.</h3><p>Napiš slovo se slabikou a pošli bombu dál, než bouchne.</p><span class="btn" style="background:#ff9f0a;color:#000">Hrát</span></div></a>
+<a class="gt gp rv" href="piskvorky.html"><div class="gv"><div class="mini"><i class="w"><b class=x></b></i><i class=""></i><i class=""><b class=o></b></i><i class=""></i><i class=""></i><i class=""></i><i class="w"><b class=x></b></i><i class=""><b class=o></b></i><i class=""></i><i class=""></i><i class=""><b class=o></b></i><i class=""><b class=x></b></i><i class="w"><b class=x></b></i><i class=""><b class=o></b></i><i class=""></i><i class=""></i><i class=""></i><i class=""><b class=o></b></i><i class="w"><b class=x></b></i><i class=""></i><i class=""></i><i class=""><b class=o></b></i><i class=""></i><i class=""></i><i class="w"><b class=x></b></i></div></div><div><span class="eyebrow">Nová hra · 1v1 nebo proti počítači</span><h3>Piškvorky.</h3><p>Pět v řadě vyhrává. Po každé hře odveta.</p><span class="btn">Hrát</span></div></a>
+</div>
+</section>
 
 <style>
 .mus{padding:clamp(120px,14vw,200px) 0 clamp(80px,10vw,140px)}
@@ -525,7 +556,7 @@ body.party{animation:hue 1.2s linear infinite}
 </style>
 <section class="yt rv"><h2>Sleduj, co dělám.</h2><p class="lead">Nová videa, buildy, fotky a výzvy.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn big ytL" href="#" target="_blank" rel="noopener" style="margin-top:0">YouTube</a><a class="btn big ig" href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener" style="margin-top:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></div><p style="color:var(--mut);margin-top:18px">@67_dominik_7</p></section>
 <footer><div class="wrap">
-  <nav class="fl" aria-label="Odkazy v patičce"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav class="fl" aria-label="Odkazy v patičce"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
   <div class="fb"><span>© 2026 Krombi25. Vyrobeno v Česku.</span><span id="eggs" style="opacity:0">Easter eggy 0/5</span><span>krombi25.cz <button id="gem" type="button" aria-label="Diamant">◆</button></span></div>
 </div></footer>
 <div id="toast" class="glass" role="status" aria-live="polite"><i>◆</i><div><small id="tS">Easter egg</small><b id="tB"></b></div></div>
