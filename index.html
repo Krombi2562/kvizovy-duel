@@ -354,6 +354,10 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>x
 .pv.on{opacity:1;transform:none}
 .pv.past{opacity:0;transform:translateY(-40px) scale(.92) rotateY(18deg)}
 .dev{position:relative;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));border-radius:calc(var(--r)*var(--k));background:linear-gradient(150deg,#2d2d31,#0b0b0c 55%,#1a1a1d);box-shadow:0 0 0 calc(var(--fr,.6)*var(--k)) var(--fc,#3a3a3e),0 60px 90px -30px rgba(0,0,0,.9),0 0 120px -20px var(--glow,rgba(41,151,255,.35)),inset 0 1px 0 rgba(255,255,255,.12)}
+.dev.pimg{width:auto;height:calc(var(--h)*var(--k));background:none;box-shadow:none;border-radius:0}
+.dev.pimg::after{display:none}
+.dev.pimg img{display:block;height:100%;width:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.65)) drop-shadow(0 0 60px var(--glow))}
+.lu .dev.pimg{box-shadow:none}.lu .dev.pimg img{filter:none}
 .dev::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 30%,transparent 70%,rgba(255,255,255,.05));pointer-events:none}
 .scr{position:absolute;left:calc(var(--bx)*var(--k));right:calc(var(--bx)*var(--k));top:calc(var(--bt)*var(--k));bottom:calc(var(--bb)*var(--k));border-radius:calc(var(--sr)*var(--k));overflow:hidden;background:var(--wp);display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--tp,14)*var(--k));color:#fff}
 .scr .tm{font-size:calc(var(--fs,15)*var(--k));font-weight:600;letter-spacing:-.03em;line-height:1}
@@ -816,14 +820,14 @@ fetch('https://api.mcsrvstat.us/3/Krombik25.aternos.me').then(r=>r.json()).then(
 
 /* phone evolution */
 const PH=[
- {n:'iPhone 4S',y:2011,w:58.6,h:115.2,r:9,bx:4.6,bt:19,bb:19,sr:.8,f:'home',fc:'#d8d8dc',fr:.9,wp:'linear-gradient(160deg,#1b3a6b,#0a1426 70%)',glow:'rgba(80,140,255,.3)',tp:12,fs:12,d:'3,5"',c:'8 MP',o:'iOS',t:'Kde to všechno začalo. Malý, kovový a s legendárním tlačítkem.'},
- {n:'Samsung Galaxy A20e',y:2019,w:69.8,h:147.4,r:8,bx:2.6,bt:2.8,bb:6,sr:5,f:'drop',fc:'#2a2a2e',wp:'linear-gradient(160deg,#00a7a0,#05304a 75%)',glow:'rgba(0,200,190,.3)',d:'5,8"',c:'13 MP + 5 MP',o:'Android',t:'První Android. Displej skoro přes celou plochu a výřez jako kapka.'},
- {n:'Samsung Galaxy A13',y:2022,w:76.4,h:165.1,r:8,bx:2.6,bt:2.6,bb:6.4,sr:5,f:'drop',fc:'#2a2a2e',wp:'linear-gradient(160deg,#6a5cff,#141448 75%)',glow:'rgba(110,90,255,.35)',d:'6,6"',c:'50 MP',o:'Android',t:'Největší z celé řady. Obří displej a čtyři foťáky vzadu.'},
+ {n:'iPhone 4S',img:'4s',y:2011,w:58.6,h:115.2,r:9,bx:4.6,bt:19,bb:19,sr:.8,f:'home',fc:'#d8d8dc',fr:.9,wp:'linear-gradient(160deg,#1b3a6b,#0a1426 70%)',glow:'rgba(80,140,255,.3)',tp:12,fs:12,d:'3,5"',c:'8 MP',o:'iOS',t:'Kde to všechno začalo. Malý, kovový a s legendárním tlačítkem.'},
+ {n:'Samsung Galaxy A20e',img:'a20e',y:2019,w:69.8,h:147.4,r:8,bx:2.6,bt:2.8,bb:6,sr:5,f:'drop',fc:'#2a2a2e',wp:'linear-gradient(160deg,#00a7a0,#05304a 75%)',glow:'rgba(0,200,190,.3)',d:'5,8"',c:'13 MP + 5 MP',o:'Android',t:'První Android. Displej skoro přes celou plochu a výřez jako kapka.'},
+ {n:'Samsung Galaxy A13',img:'a13',y:2022,w:76.4,h:165.1,r:8,bx:2.6,bt:2.6,bb:6.4,sr:5,f:'drop',fc:'#2a2a2e',wp:'linear-gradient(160deg,#6a5cff,#141448 75%)',glow:'rgba(110,90,255,.35)',d:'6,6"',c:'50 MP',o:'Android',t:'Největší z celé řady. Obří displej a čtyři foťáky vzadu.'},
  {n:'iPhone 8',y:2017,w:67.3,h:138.4,r:10,bx:4,bt:17.5,bb:17.5,sr:.8,f:'home2',fc:'#3a3a3e',wp:'linear-gradient(160deg,#ff7a45,#5a1630 75%)',glow:'rgba(255,120,70,.3)',tp:12,fs:13,d:'4,7"',c:'12 MP',o:'iOS',t:'Návrat k Applu. Skleněná záda a Touch ID.'},
- {n:'iPhone 11',y:2019,w:75.7,h:150.9,r:11,bx:3.8,bt:3.8,bb:3.8,sr:8.5,f:'notch',fc:'#3a3a3e',wp:'linear-gradient(160deg,#2fd19a,#0b3b33 75%)',glow:'rgba(48,209,150,.3)',tp:16,d:'6,1"',c:'2× 12 MP',o:'iOS',t:'Konec tlačítka Home. Face ID a noční režim.'},
- {n:'iPhone 14 Pro',y:2022,w:71.5,h:147.5,r:11,bx:2.2,bt:2.2,bb:2.2,sr:9.5,f:'island',fc:'#4a4152',wp:'linear-gradient(160deg,#8f6bff,#2a0f45 60%,#0a0612)',glow:'rgba(143,107,255,.45)',tp:16,d:'6,1" ProMotion',c:'48 MP',o:'iOS',t:'Současný parťák. Dynamic Island, 120 Hz a 48 MP foťák.'}
+ {n:'iPhone 11',img:'11',y:2019,w:75.7,h:150.9,r:11,bx:3.8,bt:3.8,bb:3.8,sr:8.5,f:'notch',fc:'#3a3a3e',wp:'linear-gradient(160deg,#2fd19a,#0b3b33 75%)',glow:'rgba(48,209,150,.3)',tp:16,d:'6,1"',c:'2× 12 MP',o:'iOS',t:'Konec tlačítka Home. Face ID a noční režim.'},
+ {n:'iPhone 14 Pro',img:'14pro',y:2022,w:71.5,h:147.5,r:11,bx:2.2,bt:2.2,bb:2.2,sr:9.5,f:'island',fc:'#4a4152',wp:'linear-gradient(160deg,#8f6bff,#2a0f45 60%,#0a0612)',glow:'rgba(143,107,255,.45)',tp:16,d:'6,1" ProMotion',c:'48 MP',o:'iOS',t:'Současný parťák. Dynamic Island, 120 Hz a 48 MP foťák.'}
 ];
-const devHTML=p=>{const st=`--w:${p.w};--h:${p.h};--r:${p.r};--bx:${p.bx};--bt:${p.bt};--bb:${p.bb};--sr:${p.sr};--fc:${p.fc};--fr:${p.fr||.6};--wp:${p.wp};--glow:${p.glow};--tp:${p.tp||14};--fs:${p.fs||15}`;
+const devHTML=p=>{if(p.img)return `<div class="dev pimg" style="--h:${p.h};--glow:${p.glow}"><img src="foto/tel-${p.img}.webp" alt="${esc(p.n)}" loading="lazy" decoding="async"></div>`;const st=`--w:${p.w};--h:${p.h};--r:${p.r};--bx:${p.bx};--bt:${p.bt};--bb:${p.bb};--sr:${p.sr};--fc:${p.fc};--fr:${p.fr||.6};--wp:${p.wp};--glow:${p.glow};--tp:${p.tp||14};--fs:${p.fs||15}`;
   const extra=p.f==='home'?'<span class="ear"></span><span class="cam"></span><span class="home sq"></span>':p.f==='home2'?'<span class="ear"></span><span class="cam"></span><span class="home"></span>':'';
   const cut=p.f==='drop'?'<span class="drop"></span>':p.f==='notch'?'<span class="notch"></span>':p.f==='island'?'<span class="isl"></span>':'';
   return `<div class="dev" style="${st}">${extra}<div class="scr">${cut}<span class="dt">${p.y}</span><span class="tm">0:30</span><span class="nm">Krombi25</span></div></div>`};
