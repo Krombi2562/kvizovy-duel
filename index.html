@@ -224,8 +224,8 @@ svg.tln circle{fill:#fff}
 @media(prefers-reduced-motion:reduce){.tdot::after{animation:none}}
 </style>
 <section class="tour" id="prohlidka"><div class="wrap rv"><span class="eyebrow">Prohlídka setupu</span><h2 class="h2">Všechno, co mám na stole.</h2><p class="lead">Najeď na svítící tečky a uvidíš, co to je a kolik to stojí.</p></div>
-<div class="tstage" id="tstage"><div class="tph" id="tph"><div class="tin" id="tin"><img src="foto/setup/stul-cely.jpg" alt="Můj herní setup: dva monitory, klávesnice, myš, herní PC, repráky, mikrofon a foťák" width="2576" height="976" loading="lazy" decoding="async"></div></div>
-<svg class="tln" id="tln" aria-hidden="true"><path id="tlnp"/><circle id="tlnc" r="3"/></svg><div class="tcard" id="tcard" aria-live="polite"></div></div>
+<div class="tstage" id="tstage"><div class="tph" id="tph"><div class="tin" id="tin"><img src="foto/tour-stul-cely.jpg" alt="Můj herní setup: dva monitory, klávesnice, myš, herní PC, repráky, mikrofon a foťák" width="2576" height="976" loading="lazy" decoding="async"></div></div>
+<svg class="tln" id="tln" aria-hidden="true"><path id="tlnp"/><circle id="tlnc" r="3" style="opacity:0"/></svg><div class="tcard" id="tcard" aria-live="polite"></div></div>
 <p class="thint" id="thint">Tip: najeď myší na tečku.</p>
 </section>
 <script>
@@ -254,7 +254,7 @@ const W=2576,H=976,fmt=n=>n.toLocaleString('cs-CZ'),$i=id=>document.getElementBy
 const tin=$i('tin'),tph=$i('tph'),stage=$i('tstage'),card=$i('tcard'),lp=$i('tlnp'),lc=$i('tlnc'),mob=()=>matchMedia('(max-width:760px)').matches;
 P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='tdot';b.style.left=(p[1]/W*100)+'%';b.style.top=(p[2]/H*100)+'%';b.dataset.i=i;b.setAttribute('aria-label',p[3]+': '+p[4]);tin.appendChild(b)});
 let cur=-1,hideT,shownAt=0;
-function html(p){const img=p[7]?`<img class="pi" src="foto/setup/${p[7]}.jpg" alt="" loading="lazy">`:`<div class="pi none">🖥️</div>`;
+function html(p){const img=p[7]?`<img class="pi" src="foto/tour-${p[7]}.jpg" alt="" loading="lazy">`:`<div class="pi none">🖥️</div>`;
   const pr=p[6]!=null?`<span class="pr">${fmt(p[6])} Kč</span>`:'';
   const link=p[8]?`<a href="https://www.alza.cz/search.htm?exps=${encodeURIComponent(p[8])}" target="_blank" rel="noopener">Alza ›</a>`:'';
   const extra=p[0]==='pc'?`<ul>${PCIN.map(r=>`<li><span>${r[0]}: ${r[1]}</span><span>${r[2]}</span></li>`).join('')}</ul>`:'';
