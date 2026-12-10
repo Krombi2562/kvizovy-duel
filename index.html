@@ -181,6 +181,7 @@ svg.tln path{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;filter:
 svg.tln circle{fill:#fff}
 .tcard{position:absolute;z-index:5;width:clamp(300px,17vw,380px);border-radius:22px;padding:12px;background:rgba(22,22,24,.8);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .35s var(--ease) .15s,transform .45s var(--ease) .15s;pointer-events:none}
 .tcard.on{opacity:1;transform:none;pointer-events:auto}
+@media(hover:hover) and (min-width:761px){.tcard,.tcard.on{pointer-events:none}.tcard:not(.on){transition:opacity .12s,transform .12s}}
 .tcard .pi{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:14px}
 .tcard .pi.none{display:grid;place-items:center;background:linear-gradient(135deg,#1c1c1f,#2a2a2f);font-size:44px}
 .tcard .bd{padding:12px 6px 4px}
@@ -255,15 +256,16 @@ function show(i){clearTimeout(hideT);if(cur===i)return;cur=i;shownAt=Date.now();
   lp.getBoundingClientRect();lp.style.transition='stroke-dashoffset .35s cubic-bezier(.4,0,.2,1)';lp.style.strokeDashoffset=0;
   setTimeout(()=>{lc.style.transition='opacity .2s';lc.style.opacity=1},300);
   requestAnimationFrame(()=>card.classList.add('on'))}
+function hideNow(){clearTimeout(hideT);hideT=0;cur=-1;card.classList.remove('on');tph.classList.remove('dim');tin.querySelectorAll('.tdot').forEach(d=>d.classList.remove('on'));try{lp.style.transition='none';lp.style.strokeDashoffset=lp.getTotalLength()}catch(e){}lc.style.opacity=0}
 function hide(){clearTimeout(hideT);hideT=setTimeout(()=>{hideT=0;cur=-1;card.classList.remove('on');tph.classList.remove('dim');tin.querySelectorAll('.tdot').forEach(d=>d.classList.remove('on'));try{lp.style.strokeDashoffset=lp.getTotalLength()}catch(e){}lc.style.opacity=0},380)}
 tin.addEventListener('mouseover',e=>{const d=e.target.closest('.tdot');if(d)show(+d.dataset.i)});
-stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||cur<0)return;if(e.target.closest('.tdot,.tcard')){clearTimeout(hideT);hideT=0}else if(!hideT)hide()});
-stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur>=0)hide()});
+stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||cur<0)return;if(!e.target.closest('.tdot'))hideNow()});
+stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur>=0)hideNow()});
 
-tin.addEventListener('click',e=>{const d=e.target.closest('.tdot');if(d){if(cur===+d.dataset.i&&Date.now()-shownAt>450)hide();else show(+d.dataset.i)}});
+tin.addEventListener('click',e=>{const d=e.target.closest('.tdot');if(d&&matchMedia('(hover:hover)').matches&&!mob()){const p=P[+d.dataset.i];if(p[8])open('https://www.alza.cz/search.htm?exps='+encodeURIComponent(p[8]),'_blank','noopener');return}if(d){if(cur===+d.dataset.i&&Date.now()-shownAt>450)hide();else show(+d.dataset.i)}});
 tin.addEventListener('focusin',e=>{const d=e.target.closest('.tdot');if(d)show(+d.dataset.i)});
 addEventListener('resize',()=>{if(cur>=0){const i=cur;cur=-1;show(i)}});
-if(mob())$i('thint').textContent='Tip: fotku posuň prstem do strany a ťukni na tečku.';
+if(mob())$i('thint').textContent='Tip: fotku posuň prstem do strany a ťukni na tečku.';else $i('thint').textContent='Tip: najeď myší na tečku. Kliknutím otevřeš produkt na Alze.';
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('run',x.isIntersecting))).observe($i('prohlidka'));
 })();
 </script>
