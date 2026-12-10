@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadi · Krombi25</title>
+<meta name="description" content="Hadi v neonové aréně pro 2 až 6 hráčů. Kdo přežije poslední, vyhrává.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23000%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--line:rgba(255,255,255,.1);--ink:#f5f5f7;--mut:#a1a1a6;--ac:#30d158;--acr:48,209,88;--ok:#30d158;--bad:#ff453a;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;background-image:radial-gradient(1000px 640px at 85% -12%,rgba(var(--acr),.17),transparent 70%),radial-gradient(800px 600px at -10% 50%,rgba(10,132,255,.1),transparent 70%);background-attachment:fixed}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ac);color:#000;font-weight:700;font-size:17px;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,opacity .3s}
+.btn:hover{transform:scale(1.03);box-shadow:0 10px 40px -10px rgba(var(--acr),.8)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.gh{background:rgba(255,255,255,.08);color:var(--ink);font-weight:600}.btn.gh:hover{box-shadow:none;background:rgba(255,255,255,.14)}
+.glass{background:rgba(28,28,30,.62);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid var(--line)}
+input{width:100%;min-height:56px;font-size:18px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--acr),.2)}input:disabled{opacity:.5}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw);height:56px;display:flex;align-items:center;gap:18px}
+.top b{font-weight:700;font-size:18px}.top a.bk{color:var(--mut);font-size:14px;transition:color .3s}.top a.bk:hover{color:var(--ink)}
+#chip{margin-left:auto;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08)}#chip:empty{display:none}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 80px}
+.lob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100vh - 220px)}
+.lob .ey{color:var(--ac);font-weight:600;font-size:17px}
+.lob h1{font-size:clamp(52px,8vw,108px);font-weight:900;letter-spacing:-.055em;margin:10px 0 0;line-height:.95}
+.lob p.lead{color:var(--mut);font-size:clamp(18px,1.7vw,22px);font-weight:500;max-width:34ch;margin:22px 0 0}
+.how{display:grid;gap:10px;margin-top:30px;max-width:440px}
+.how div{display:flex;gap:12px;align-items:center;color:#d2d2d7;font-size:16px}
+.how i{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:rgba(var(--acr),.15);color:var(--ac)}
+.ctl{border-radius:30px;padding:clamp(24px,3vw,36px);display:grid;gap:16px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px}.row input{text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+#rmsg{margin:0;font-size:14px;color:var(--mut)}#rmsg.err{color:var(--bad);font-weight:600}
+#game[hidden],#lobby[hidden]{display:none}
+.card{border-radius:30px;padding:clamp(22px,3.4vw,40px)}
+.code{font-size:clamp(56px,10vw,96px);font-weight:900;letter-spacing:.12em;color:var(--ac);line-height:1}
+.pl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pl li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);font-weight:600}
+.pl small{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#000}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:grid;gap:20px}.wait{max-width:720px;margin:0 auto}
+.muted{margin:0;color:var(--mut)}
+.pop{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+@media(max-width:860px){.lob{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:18px;max-width:1120px;margin:0 auto;align-items:start}
+.ar{position:relative;border-radius:24px;overflow:hidden;background:#07070a;border:1px solid var(--line);box-shadow:0 40px 120px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;aspect-ratio:1;max-height:calc(100vh - 140px);margin:0 auto;width:100%;touch-action:none}
+.ar canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:24px;pointer-events:none}
+.ov[hidden]{display:none}
+.ov .n{font-size:clamp(80px,16vw,170px);font-weight:900;letter-spacing:-.06em;line-height:1;color:#fff;text-shadow:0 0 60px rgba(var(--acr),.8);animation:cd 1s ease-out}
+@keyframes cd{from{transform:scale(1.6);opacity:0}}
+.ov h3{font-size:clamp(30px,4.6vw,54px);font-weight:900;letter-spacing:-.04em;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.ov p{margin:0;color:#d2d2d7;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.ov .acts{pointer-events:auto;justify-content:center}
+.ov.dim{background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sbx{border-radius:24px;padding:14px;display:grid;gap:8px;position:sticky;top:80px}
+.sbx .t{font-size:13px;font-weight:700;color:var(--mut);padding:2px 6px}
+.sr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);font-weight:600;font-size:15px;transition:opacity .4s}
+.sr i{width:14px;height:14px;border-radius:5px;flex:none;box-shadow:0 0 12px currentColor}
+.sr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr small{color:var(--mut);font-size:12px;margin-left:auto;white-space:nowrap}
+.sr b{font-weight:800;font-size:18px;min-width:22px;text-align:right}
+.sr.dead{opacity:.38}
+.hint2{color:var(--mut);font-size:13px;padding:4px 6px}
+.pad{display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:8px;justify-content:center;margin:14px auto 0}
+.pad button{border:0;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;touch-action:manipulation}
+.pad button:active{background:rgba(var(--acr),.4)}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.lsn{width:min(100%,380px);margin-top:34px;border-radius:20px;background:#07070a;border:1px solid var(--line)}
+@media(max-width:860px){.hw{grid-template-columns:minmax(0,1fr)}.sbx{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sbx .t,.hint2{grid-column:1/-1}}
+@media(hover:none){.pad{display:grid}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="bk" href="./">← Krombi25</a><b>Hadi</b><span id="chip"></span></div></header>
+<main>
+<section class="lob" id="lobby">
+  <div><span class="ey">Krombi25 · Herna</span>
+<h1>Hadi.</h1>
+<p class="lead">Neonová aréna pro 2 až 6 hráčů. Žer jablka, roste ti ocas a snaž se, aby do něj ostatní narazili dřív než ty do nich.</p>
+<div class="how"><div><i>1</i>Založ místnost a pošli kód.</div><div><i>2</i>Ovládání šipkami nebo WASD, na mobilu přejetím prstem.</div><div><i>3</i>Kdo přežije poslední, vyhrává kolo. Hraje se na víc kol.</div></div>
+<canvas class="lsn" id="lsn" width="520" height="300" aria-hidden="true"></canvas>
+</div>
+  <div class="ctl glass">
+    <div><label class="lbl" for="nick">Tvoje přezdívka</label><input id="nick" maxlength="16" autocomplete="off" placeholder="např. Krombi25"></div>
+    <button class="btn" data-a="create" id="bcreate" disabled>Založit hru</button>
+    <div class="or">nebo se připoj kódem</div>
+    <div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="KÓD" aria-label="Kód místnosti"><button class="btn gh" data-a="join" id="bjoin" disabled>Připojit</button></div>
+    <p id="rmsg">Načítám online hru…</p>
+    <button class="btn gh" data-a="solo">Trénink sám</button>
+  </div>
+</section>
+<section id="game" hidden></section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+/* ===== společné jádro: místnosti přes PeerJS, hostitel řídí hru ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
+const COL=['#ff9f0a','#2997ff','#30d158','#ff375f','#bf5af2','#64d2ff','#ffd60a','#ff6b6b'];
+let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
+const pres={};
+const mine=()=>solo?'me':myId;
+try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
+function lobbyMsg(t,err){rmsg.textContent=t;rmsg.className=err?'err':''}
+function updLobby(){const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').disabled=!ok;
+  if(ok)lobbyMsg('Online hra je připravená. Založ hru a pošli kamarádovi kód.');else if(rs==='none')lobbyMsg('Online část se nenačetla. Zkontroluj internet a obnov stránku.',true)}
+(function chk(n){if(window.Peer){rs='ok';updLobby()}else if(n>40){rs='none';updLobby()}else setTimeout(()=>chk(n+1),250)})(0);
+function sendX(d){if(solo||!online){GAME.onX&&GAME.onX(mine(),d,true);return}
+  if(isHost){if(GAME.onX(myId,d,true)===false)return;const m={t:'x',f:myId,d};for(const c of conns)if(c.open)try{c.send(m)}catch(e){}}
+  else if(hostConn&&hostConn.open)hostConn.send({t:'x',d})}
+function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
+  if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
+function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
+function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);GAME.clean(p,o);return o}
+function players(){if(solo)return[{peer:'me',presence:me,sameTab:true}];const out=[];
+  for(const [id,pr] of list){if(id===myId)out.push({peer:id,presence:me,sameTab:true});else if(pr&&typeof pr.nick==='string')out.push({peer:id,presence:pr,sameTab:false})}
+  return out.filter(p=>p.presence&&p.presence.nick)}
+const hostP=()=>players().find(p=>p.presence.host===true);
+const validG=g=>!!(g&&typeof g==='object'&&typeof g.id==='string'&&GAME.valid(g));
+function curG(){const h=hostP(),g=h&&h.presence.g;return validG(g)?g:null}
+const av=(n,i)=>`<i class="av" style="background:${COL[i%COL.length]}">${esc(String(n).trim().charAt(0).toUpperCase()||'?')}</i>`;
+function render(){const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!inGame;
+  chip.textContent=solo?GAME.soloChip:code?'Místnost '+code.toUpperCase():'';
+  if(!inGame){scr='';return}
+  const ps=players(),h=hostP(),g=curG();
+  if(!h){if(scr!=='nohost'){scr='nohost';game.innerHTML=`<div class="card glass stack pop wait"><h2>Hledám hostitele…</h2><p class="muted">Zkontroluj kód, nebo počkej, až kamarád hru založí.</p><div class="acts"><button class="btn gh" data-a="leave">Zpět</button></div></div>`}return}
+  if(!g){const k='wait'+JSON.stringify(ps.map(p=>[p.peer,p.presence.nick]));if(scr!==k){scr=k;renderWait(ps,h)}return}
+  GAME.render(g,ps)}
+function renderWait(ps,h){const host=!!me.host,enough=solo||ps.length>=GAME.min;
+  const pl=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':GAME.role(i)}</small></li>`).join('');
+  game.innerHTML=`<div class="card glass stack pop wait">${solo?GAME.soloIntro:`<div><span class="lbl">Kód místnosti</span><div class="code">${esc(code.toUpperCase())}</div></div>
+  <div class="acts"><button class="btn gh" data-a="copy">Zkopírovat kód</button><button class="btn gh" data-a="link">Zkopírovat odkaz</button></div>
+  <div><span class="lbl">Hráči (${ps.length})</span><ul class="pl">${pl}</ul></div>`}
+  ${host?`${enough?'':`<p class="muted" style="font-size:15px">${GAME.needMsg}</p>`}<div class="acts"><button class="btn" data-a="start" ${enough?'':'disabled'}>Spustit hru</button><button class="btn gh" data-a="leave">Odejít</button></div>`
+  :`<p class="muted">Čekáme, až ${esc(h.presence.nick)} spustí hru…</p><div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div>`}</div>`}
+setInterval(()=>{const g=curG();if(g)GAME.tick(g,players())},100);
+function enter(c,host,tries){const nick=$('#nick').value.trim().slice(0,16);
+  if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
+  try{localStorage.setItem('kd-nick',nick)}catch(e){}
+  if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
+  lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
+  const pr=host?new Peer(GAME.pfx+c):new Peer();peer=pr;
+  pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
+    if(host){code=c;list=[[myId,me]];render();
+      pr.on('connection',cn=>{conns.push(cn);
+        cn.on('data',d=>{if(d&&d.t==='x'&&GAME.onX&&d.d&&typeof d.d==='object'){if(GAME.onX(cn.peer,d.d,true)===false)return;const m={t:'x',f:cn.peer,d:d.d};for(const c of conns)if(c!==cn&&c.open)try{c.send(m)}catch(e){}return}
+        if(d&&d.t==='p'){const o=pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in o)if(o[k]===null)delete o[k];broadcast();render()}});
+        cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
+    else{const cn=pr.connect(GAME.pfx+c,{reliable:true});hostConn=cn;
+      cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
+      cn.on('data',d=>{if(d&&d.t==='x'&&GAME.onX&&typeof d.f==='string'&&d.d&&typeof d.d==='object'){GAME.onX(d.f,d.d,false);return}
+        if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
+      cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
+  pr.on('error',e=>{const t=e&&e.type;if(t==='unavailable-id'&&host&&(tries||0)<5){pr.destroy();return enter(rid(4),true,(tries||0)+1)}
+    if(code&&t!=='peer-unavailable')return;pr.destroy();peer=null;online=false;
+    lobbyMsg(t==='peer-unavailable'?'Místnost s tímhle kódem neexistuje. Zkontroluj kód.':'Připojení se nepovedlo. Zkus to znovu.',true)})}
+function leave(){if(peer)try{peer.destroy()}catch(e){};peer=null;hostConn=null;conns=[];for(const k in pres)delete pres[k];list=[];online=false;isHost=false;code='';solo=false;me={};scr='';render();updLobby()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='create')enter(rid(4),true);
+  else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
+  else if(a==='solo'){solo=true;myId='me';me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
+  else if(a==='leave')leave();
+  else if(a==='copy')navigator.clipboard.writeText(code.toUpperCase()).then(()=>b.textContent='Zkopírováno',()=>b.textContent='Kód: '+code.toUpperCase());
+  else if(a==='link')navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>b.textContent='Odkaz zkopírován',()=>{});
+  else if(a==='start')GAME.start(null);
+  else if(a==='again')GAME.start(curG())});
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
+$('#nick').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#bcreate').disabled)$('#bcreate').click()});
+
+/* ===== Hadi ===== */
+const W=30,H=30,STEP=115,SCOL=['#30d158','#0a84ff','#ff9f0a','#ff375f','#bf5af2','#64d2ff'];
+const DX=[1,0,-1,0],DY=[0,1,0,-1];
+const SPAWN=[[5,5,0],[24,24,2],[24,5,1],[5,24,3],[15,3,1],[15,26,3]];
+let cvx=null,lastStep=0,lastG=null,sentN=-1,qDir=[],shown='',cdAt=0;
+const nmOf=(g,p)=>(g.nm&&g.nm[p])||'Hráč';
+function food(g,occ){for(let t=0;t<200;t++){const c=Math.floor(Math.random()*W*H);if(!occ.has(c))return c}return 0}
+function occOf(g){const o=new Set();for(const p in g.s)for(const c of g.s[p])o.add(c);for(const f of g.f)o.add(f);return o}
+function draw(g){if(!cvx)return;const cv=cvx.canvas,S=cv.width/W;cvx.clearRect(0,0,cv.width,cv.height);
+  cvx.fillStyle='rgba(255,255,255,.035)';for(let x=0;x<W;x++)for(let y=0;y<H;y++)if((x+y)%2===0)cvx.fillRect(x*S,y*S,S,S);
+  const t=Date.now()/300;
+  for(const f of g.f){const x=(f%W+.5)*S,y=((f/W|0)+.5)*S,r=S*.32*(1+.08*Math.sin(t+f));cvx.shadowColor='#ff3b30';cvx.shadowBlur=S*.9;cvx.fillStyle='#ff453a';cvx.beginPath();cvx.arc(x,y,r,0,7);cvx.fill();cvx.shadowBlur=0;cvx.fillStyle='rgba(255,255,255,.7)';cvx.beginPath();cvx.arc(x-r*.3,y-r*.35,r*.25,0,7);cvx.fill()}
+  g.order.forEach((p,i)=>{const b=g.s[p];if(!b||!b.length)return;const alive=g.al[p],c=SCOL[i%SCOL.length];cvx.globalAlpha=alive?1:.25;cvx.shadowColor=c;cvx.shadowBlur=alive?S*.7:0;
+    const P=c=>[(c%W+.5)*S,((c/W|0)+.5)*S];cvx.strokeStyle=c;cvx.lineCap='round';cvx.lineJoin='round';cvx.lineWidth=S*.62;cvx.beginPath();let q=P(b[0]);cvx.moveTo(q[0],q[1]);
+    if(b.length===1)cvx.lineTo(q[0]+.1,q[1]);for(let k=1;k<b.length;k++){q=P(b[k]);cvx.lineTo(q[0],q[1])}cvx.stroke();
+    cvx.shadowBlur=0;cvx.strokeStyle='rgba(255,255,255,.22)';cvx.lineWidth=S*.16;cvx.stroke();
+    const h0=P(b[0]);cvx.fillStyle=c;cvx.beginPath();cvx.arc(h0[0],h0[1],S*.42,0,7);cvx.fill();
+    cvx.shadowBlur=0;const hx=(b[0]%W+.5)*S,hy=((b[0]/W|0)+.5)*S,d=g.d[p]||0,ox=DX[d],oy=DY[d];
+    for(const sg of [-1,1]){const ex=hx+ox*S*.15-oy*sg*S*.2,ey=hy+oy*S*.15+ox*sg*S*.2;cvx.fillStyle='#fff';cvx.beginPath();cvx.arc(ex,ey,S*.13,0,7);cvx.fill();cvx.fillStyle='#000';cvx.beginPath();cvx.arc(ex+ox*S*.05,ey+oy*S*.05,S*.07,0,7);cvx.fill()}
+    if(p===mine()&&alive&&g.ph!=='play'){cvx.strokeStyle='#fff';cvx.lineWidth=2;cvx.beginPath();cvx.arc(hx,hy,S*.95,0,7);cvx.stroke()}
+    cvx.globalAlpha=1})}
+function want(d){const g=curG();if(!g)return;qDir.push(d);if(qDir.length>3)qDir.shift()}
+function pump(g){if(!qDir.length||g.n<=sentN||!g.al[mine()])return;const cur=g.d[mine()];while(qDir.length){const d=qDir.shift();if(d!==cur&&(d+2)%4!==cur){sentN=g.n;setMe({dir:{g:g.id,n:g.n,d}});return}}}
+addEventListener('keydown',e=>{if(game.hidden||!$('#hcv'))return;const k={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3,d:0,s:1,a:2,w:3,D:0,S:1,A:2,W:3}[e.key];if(k===undefined)return;e.preventDefault();want(k)});
+let tx0=null;addEventListener('touchstart',e=>{if(!$('#hcv')||game.hidden)return;const t=e.touches[0];tx0=[t.clientX,t.clientY]},{passive:true});
+addEventListener('touchend',e=>{if(!tx0)return;const t=e.changedTouches[0],dx=t.clientX-tx0[0],dy=t.clientY-tx0[1];tx0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;want(Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3))},{passive:true});
+function step(g,ps){const s={},d={...g.d},al={...g.al};let f=[...g.f];const heads={};
+  for(const p of g.order){s[p]=g.s[p];if(!al[p])continue;if(!ps.some(x=>x.peer===p)){al[p]=false;continue}
+    const pr=ps.find(x=>x.peer===p).presence.dir;if(pr&&pr.g===g.id&&pr.d>=0&&pr.d<4&&(pr.d+2)%4!==d[p])d[p]=pr.d;
+    const h=s[p][0],x=h%W+DX[d[p]],y=(h/W|0)+DY[d[p]];if(x<0||y<0||x>=W||y>=H){al[p]=false;continue}heads[p]=y*W+x}
+  const grow={};for(const p in heads){const fi=f.indexOf(heads[p]);grow[p]=fi>=0;if(fi>=0)f.splice(fi,1)}
+  const nb={};for(const p of g.order)nb[p]=heads[p]!==undefined?[heads[p],...s[p].slice(0,grow[p]?undefined:-1)]:s[p];
+  const occ=new Map();for(const p of g.order)if(al[p]||heads[p]!==undefined)nb[p].forEach((c,k)=>{if(k>0)occ.set(c,(occ.get(c)||0)+1)});
+  for(const p in heads){const h=heads[p];let dead=occ.has(h);for(const q in heads)if(q!==p&&heads[q]===h)dead=true;if(dead)al[p]=false}
+  const sc={...g.sc};for(const p of g.order)s[p]=nb[p];
+  const occ2=new Set();for(const p in s)for(const c of s[p])occ2.add(c);for(const c of f)occ2.add(c);
+  while(f.length<Math.max(3,g.order.length+2)){const c=food(g,occ2);occ2.add(c);f.push(c)}
+  const alive=g.order.filter(p=>al[p]);let ph='play',win=null;
+  if(g.order.length>1&&alive.length<=1){ph='over';win=alive[0]||null;if(win)sc[win]=(sc[win]||0)+1}
+  else if(g.order.length===1&&!alive.length){ph='over'}
+  return {...g,s,d,al,f,n:g.n+1,ph,win,sc}}
+function newRound(g,ps){const order=g?g.order.filter(p=>ps.some(x=>x.peer===p)):shuffle(ps.slice(0,6).map(p=>p.peer));const s={},d={},al={},nm={...(g&&g.nm||{})},sc={...(g&&g.sc||{})};
+  order.forEach((p,i)=>{const [x,y,dir]=SPAWN[i];s[p]=[0,1,2].map(k=>(y-DY[dir]*k)*W+(x-DX[dir]*k));d[p]=dir;al[p]=true;const pp=ps.find(q=>q.peer===p);nm[p]=pp?String(pp.presence.nick).slice(0,16):nm[p];sc[p]=sc[p]||0});
+  const base={id:g?g.id:rid(6),rid:rid(5),order,s,d,al,nm,sc,f:[],n:0,ph:'cd',rnd:g?g.rnd+1:1,win:null};const occ=occOf(base);
+  for(let k=0;k<Math.max(3,order.length+2);k++){const c=food(base,occ);occ.add(c);base.f.push(c)}return base}
+const GAME={pfx:'krombi25-hadi-',min:2,soloChip:'Trénink',
+  role:()=>'hráč',needMsg:'Čekáme na kamaráda. Až se objeví v seznamu, spusť hru.',
+  soloIntro:'<h2>Trénink</h2><p class="muted">Aréna je jen tvoje. Sněz co nejvíc jablek a nenaraz do zdi ani do sebe.</p>',
+  clean(p,o){if(p.dir===null)o.dir=null;else if(p.dir&&typeof p.dir==='object')o.dir={g:String(p.dir.g).slice(0,12),n:+p.dir.n|0,d:Math.min(3,Math.max(0,+p.dir.d|0))}},
+  valid:g=>Array.isArray(g.order)&&g.order.length>0&&g.s&&typeof g.s==='object'&&g.order.every(p=>Array.isArray(g.s[p])&&g.s[p].length<W*H&&g.s[p].every(c=>Number.isInteger(c)&&c>=0&&c<W*H))&&Array.isArray(g.f)&&['cd','play','over'].includes(g.ph)&&g.d&&g.al,
+  start(prev){const ps=players();const g=newRound(prev&&validG(prev)?prev:null,ps);hostT=Date.now();sentN=-1;qDir=[];setMe({dir:null,g})},
+  tick(g,ps){lastG=g;pump(g);
+    if(!me.host)return;const now=Date.now();
+    if(g.ph==='cd'&&now-hostT>3000){hostT=now;lastStep=now;setMe({g:{...g,ph:'play'}})}
+    else if(g.ph==='play'&&now-lastStep>=STEP){lastStep=now;setMe({g:step(g,ps)})}
+    else if(g.ph==='over'&&now-hostT>3500&&g.order.length>1&&!g.done){/* čeká na hostitele */}},
+  render(g,ps){const k='h'+g.id;
+    if(scr!==k){scr=k;
+      game.innerHTML=`<div class="hw pop"><div><div class="ar" id="ar"><canvas id="hcv" width="900" height="900"></canvas><div class="ov" id="hov"></div></div>
+      <div class="pad"><button class="u" data-dd="3" aria-label="Nahoru">▲</button><button class="l" data-dd="2" aria-label="Doleva">◀</button><button class="d" data-dd="1" aria-label="Dolů">▼</button><button class="r" data-dd="0" aria-label="Doprava">▶</button></div></div>
+      <div class="sbx glass" id="sbx"></div></div>`;
+      cvx=$('#hcv').getContext('2d');$('.pad').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-dd]');if(b){e.preventDefault();want(+b.dataset.dd)}})}
+    if(g.ph==='cd'&&shown!==g.rid){shown=g.rid;sentN=-1;qDir=[];cdAt=Date.now()}
+    draw(g);
+    const rows=[...g.order].sort((a,b)=>(g.sc[b]||0)-(g.sc[a]||0)||(g.s[b].length-g.s[a].length)).map(p=>{const i=g.order.indexOf(p);return `<div class="sr${g.al[p]?'':' dead'}" style="color:${SCOL[i%SCOL.length]}"><i style="background:${SCOL[i%SCOL.length]}"></i><span style="color:var(--ink)">${esc(nmOf(g,p))}${p===mine()?' (ty)':''}</span><small>délka ${g.s[p].length}</small>${g.order.length>1?`<b style="color:var(--ink)">${g.sc[p]||0}</b>`:''}</div>`}).join('');
+    const sb=`<div class="t">${g.order.length>1?`Kolo ${g.rnd} · výhry`:'Trénink'}</div>${rows}<div class="hint2">Šipky / WASD · na mobilu přejeď prstem</div>`;
+    const sx=$('#sbx');if(sx.dataset.v!==sb){sx.dataset.v=sb;sx.innerHTML=sb}
+    let ov='',dim=false;
+    if(g.ph==='cd'){ov=`<div class="n" data-k="${g.rid}">3</div><p>Kolo ${g.rnd} · připrav se</p>`}
+    else if(g.ph==='over'){dim=true;const mel=g.s[mine()]?g.s[mine()].length:0;
+      ov=`<h3>${g.order.length===1?`Délka ${mel}`:g.win?(g.win===mine()?'Vyhrál jsi kolo!':`${esc(nmOf(g,g.win))} vyhrává kolo!`):'Remíza, všichni narazili!'}</h3><p>${g.order.length>1?'Skóre je vpravo.':'Zkus to znovu.'}</p>
+      <div class="acts">${me.host?'<button class="btn" data-a="again">Další kolo</button>':'<p>Hostitel spustí další kolo.</p>'}<button class="btn gh" data-a="leave">Odejít</button></div>`}
+    else if(!g.al[mine()]&&g.order.includes(mine()))ov='<p>Narazil jsi. Sleduj, kdo vydrží nejdýl.</p>';
+    const o=$('#hov');if(o.dataset.v!==ov){o.dataset.v=ov;o.innerHTML=ov;o.hidden=!ov}o.classList.toggle('dim',dim)}};
+setInterval(()=>{const g=lastG;if(g&&$('#hcv')){if(g.ph==='cd'){const n=$('#hov .n');if(n){const v=Math.max(1,3-Math.floor((Date.now()-cdAt)/1000));if(n.textContent!=v)n.textContent=v}}draw(curG()||g)}},60);
+(function demo(){const c=$('#lsn');if(!c)return;const x=c.getContext('2d'),S=20,w=26,h=15;let sn=[[3,7],[2,7],[1,7]],d=0,ap=[18,4];
+  setInterval(()=>{if(lobby.hidden)return;const hd=sn[0];const opts=[0,1,2,3].filter(k=>(k+2)%4!==d);let best=d,bd=1e9;for(const k of opts){const nx=hd[0]+DX[k],ny=hd[1]+DY[k];if(nx<0||ny<0||nx>=w||ny>=h||sn.some(s=>s[0]===nx&&s[1]===ny))continue;const dd=Math.abs(nx-ap[0])+Math.abs(ny-ap[1])+(k===d?0:.5);if(dd<bd){bd=dd;best=k}}d=best;
+    const n=[hd[0]+DX[d],hd[1]+DY[d]];if(n[0]<0||n[1]<0||n[0]>=w||n[1]>=h||sn.some(s=>s[0]===n[0]&&s[1]===n[1])){sn=[[3,7],[2,7],[1,7]];d=0;return}sn.unshift(n);if(n[0]===ap[0]&&n[1]===ap[1]){ap=[Math.floor(Math.random()*w),Math.floor(Math.random()*h)];if(sn.length>40)sn=sn.slice(0,6)}else sn.pop();
+    x.clearRect(0,0,c.width,c.height);x.shadowColor='#ff3b30';x.shadowBlur=14;x.fillStyle='#ff453a';x.beginPath();x.arc(ap[0]*S+10,ap[1]*S+10,6,0,7);x.fill();x.shadowColor='#30d158';x.fillStyle='#30d158';sn.forEach((s,k)=>{const p=k?3:1;x.beginPath();x.roundRect?x.roundRect(s[0]*S+p,s[1]*S+p,S-p*2,S-p*2,5):x.rect(s[0]*S+p,s[1]*S+p,S-p*2,S-p*2);x.fill()});x.shadowBlur=0},110)})();
+
+}
+</script>
+</body>
+</html>
