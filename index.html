@@ -68,11 +68,11 @@ img{display:block;max-width:100%}
 </style>
 <header id="nav"><div class="in">
   <a class="logo" id="logo" href="#" aria-label="Krombi25, zpět nahoru">Krombi25</a>
-  <nav class="links" aria-label="Hlavní menu"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav class="links" aria-label="Hlavní menu"><a href="#setup">Setup</a><a href="#prohlidka">Prohlídka</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
   <a class="btn cta" href="#herna">Zahrát si</a>
   <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<div id="mm" aria-hidden="true"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="#herna">Herna</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
+<div id="mm" aria-hidden="true"><a href="#setup">Setup</a><a href="#prohlidka">Prohlídka</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="#herna">Herna</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
 
 <style>
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
@@ -178,6 +178,115 @@ img{display:block;max-width:100%}
     <div class="prog"><i id="gp"></i></div>
   </div>
 </section>
+
+<style>
+.tour{padding:clamp(90px,11vw,160px) 0 clamp(40px,6vw,80px)}
+.tstage{position:relative;margin:clamp(36px,5vw,60px) auto 0;max-width:1500px;padding:0 14px}
+.tph{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 60px 120px -50px rgba(0,0,0,.9);border:1px solid var(--line)}
+.tph .tin{position:relative}
+.tph img{display:block;width:100%;height:auto;transition:filter .6s}
+.tph.dim img{filter:brightness(.55) saturate(.9)}
+.tdot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;z-index:3}
+.tdot::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 14px rgba(255,255,255,.9);transition:transform .3s var(--ease),background .3s}
+.tdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:tping 2.4s ease-out infinite}
+.tdot:nth-child(3n)::after{animation-delay:.8s}.tdot:nth-child(3n+1)::after{animation-delay:1.6s}
+@keyframes tping{0%{transform:scale(.5);opacity:1}80%,100%{transform:scale(1.6);opacity:0}}
+.tour:not(.run) .tdot::after{animation-play-state:paused}
+.tdot:hover::before,.tdot.on::before{transform:scale(1.35);background:var(--ac)}
+.tdot.on::after{border-color:var(--ac)}
+.tph.dim .tdot:not(.on){opacity:.45}
+svg.tln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+svg.tln path{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(var(--acr),.8))}
+svg.tln circle{fill:#fff}
+.tcard{position:absolute;z-index:5;width:300px;border-radius:22px;padding:12px;background:rgba(22,22,24,.8);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .35s var(--ease) .15s,transform .45s var(--ease) .15s;pointer-events:none}
+.tcard.on{opacity:1;transform:none;pointer-events:auto}
+.tcard .pi{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:14px}
+.tcard .pi.none{display:grid;place-items:center;background:linear-gradient(135deg,#1c1c1f,#2a2a2f);font-size:44px}
+.tcard .bd{padding:12px 6px 4px}
+.tcard small{color:var(--ac);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.tcard b{display:block;font-size:17px;font-weight:700;line-height:1.25;margin-top:4px}
+.tcard em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:4px}
+.tcard .rw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:34px}
+.tcard .pr{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tcard a{color:#fff;background:rgba(255,255,255,.1);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-left:auto}
+.tcard a:hover{background:var(--ac)}
+.tcard ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:#d2d2d7}
+.tcard ul li{display:flex;justify-content:space-between;gap:10px}.tcard ul li span:last-child{color:var(--mut);white-space:nowrap}
+.thint{text-align:center;color:var(--mut);font-size:15px;margin:18px 0 0}
+@media(max-width:760px){
+ .tph{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tph::-webkit-scrollbar{display:none}
+ .tph .tin{width:820px}
+ .tcard{position:relative;left:auto!important;top:auto!important;width:auto;margin-top:16px;display:none}
+ .tcard.on{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px;align-items:center}
+ .tcard .pi{aspect-ratio:1}.tcard .bd{padding:4px 4px 4px 10px}.tcard b{font-size:16px}
+ svg.tln{display:none}
+}
+@media(prefers-reduced-motion:reduce){.tdot::after{animation:none}}
+</style>
+<section class="tour" id="prohlidka"><div class="wrap rv"><span class="eyebrow">Prohlídka setupu</span><h2 class="h2">Všechno, co mám na stole.</h2><p class="lead">Najeď na svítící tečky a uvidíš, co to je a kolik to stojí.</p></div>
+<div class="tstage" id="tstage"><div class="tph" id="tph"><div class="tin" id="tin"><img src="foto/setup/stul-cely.jpg" alt="Můj herní setup: dva monitory, klávesnice, myš, herní PC, repráky, mikrofon a foťák" width="2576" height="976" loading="lazy" decoding="async"></div></div>
+<svg class="tln" id="tln" aria-hidden="true"><path id="tlnp"/><circle id="tlnc" r="3"/></svg><div class="tcard" id="tcard" aria-live="polite"></div></div>
+<p class="thint" id="thint">Tip: najeď myší na tečku.</p>
+</section>
+<script>
+(()=>{
+const P=[
+ // id, x, y, kategorie, název, popis, cena (Kč, null = doplnit), obrázek, hledání na Alze
+ ['pc',2206,640,'Herní PC','ASUS Prime AP202 TG ARGB','Skříň mATX s prosklenou bočnicí',null,'case','ASUS Prime AP202 TG ARGB'],
+ ['gpu',2110,440,'Grafická karta','XFX Swift RX 9060 XT OC 16 GB','Tři větráky, 16 GB GDDR6',15999,'gpu','XFX Swift RX 9060 XT OC 16G'],
+ ['cooler',2142,262,'Chladič procesoru','Cooler Master Hyper 212 Black','Pod ním Ryzen 5 7500F',439,'cooler','Cooler Master HYPER 212 Black'],
+ ['ram',2268,250,'Paměť','Corsair Vengeance RGB 2× 16 GB','DDR5 6000 MHz CL36 · 2× 6 990 Kč',13980,'ram','Corsair Vengeance RGB DDR5 6000 CL36 16GB'],
+ ['kb',1304,742,'Klávesnice','Dark Project ALU Bushido','Hliníkové tělo, US layout',1790,'kb','Dark Project ALU Bushido'],
+ ['mouse',1884,775,'Myš','Logitech PRO X Superlight 2','Bezdrátová, černá',3199,'mouse','Logitech PRO X SUPERLIGHT 2'],
+ ['pad',2010,860,'Podložka','Rapture Respawn XL','Růžová, přes celý stůl',299,'pad','Rapture RESPAWN XL růžová'],
+ ['sluch',470,810,'Sluchátka','SteelSeries Arctis Nova 3 Wireless','Bezdrátová, Xbox edice',2749,'sluch','SteelSeries Arctis Nova 3 Wireless'],
+ ['mic',942,626,'Mikrofon','RØDE NT-USB Mini','USB mikrofon na stream a Discord',1979,'mic','RODE NT-USB Mini'],
+ ['jbl',1290,610,'Reproduktor','JBL Charge 5','Přenosný, Bluetooth, 40 W',null,'jbl','JBL Charge 5'],
+ ['foto',165,338,'Foťák','Sony Alpha A6700','Tělo, tím fotím všechno na webu',35778,'foto','Sony Alpha A6700'],
+ ['objektiv',372,346,'Objektiv','Tamron 17–70 mm f/2,8','Di III-A VC RXD pro Sony E',17990,'objektiv','Tamron 17-70 mm f/2,8 Sony E'],
+ ['repro',1812,520,'Repráky','Panasonic','Ze starého mikrosystému',null,'repro','Panasonic'],
+ ['mon',1337,354,'Hlavní monitor','Samsung Odyssey G5 27"','QHD, IPS, 200 Hz, 1 ms · 430 FPS ve Valorantu',3790,'mon','Samsung Odyssey G5 LS27FG530'],
+ ['mon2',692,372,'Druhý monitor','Dell','Na Discord a Spotify',null,null,''],
+ ['stul',1127,915,'Stůl','AlzaErgo Table ET1 NewGen','Elektricky polohovací podnož',9984,'stul','AlzaErgo Table ET1 NewGen'],
+];
+const PCIN=[['Procesor','Ryzen 5 7500F','3 190 Kč'],['Deska','Sapphire PULSE B850M WIFI',''],['SSD','Patriot P400 Lite 1 TB','4 229 Kč']];
+const W=2576,H=976,fmt=n=>n.toLocaleString('cs-CZ'),$i=id=>document.getElementById(id);
+const tin=$i('tin'),tph=$i('tph'),stage=$i('tstage'),card=$i('tcard'),lp=$i('tlnp'),lc=$i('tlnc'),mob=()=>matchMedia('(max-width:760px)').matches;
+P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='tdot';b.style.left=(p[1]/W*100)+'%';b.style.top=(p[2]/H*100)+'%';b.dataset.i=i;b.setAttribute('aria-label',p[3]+': '+p[4]);tin.appendChild(b)});
+let cur=-1,hideT,shownAt=0;
+function html(p){const img=p[7]?`<img class="pi" src="foto/setup/${p[7]}.jpg" alt="" loading="lazy">`:`<div class="pi none">🖥️</div>`;
+  const pr=p[6]!=null?`<span class="pr">${fmt(p[6])} Kč</span>`:'';
+  const link=p[8]?`<a href="https://www.alza.cz/search.htm?exps=${encodeURIComponent(p[8])}" target="_blank" rel="noopener">Alza ›</a>`:'';
+  const extra=p[0]==='pc'?`<ul>${PCIN.map(r=>`<li><span>${r[0]}: ${r[1]}</span><span>${r[2]}</span></li>`).join('')}</ul>`:'';
+  return `${img}<div class="bd"><small>${p[3]}</small><b>${p[4]}</b><em>${p[5]}</em>${extra}${pr||link?`<div class="rw">${pr}${link}</div>`:''}</div>`}
+function show(i){clearTimeout(hideT);if(cur===i)return;cur=i;shownAt=Date.now();const p=P[i];
+  tin.querySelectorAll('.tdot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));tph.classList.add('dim');
+  card.classList.remove('on');card.innerHTML=html(p);
+  if(mob()){requestAnimationFrame(()=>card.classList.add('on'));return}
+  const sr=stage.getBoundingClientRect(),dot=tin.querySelector(`.tdot[data-i="${i}"]`).getBoundingClientRect();
+  const dx=dot.left+dot.width/2-sr.left,dy=dot.top+dot.height/2-sr.top;
+  const cw=card.offsetWidth||300,ch=card.offsetHeight||380,right=dx<sr.width*.55;
+  let cx=right?dx+90:dx-90-cw;cx=Math.max(8,Math.min(sr.width-cw-8,cx));
+  let cy=dy-ch*.45;cy=Math.max(-40,Math.min(sr.height-ch+40,cy));
+  card.style.left=cx+'px';card.style.top=cy+'px';
+  const ex=right?cx:cx+cw,ey=Math.max(cy+30,Math.min(cy+ch-30,dy-36)),kx=dx+(right?28:-28),ky=dy-36;
+  lp.setAttribute('d',`M${dx},${dy} L${kx},${ky} L${ex},${ey}`);lc.setAttribute('cx',ex);lc.setAttribute('cy',ey);
+  const L=lp.getTotalLength();lp.style.transition='none';lp.style.strokeDasharray=L;lp.style.strokeDashoffset=L;lc.style.opacity=0;
+  lp.getBoundingClientRect();lp.style.transition='stroke-dashoffset .35s cubic-bezier(.4,0,.2,1)';lp.style.strokeDashoffset=0;
+  setTimeout(()=>{lc.style.transition='opacity .2s';lc.style.opacity=1},300);
+  requestAnimationFrame(()=>card.classList.add('on'))}
+function hide(){hideT=setTimeout(()=>{cur=-1;card.classList.remove('on');tph.classList.remove('dim');tin.querySelectorAll('.tdot').forEach(d=>d.classList.remove('on'));try{lp.style.strokeDashoffset=lp.getTotalLength()}catch(e){}lc.style.opacity=0},220)}
+tin.addEventListener('mouseover',e=>{const d=e.target.closest('.tdot');if(d)show(+d.dataset.i)});
+tin.addEventListener('mouseout',e=>{if(e.target.closest('.tdot')&&!matchMedia('(hover:none)').matches)hide()});
+card.addEventListener('mouseenter',()=>clearTimeout(hideT));card.addEventListener('mouseleave',()=>{if(!mob())hide()});
+tin.addEventListener('click',e=>{const d=e.target.closest('.tdot');if(d){if(cur===+d.dataset.i&&Date.now()-shownAt>450)hide();else show(+d.dataset.i)}});
+tin.addEventListener('focusin',e=>{const d=e.target.closest('.tdot');if(d)show(+d.dataset.i)});
+addEventListener('resize',()=>{if(cur>=0){const i=cur;cur=-1;show(i)}});
+if(mob())$i('thint').textContent='Tip: fotku posuň prstem do strany a ťukni na tečku.';
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('run',x.isIntersecting))).observe($i('prohlidka'));
+})();
+</script>
+
 
 <style>
 .pc{padding:clamp(100px,12vw,180px) 0}
@@ -585,7 +694,7 @@ body.party{animation:hue 1.2s linear infinite}
 </style>
 <section class="yt rv"><h2>Sleduj, co dělám.</h2><p class="lead">Nová videa, buildy, fotky a výzvy.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn big ytL" href="#" target="_blank" rel="noopener" style="margin-top:0">YouTube</a><a class="btn big ig" href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener" style="margin-top:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></div><p style="color:var(--mut);margin-top:18px">@67_dominik_7</p></section>
 <footer><div class="wrap">
-  <nav class="fl" aria-label="Odkazy v patičce"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="#herna">Herna</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav class="fl" aria-label="Odkazy v patičce"><a href="#setup">Setup</a><a href="#prohlidka">Prohlídka</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="#herna">Herna</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
   <div class="fb"><span>© 2026 Krombi25. Kresby, fotky a texty jsou moje. Vyrobeno v Česku.</span><span id="eggs" style="opacity:0">Easter eggy 0/5</span><span>krombi25.cz <button id="gem" type="button" aria-label="Diamant">◆</button></span></div>
 </div></footer>
 <div id="toast" class="glass" role="status" aria-live="polite"><i>◆</i><div><small id="tS">Easter egg</small><b id="tB"></b></div></div>
