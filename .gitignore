@@ -1,0 +1,7 @@
+# Soubory, kter? nemaj? j?t na web
+CLAUDE.md
+# Kopie obrázků, které web nepoužívá
+foto/setup/
+foto/kresby/
+# Návrhy, které ještě nejsou hotové
+navrh-*.html
