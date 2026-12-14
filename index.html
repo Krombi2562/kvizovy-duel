@@ -1079,7 +1079,7 @@ async function start(){
   glow.rotation.x=-Math.PI/2;glow.position.y=.001;glow.scale.set(1,.7,1);scene.add(glow);
   const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.24,.2,.93));comp.addPass(new OutputPass());
   const rotors=[],rings=[];let T=0;
-  const g=await new GLTFLoader().loadAsync('foto/pc3d.glb?v=6');
+  const g=await new GLTFLoader().loadAsync('foto/pc3d.glb?v=7');
   g.scene.traverse(o=>{
     if(/^rotor_/.test(o.name))rotors.push(o);
     if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;
