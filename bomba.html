@@ -119,6 +119,12 @@ body.quake main{animation:quake .5s}
 #dst.ok::before{background:var(--ok)}#dst.off::before{background:var(--bad)}
 @media(max-width:560px){.wf .btn{padding:0 18px}.pc b{font-size:13px}.ty{font-size:13px}.hp{font-size:11px}}
 
+.lv{display:grid;gap:12px;margin-top:6px}
+.lv button{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.lv button:hover{background:rgba(var(--acr),.12);transform:translateY(-2px)}.lv .ch{font-size:30px;flex:none}
+.lv b{display:block;font-size:20px}.lv small{display:block;color:var(--mut);font-size:15px;font-weight:500}.lv u{text-decoration:none;color:var(--ac);font-weight:700}
+.feed .bo{font-style:normal;color:#ff375f;font-weight:700;margin-left:6px}
+@media(max-width:560px){.lv button{padding:15px;gap:12px}.lv b{font-size:18px}.lv small{font-size:14px}}
 </style>
 <style>
 /* vyhazování hráčů (hostitel) */
@@ -140,7 +146,7 @@ body.quake main{animation:quake .5s}
   <div><span class="ey">Krombi25 · Herna</span>
 <h1>Slovní<br>bomba.</h1>
 <p class="lead">Dostaneš slabiku. Napiš slovo, které ji obsahuje, a pošli bombu dál. Komu bouchne v ruce, přijde o život.</p>
-<div class="how"><div><i>1</i>Založ místnost a pošli kód. Hrát může 2 až 8 lidí.</div><div><i>2</i>Každé slovo jde použít jen jednou.</div><div><i>3</i>Kdy bomba bouchne, nikdo neví. Pospěš si.</div></div>
+<div class="how"><div><i>1</i>Založ místnost a pošli kód. Hrát může 2 až 8 lidí.</div><div><i>2</i>Lehká: slabika může být kdekoli ve slově. Těžká: slovo na ni musí začínat.</div><div><i>3</i>Čím déle hrajete, tím těžší slabiky a kratší čas. Kdy bomba bouchne, nikdo neví.</div><div><i>4</i>Slovo s 9 a více písmeny ti přidá život. Každé slovo jde použít jen jednou.</div></div>
 <div id="dst">Načítám český slovník…</div>
 </div>
   <div class="ctl glass">
@@ -275,6 +281,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='leave')leave();
   else if(a==='copy')navigator.clipboard.writeText(code.toUpperCase()).then(()=>b.textContent='Zkopírováno',()=>b.textContent='Kód: '+code.toUpperCase());
   else if(a==='link')navigator.clipboard.writeText((location.origin+location.pathname+'?k='+code.toUpperCase())).then(()=>b.textContent='Odkaz zkopírován',()=>{});
+  else if(a==='md'&&GAME.md)GAME.md(b.dataset.m);
   else if(a==='start')GAME.start(null);
   else if(a==='again')GAME.start(curG())});
 $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
@@ -282,7 +289,14 @@ $('#nick').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#bcreate').dis
 
 /* ===== Slovní bomba ===== */
 const LIVES=3;
-const SYL=['ka','ko','ra','ro','po','pa','na','ne','no','ta','to','te','ma','mo','la','le','li','lo','va','ve','ce','ni','st','tr','kr','pr','br','dr','pl','sk','ch','ost','pro','pod','roz','kra','pra','sta','sto','tra','pre','ova','ani','eni','nik','ice','les','hra','mal','vel','kol','nos','dom','vod','zem','ruk','hor','ber','dar','pis','let','kon','mar','sl','zn','vy','za','ry','dl','tel','kal','pol','tok','ras'];
+const SY1=['ka','ko','ra','ro','po','pa','na','ne','no','ta','to','te','ma','mo','la','le','li','lo','va','ve','ce','ni','vy','za'];
+const SY2=['st','tr','kr','pr','br','dr','pl','sk','ch','ost','pro','pod','roz','kra','pra','sta','sto','tra','pre','les','hra','mal','vel','kol','nos','dom','vod','zem','ova','ani','eni','nik','ice'];
+const SY3=['ruk','hor','ber','dar','pis','let','kon','mar','sl','zn','ry','dl','tel','kal','pol','tok','ras','str','spr','hl','kl','vl','ml','sv','zv','tv','ps','zr','ust','ist','ech','ner'];
+const SYL=[...SY1,...SY2,...SY3];
+/* na tyhle slabiky skoro žádné slovo nezačíná, v Těžké obtížnosti se nedávají */
+const NOSTART=['eni','ice','ova','ani','ust','ist','ech'];
+const BONUS=9,MAXL=5;
+const tier=n=>n<8?1:n<20?2:3;
 const BOMB=u=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="bg${u}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#6b6b76"/><stop offset=".5" stop-color="#2a2a31"/><stop offset="1" stop-color="#0c0c0e"/></radialGradient><radialGradient id="sp${u}"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="rgba(255,120,20,0)"/></radialGradient></defs>
 <path d="M84 30c6-8 12-12 20-11" fill="none" stroke="#e2c99a" stroke-width="4" stroke-linecap="round"/>
 <rect x="72" y="26" width="18" height="14" rx="3" transform="rotate(38 81 33)" fill="#2c2c31" stroke="rgba(255,255,255,.15)"/>
@@ -303,9 +317,9 @@ fetch('https://cdn.jsdelivr.net/npm/dictionary-cs@4/index.dic').then(r=>{if(!r.o
   for(const line of t.split('\n')){const w=line.split('/')[0].trim();if(!w||/\d/.test(w)||w[0]!==w[0].toLowerCase())continue;const n=norm(w);if(n.length>=2)a.add(n)}
   if(a.size<1000)throw 0;LEX=[...a].sort();LEXS=a;dictUI('ok')}).catch(()=>dictUI('off'));
 let used=new Set(),lastKey='',fuseEnd=0,locN=-1,locStart=0,arrA=null,boomKey='',badKey='',tyT=0;
-const fuse=()=>(solo?8000:9000)+Math.random()*(solo?8000:12000);
-const pickSyl=prev=>fresh('bomba',SYL.filter(x=>x!==prev),1)[0]||SYL[0];
-function check(t,syl){const n=norm(t);if(n.length<3)return 'moc krátké';if(!n.includes(syl))return 'chybí '+syl.toUpperCase();if(used.has(n))return 'už bylo';if(!inDict(n))return 'tohle slovo neznám';return true}
+const fuse=(n,md)=>((solo?8000:9000)+Math.random()*(solo?8000:12000))*Math.max(.5,1-(n||0)*.02)*(md==='start'?1.25:1);
+const pickSyl=(md,n,prev)=>{const T=tier(n),L=(T===1?SY1:T===2?SY2:SY3).filter(x=>x!==prev&&(md!=='start'||!NOSTART.includes(x)));return fresh('bomba'+T,L,1)[0]||'ka'};
+function check(t,syl,md){const n=norm(t);if(n.length<3)return 'moc krátké';if(!n.includes(syl))return 'chybí '+syl.toUpperCase();if(md==='start'&&!n.startsWith(syl))return 'musí začínat na '+syl.toUpperCase();if(used.has(n))return 'už bylo';if(!inDict(n))return 'tohle slovo neznám';return true}
 const nextAlive=(g,from,lives)=>{lives=lives||g.lives;const o=g.order,i=o.indexOf(from);for(let k=1;k<=o.length;k++){const p=o[(i+k+o.length)%o.length];if(lives[p]>0)return p}return from};
 function hl(t,syl){const ch=[...String(t)],nc=ch.map(c=>norm(c)||'');let j='',map=[];nc.forEach((c,i)=>{for(const x of c){j+=x;map.push(i)}});
   const k=j.indexOf(syl);if(k<0||!syl)return esc(t);const a=map[k],b=map[k+syl.length-1];
@@ -313,32 +327,37 @@ function hl(t,syl){const ch=[...String(t)],nc=ch.map(c=>norm(c)||'');let j='',ma
 const hearts=n=>'♥'.repeat(Math.max(0,n))+'<i>'+'♥'.repeat(Math.max(0,LIVES-Math.max(0,n)))+'</i>';
 const GAME={pfx:'krombi25-bomba-',min:2,soloChip:'Trénink',
   role:()=>'hráč',needMsg:'Čekáme na kamaráda. Až se objeví v seznamu, spusť hru.',
-  soloIntro:'<h2>Trénink</h2><p class="muted">Bomba je jen tvoje. Napiš co nejvíc slov, než přijdeš o všechny tři životy.</p>',
+  soloIntro:'<h2>Trénink</h2><p class="muted">Bomba je jen tvoje. Napiš co nejvíc slov, než přijdeš o všechny životy. Slovo s 9 a více písmeny ti jeden život přidá.</p>',
   clean(p,o){for(const k of ['w','ty']){if(p[k]===null)o[k]=null;else if(p[k]&&typeof p[k]==='object')o[k]={g:String(p[k].g).slice(0,12),n:+p[k].n|0,t:String(p[k].t||'').slice(0,30)}}},
-  valid:g=>Array.isArray(g.order)&&g.order.length>0&&g.order.every(x=>typeof x==='string')&&typeof g.cur==='string'&&typeof g.syl==='string'&&/^[a-z]{1,4}$/.test(g.syl)&&Number.isInteger(g.n)&&g.lives&&typeof g.lives==='object'&&['play','boom','end'].includes(g.ph),
+  valid:g=>Array.isArray(g.order)&&g.order.length>0&&g.order.every(x=>typeof x==='string')&&typeof g.cur==='string'&&typeof g.syl==='string'&&/^[a-z]{1,4}$/.test(g.syl)&&Number.isInteger(g.n)&&g.lives&&typeof g.lives==='object'&&['lvl','play','boom','end'].includes(g.ph)&&(g.ph==='lvl'||g.md==='any'||g.md==='start'),
   start(){const ps=players().slice(0,8);const order=shuffle(ps.map(p=>p.peer)),lives={},words={},nm={};
     for(const p of ps){lives[p.peer]=LIVES;words[p.peer]=0;nm[p.peer]=String(p.presence.nick).slice(0,16)}
-    used=new Set();lastKey='';fuseEnd=Date.now()+fuse();setMe({w:null,ty:null,g:{id:rid(6),order,lives,words,nm,cur:order[0],n:0,syl:pickSyl(),ph:'play',last:null,bad:null,boom:null,out:[]}})},
-  tick(g,ps){
+    used=new Set();lastKey='';setMe({w:null,ty:null,g:{id:rid(6),order,lives,words,nm,cur:order[0],n:0,syl:'ka',md:null,ph:'lvl',last:null,bad:null,boom:null,out:[]}})},
+  md(m){const g=curG();if(!me.host||!g||g.ph!=='lvl'||(m!=='any'&&m!=='start'))return;fuseEnd=Date.now()+fuse(0,m);setMe({g:{...g,md:m,ph:'play',n:0,syl:pickSyl(m,0)}})},
+  tick(g,ps){if(g.ph==='lvl')return;
     if(g.ph==='play'){const el=Math.min(20,(Date.now()-locStart)/1000),bs=$('.bomb');if(bs)bs.style.setProperty('--bp',Math.max(.32,1.1-el*.045)+'s')}
     if(!me.host)return;const now=Date.now();
     if(g.ph==='play'){const cp=ps.find(p=>p.peer===g.cur);
       if(!cp){const lives={...g.lives,[g.cur]:0},al=g.order.filter(p=>lives[p]>0);
-        if(al.length<=1)return setMe({g:{...g,lives,ph:'end',win:al[0]||null}});fuseEnd=now+fuse();return setMe({g:{...g,lives,cur:nextAlive(g,g.cur,lives),n:g.n+1,syl:pickSyl(g.syl)}})}
+        if(al.length<=1)return setMe({g:{...g,lives,ph:'end',win:al[0]||null}});fuseEnd=now+fuse(g.n+1,g.md);return setMe({g:{...g,lives,cur:nextAlive(g,g.cur,lives),n:g.n+1,syl:pickSyl(g.md,g.n+1,g.syl)}})}
       const w=cp.presence.w;
-      if(w&&w.g===g.id&&w.n===g.n){const key=g.id+':'+g.n+'|'+w.t;if(key!==lastKey){lastKey=key;const r=check(w.t,g.syl);
-        if(r===true){used.add(norm(w.t));return setMe({g:{...g,words:{...g.words,[g.cur]:(g.words[g.cur]||0)+1},last:{p:g.cur,t:w.t,s:g.syl},bad:null,cur:nextAlive(g,g.cur),n:g.n+1,syl:pickSyl(g.syl)}})}
+      if(w&&w.g===g.id&&w.n===g.n){const key=g.id+':'+g.n+'|'+w.t;if(key!==lastKey){lastKey=key;const r=check(w.t,g.syl,g.md);
+        if(r===true){const nw=norm(w.t),hp=g.lives[g.cur]||0,bo=nw.length>=BONUS&&hp<MAXL;used.add(nw);
+          return setMe({g:{...g,lives:bo?{...g.lives,[g.cur]:hp+1}:g.lives,words:{...g.words,[g.cur]:(g.words[g.cur]||0)+1},last:{p:g.cur,t:w.t,s:g.syl,b:bo},bad:null,cur:nextAlive(g,g.cur),n:g.n+1,syl:pickSyl(g.md,g.n+1,g.syl)}})}
         return setMe({g:{...g,bad:{n:g.n,t:w.t,why:r}}})}}
       if(now>=fuseEnd){hostT=now;setMe({g:{...g,lives:{...g.lives,[g.cur]:Math.max(0,(g.lives[g.cur]||0)-1)},ph:'boom',boom:g.cur,bad:null,last:null}})}}
     else if(g.ph==='boom'&&now-hostT>2300){const al=g.order.filter(p=>g.lives[p]>0&&ps.some(x=>x.peer===p));
       if(!al.length||(g.order.length>1&&al.length<=1))return setMe({g:{...g,ph:'end',win:g.order.length>1?(al[0]||null):null}});
-      fuseEnd=now+fuse();setMe({g:{...g,ph:'play',cur:nextAlive(g,g.cur),n:g.n+1,syl:pickSyl(g.syl),boom:null}})}},
+      fuseEnd=now+fuse(g.n+1,g.md);setMe({g:{...g,ph:'play',cur:nextAlive(g,g.cur),n:g.n+1,syl:pickSyl(g.md,g.n+1,g.syl),boom:null}})}},
   render(g,ps){
     if(g.ph==='end'){const k='end'+g.id;if(scr!==k){scr=k;
       const ids=[...g.order].sort((a,b)=>(g.lives[b]-g.lives[a])||((g.words[b]||0)-(g.words[a]||0)));const nm=id=>(g.nm&&g.nm[id])||'Hráč';
       const title=g.order.length===1?`${g.words[g.order[0]]||0} slov`:g.win?`Přežil ${nm(g.win)}!`:'Bouchlo to všem!';
       game.innerHTML=`<div class="card glass stack end pop wait"><span class="lbl">Konec hry</span><h2>${esc(title)}</h2><ol class="rank">${ids.map((id,i)=>`<li>${av(nm(id),g.order.indexOf(id))}${esc(nm(id))}<small>${g.words[id]||0} slov · ${g.lives[id]>0?'přežil':'vybuchl'}</small></li>`).join('')}</ol>
       <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':'<p class="muted">Hostitel může spustit další kolo.</p>'}<button class="btn gh" data-a="leave">Odejít</button></div></div>`}return}
+    if(g.ph==='lvl'){const k='lvl'+g.id;if(scr!==k){scr=k;
+      game.innerHTML=`<div class="card glass stack pop wait"><span class="lbl">Nová hra</span><h2>${me.host?'Vyber obtížnost':'Hostitel vybírá obtížnost…'}</h2>
+      ${me.host?`<div class="lv"><button data-a="md" data-m="any"><span class="ch">🙂</span><span><b>Lehká</b><small>Slabika může být kdekoli ve slově: o<u>ko</u>, mlé<u>ko</u>.</small></span></button><button data-a="md" data-m="start"><span class="ch">🔥</span><span><b>Těžká</b><small>Slovo musí na slabiku začínat: <u>ko</u>čka, <u>ko</u>lo.</small></span></button></div><p class="muted">V obou se slabiky postupně ztěžují a bomba hoří kratší dobu.</p>`:'<p class="muted">Za chvilku to začne.</p>'}</div>`}return}
     const k='b'+g.id;
     if(scr!==k){scr=k;locN=-1;arrA=null;boomKey='';badKey='';const N=g.order.length;
       const pcs=g.order.map((p,i)=>{const a=N===1?90:-90+i*360/N,x=50+40*Math.cos(a*Math.PI/180),y=50+40*Math.sin(a*Math.PI/180);
@@ -356,13 +375,13 @@ const GAME={pfx:'krombi25-bomba-',min:2,soloChip:'Trénink',
       const tx=el.querySelector('.ty');let h='';if(p===g.cur&&ty&&ty.g===g.id&&ty.n===g.n)h=hl(ty.t,g.syl);else if(g.last&&g.last.p===p)h=hl(g.last.t,g.last.s);else if(!pr&&g.order.length>1)h='odešel';
       if(tx.innerHTML!==h)tx.innerHTML=h});
     const cur=$(`.pc[data-p="${CSS.escape(g.cur)}"]`);if(cur){let a=+cur.dataset.a;if(arrA!==null){let d=((a-arrA)%360+540)%360-180;a=arrA+d}arrA=a;$('#arw').style.transform=`rotate(${a}deg)`}
-    $('#st1').textContent=`Naživu ${g.order.filter(p=>g.lives[p]>0).length} z ${g.order.length}`;$('#st2').textContent=`Slov celkem ${Object.values(g.words||{}).reduce((a,b)=>a+b,0)}`;
+    $('#st1').textContent=`Naživu ${g.order.filter(p=>g.lives[p]>0).length} z ${g.order.length}`;$('#st2').textContent=`${g.md==='start'?'Těžká':'Lehká'} · úroveň ${tier(g.n)} · slov ${Object.values(g.words||{}).reduce((a,b)=>a+b,0)}`;
     let fd='';if(g.ph==='boom')fd=`<span class="r">Bomba bouchla hráči <b>${esc(nm(g.boom))}</b>.</span>`;
     else if(g.bad&&g.bad.n===g.n)fd=`<span class="r"><b>${esc(g.bad.t)}</b> neplatí: ${esc(g.bad.why)}</span>`;
-    else if(g.last)fd=`<span class="g">✓ ${esc(nm(g.last.p))}: <b>${esc(g.last.t)}</b></span>`;
+    else if(g.last)fd=`<span class="g">✓ ${esc(nm(g.last.p))}: <b>${esc(g.last.t)}</b>${g.last.b?' <em class="bo">+♥ dlouhé slovo</em>':''}</span>`;
     const fe=$('#feed');if(fe.innerHTML!==fd)fe.innerHTML=fd;
     inp.disabled=!my;f.classList.toggle('me',my);f.querySelector('button').disabled=!my;
-    inp.placeholder=my?`Slovo se slabikou ${g.syl.toUpperCase()}…`:g.ph==='play'?`Na tahu je ${nm(g.cur)}…`:'…';
+    inp.placeholder=my?(g.md==='start'?`Slovo začínající na ${g.syl.toUpperCase()}…`:`Slovo se slabikou ${g.syl.toUpperCase()}…`):g.ph==='play'?`Na tahu je ${nm(g.cur)}…`:'…';
     if(g.bad&&g.bad.n===g.n&&my){const bk=g.id+g.n+g.bad.t;if(bk!==badKey){badKey=bk;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');inp.select()}}
     if(g.ph==='boom'){const bk=g.id+':'+g.n;if(bk!==boomKey){boomKey=bk;const ar=$('#ar');ar.classList.remove('boom');void ar.offsetWidth;ar.classList.add('boom');
       const fl=$('#fl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');
