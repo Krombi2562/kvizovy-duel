@@ -140,6 +140,11 @@ main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 8
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
 const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 const COL=['#64d2ff','#ff9f0a','#30d158','#ff375f','#bf5af2','#2997ff','#ffd60a','#ff6b6b'];
 let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
@@ -332,7 +337,7 @@ const CAT={w:'Stará česká slova',f:'Zvláštní fakta',m:'Minecraft'};
 const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const QQ=k=>{const r=RAW[k&&k[0]],a=r&&r[+k.slice(1)];return a?{k:CAT[k[0]],q:a[0],a:a[1],ok:a[2].split('|').map(nrm),f:a[3].split('|')}:null};
 function isTruth(t,q){const n=nrm(t);if(!n)return false;if(n===nrm(q.a))return true;const w=n.split(' ');return q.ok.some(o=>o.length>=4?w.some(x=>x.startsWith(o)):w.includes(o))}
-function pickQs(){const pools={};for(const c in RAW)pools[c]=shuffle(RAW[c].map((_,i)=>c+i));const cs=shuffle(Object.keys(RAW)),out=[];
+function pickQs(){const pools={},cs=shuffle(Object.keys(RAW)),need={},out=[];for(let i=0;i<NQ;i++)need[cs[i%cs.length]]=(need[cs[i%cs.length]]||0)+1;for(const c in RAW)pools[c]=fresh('blaf-'+c,RAW[c].map((_,i)=>c+i),need[c]||0);
   for(let i=0;i<NQ;i++)out.push(pools[cs[i%cs.length]].pop());return out}
 const BOTS=[['bot1','Pepa'],['bot2','Bára'],['bot3','Tonda']];
 const ART=`<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="6" y="8" width="74" height="50" rx="14" fill="rgba(100,210,255,.16)" stroke="#64d2ff" stroke-width="2.5"/><path d="M22 58l-4 14 16-14" fill="rgba(100,210,255,.16)" stroke="#64d2ff" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="22" width="44" height="5" rx="2.5" fill="#64d2ff"/><rect x="18" y="35" width="30" height="5" rx="2.5" fill="rgba(100,210,255,.6)"/><rect x="48" y="40" width="64" height="44" rx="14" fill="#1c1c1e" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M98 84l4 12-16-12" fill="#1c1c1e" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linejoin="round"/><text x="80" y="72" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="28" fill="#fff">?!</text></svg>`;

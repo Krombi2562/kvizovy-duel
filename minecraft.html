@@ -201,6 +201,11 @@ const COL=['#6fd44f','#2997ff','#ff9f0a','#ff375f','#bf5af2','#64d2ff'];
 const $=s=>document.querySelector(s),game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
 const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9-]+/g,' ').trim().replace(/\s+/g,' ');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
@@ -319,7 +324,7 @@ function renderEnd(g,ps){const ids=Object.keys(g.sc||{}).sort((a,b)=>(g.sc[b]||0
   game.innerHTML=`<div class="card glass stack end pop"><span class="lbl">Konec hry</span><h2>${esc(title)}</h2><ol class="rank">${ids.map((id,i)=>`<li>${i+1}. ${esc(nameOf(g,id,ps))}<span class="s">${esc(g.sc[id]||0)}</span></li>`).join('')}</ol>
   <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':'<p style="margin:0;color:var(--mut)">Hostitel může spustit další kolo.</p>'}<button class="btn gh" data-a="leave">Odejít</button></div></div>`}
 
-function start(){const qs=shuffle(Q.map((_,i)=>i)).slice(0,N);const sc={},nm={};for(const p of players()){sc[p.peer]=0;nm[p.peer]=p.presence.nick}
+function start(){const qs=fresh('mc',Q.map((_,i)=>i),N);const sc={},nm={};for(const p of players()){sc[p.peer]=0;nm[p.peer]=p.presence.nick}
   hostT=Date.now();setMe({ans:null,g:{id:rid(6),qs,q:0,ph:'q',sc,nm,res:null}})}
 function tick(){const g=curG();
   if(g&&g.ph==='q'){const left=Math.max(0,T-(Date.now()-qStart)),b=$('#tb'),n=$('#tn');if(b){b.style.width=(left/T*100)+'%';b.style.background=left<5000?'var(--bad)':'var(--ac)'}if(n)n.textContent=Math.ceil(left/1000)}

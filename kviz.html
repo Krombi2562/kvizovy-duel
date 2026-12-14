@@ -366,6 +366,11 @@ const T=15000;
 const $=s=>document.querySelector(s), game=$('#game'), lobby=$('#lobby'), rmsg=$('#rmsg'), chip=$('#chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
 const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 let peer=null, conns=[], hostConn=null, myId=null, isHost=false, list=[], online=false, R=null, solo=false, me={}, code='', hostT=0, qKey='', qStart=0, sig='', cats=new Set(['m']), rs='wait';
 try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
@@ -506,7 +511,7 @@ function renderEnd(g,ps){
 }
 
 function start(){
-  const pool=shuffle(Q.map((q,i)=>i).filter(i=>cats.has(Q[i][0]))).slice(0,10);if(!pool.length)return;
+  const pool=fresh('kviz',Q.map((q,i)=>i).filter(i=>cats.has(Q[i][0])),10);if(!pool.length)return;
   const qs=pool.map(i=>[i,shuffle(['0','1','2','3']).join('')]);
   const sc={},nm={};for(const p of players()){sc[p.peer]=0;nm[p.peer]=p.presence.nick}
   hostT=Date.now();setMe({ans:null,g:{id:rid(6),qs,q:0,ph:'q',sc,nm,res:null}});

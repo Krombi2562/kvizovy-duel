@@ -166,6 +166,11 @@ main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 8
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
 const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 const COL=['#ff9f0a','#2997ff','#30d158','#ff375f','#bf5af2','#64d2ff','#ffd60a','#ff6b6b'];
 let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
@@ -292,7 +297,7 @@ const PAL=['#111111','#ffffff','#8e8e93','#ff3b30','#ff9f0a','#ffd60a','#34c759'
 const SIZES=[5,12,26];
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-const pick3=()=>shuffle([...new Set(WORDS)]).slice(0,3);
+const pick3=()=>fresh('kresli',[...new Set(WORDS)],3);
 let cx=null,phKey='',phStart=0,tnSeen=-1,gsSeen={},col=0,size=1,drawing=false,lastPt=null,buf=[],flushT=0,chatLog=[];
 const nmOf=(g,p)=>(g.nm&&g.nm[p])||'Hráč';
 function hint(w,tn,el){const ch=[...w];const idx=ch.map((c,i)=>i).filter(i=>/\S/.test(ch[i]));let n=el>.72*TD?2:el>.45*TD?1:0;if(ch.length<=3)n=Math.min(n,1);

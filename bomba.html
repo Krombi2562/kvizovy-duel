@@ -161,6 +161,11 @@ body.quake main{animation:quake .5s}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
 const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 const COL=['#ff9f0a','#2997ff','#30d158','#ff375f','#bf5af2','#64d2ff','#ffd60a','#ff6b6b'];
 let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
@@ -299,7 +304,7 @@ fetch('https://cdn.jsdelivr.net/npm/dictionary-cs@4/index.dic').then(r=>{if(!r.o
   if(a.size<1000)throw 0;LEX=[...a].sort();LEXS=a;dictUI('ok')}).catch(()=>dictUI('off'));
 let used=new Set(),lastKey='',fuseEnd=0,locN=-1,locStart=0,arrA=null,boomKey='',badKey='',tyT=0;
 const fuse=()=>(solo?8000:9000)+Math.random()*(solo?8000:12000);
-const pickSyl=prev=>{let s;do s=SYL[Math.floor(Math.random()*SYL.length)];while(s===prev);return s};
+const pickSyl=prev=>fresh('bomba',SYL.filter(x=>x!==prev),1)[0]||SYL[0];
 function check(t,syl){const n=norm(t);if(n.length<3)return 'moc krátké';if(!n.includes(syl))return 'chybí '+syl.toUpperCase();if(used.has(n))return 'už bylo';if(!inDict(n))return 'tohle slovo neznám';return true}
 const nextAlive=(g,from,lives)=>{lives=lives||g.lives;const o=g.order,i=o.indexOf(from);for(let k=1;k<=o.length;k++){const p=o[(i+k+o.length)%o.length];if(lives[p]>0)return p}return from};
 function hl(t,syl){const ch=[...String(t)],nc=ch.map(c=>norm(c)||'');let j='',map=[];nc.forEach((c,i)=>{for(const x of c){j+=x;map.push(i)}});

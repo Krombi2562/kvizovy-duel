@@ -150,6 +150,11 @@ main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 8
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
 const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 const COL=['#ff453a','#64d2ff','#30d158','#ffd60a','#bf5af2','#ff9f0a','#2997ff','#ff6b6b'];
 let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
@@ -321,7 +326,7 @@ const GAME={pfx:'krombi25-kdobyspis-',min:3,soloChip:'Zkouška s boty',
   act(a,b){const g=curG();if(!g)return;
     if(a==='lvl'&&me.host&&g.ph==='lvl'){const l=+b.dataset.l;
       if(l===5){editing=true;scr='';render();setTimeout(()=>{const t=$('#cq');if(t)t.focus()},50);return}
-      if(![1,2,3,4].includes(l))return;const qs=shuffle(Q[l].map((_,i)=>i)).slice(0,NQ);askQ({...g,lvl:l,qs},0)}
+      if(![1,2,3,4].includes(l))return;const qs=fresh('kdo'+l,Q[l].map((_,i)=>i),NQ);askQ({...g,lvl:l,qs},0)}
     else if(a==='cqback'){editing=false;scr='';render()}
     else if(a==='cqgo'&&me.host&&g.ph==='lvl'){const t=$('#cq'),cq=parseCQ(t&&t.value),m=$('#cqm');
       if(cq.length<3){m.textContent='Napiš aspoň 3 otázky, každou na nový řádek.';m.className='msg err';return}
