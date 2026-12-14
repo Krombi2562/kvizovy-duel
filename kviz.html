@@ -510,7 +510,7 @@ function enter(c,host,tries){if(!host&&KICKED.has(String(c).toLowerCase())){lobb
       pr.on('connection',cn=>{conns.push(cn);
         cn.on('data',d=>{if(d&&d.t==='p'){pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in pres[cn.peer])if(pres[cn.peer][k]===null)delete pres[cn.peer][k];broadcast();sig='';render()}});
         cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
-    else{const cn=pr.connect(PFX+c,{reliable:true});hostConn=cn;cn.on('data',d=>{if(d&&d.t==='kick'){KICKED.add(String(c).toLowerCase());leave();lobbyMsg('Hostitel tě vyhodil z místnosti.',true)}});
+    else{const cn=pr.connect(PFX+c,{reliable:true});hostConn=cn;const cto=setTimeout(()=>{if(!code&&peer===pr){try{pr.destroy()}catch(e){}peer=null;hostConn=null;online=false;lobbyMsg('Nepodařilo se spojit s hostitelem. Často se to stává na mobilních datech nebo na wifi ve vlaku či ve škole. Zkuste být oba na normální wifi.',true)}},15000);cn.on('open',()=>clearTimeout(cto));cn.on('data',d=>{if(d&&d.t==='kick'){KICKED.add(String(c).toLowerCase());leave();lobbyMsg('Hostitel tě vyhodil z místnosti.',true)}});
       cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
       cn.on('data',d=>{if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
       cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
