@@ -124,6 +124,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 8
 .kp-r{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:rgba(255,255,255,.05)}.kp-r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .kp-r button{border:0;border-radius:999px;padding:7px 14px;background:#ff453a;color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
 .kp-x{border:0;border-radius:999px;padding:10px;background:rgba(255,255,255,.08);color:#f5f5f7;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.kk{flex:none;margin-left:8px;border:0;border-radius:999px;padding:5px 12px;background:rgba(255,69,58,.18);color:#ff6b61;font:700 12px Inter,system-ui,sans-serif;cursor:pointer;line-height:1.2;vertical-align:middle;transition:background .2s,color .2s}.kk:hover{background:#ff453a;color:#fff}
 </style>
 </head>
 <body>
@@ -172,6 +173,11 @@ function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
 function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
 /* vyhazování hráčů: hostitel může hráče vyhodit, vyhozený se do stejné místnosti nevrátí, dokud neobnoví stránku */
 const KICKED=new Set();
+const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* tlačítko Vyhodit přímo u hráče (jen hostitel, jen online, ne u sebe) */
+const KB=p=>isHost&&online&&!solo&&p&&p.peer&&!p.sameTab&&p.peer!==myId&&!String(p.peer).startsWith('bot')?`<button type="button" class="kk" data-kick="${kesc(p.peer)}" title="Vyhodit hráče">Vyhodit</button>`:'';
+document.addEventListener('click',e=>{const k=e.target.closest('[data-kick]');if(!k)return;e.preventDefault();e.stopPropagation();
+  const pl=players().find(x=>x.peer===k.dataset.kick),nm=pl?pl.presence.nick:'tohohle hráče';if(confirm('Opravdu vyhodit hráče '+nm+'?'))kick(k.dataset.kick)},true);
 function kick(id){if(!isHost||!id||id===myId)return;const cn=conns.find(x=>x.peer===id);if(cn){try{cn.send({t:'kick'})}catch(e){}setTimeout(()=>{try{cn.close()}catch(e){}},400);conns=conns.filter(x=>x!==cn)}delete pres[id];broadcast();render()}
 (()=>{const ch=document.getElementById('chip');if(!ch)return;const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const b=document.createElement('button');b.id='kbtn';b.type='button';b.textContent='👥 Hráči';b.hidden=true;ch.before(b);
@@ -198,7 +204,7 @@ function render(){const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!i
   if(!g){const k='wait'+JSON.stringify(ps.map(p=>[p.peer,p.presence.nick]));if(scr!==k){scr=k;renderWait(ps,h)}return}
   GAME.render(g,ps)}
 function renderWait(ps,h){const host=!!me.host,enough=solo||ps.length>=GAME.min;
-  const pl=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':GAME.role(i)}</small></li>`).join('');
+  const pl=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':GAME.role(i)}</small>${KB(p)}</li>`).join('');
   game.innerHTML=`<div class="card glass stack pop wait">${solo?GAME.soloIntro:`<div><span class="lbl">Kód místnosti</span><div class="code">${esc(code.toUpperCase())}</div></div>
   <div class="acts"><button class="btn gh" data-a="copy">Zkopírovat kód</button><button class="btn gh" data-a="link">Zkopírovat odkaz</button></div>
   <div><span class="lbl">Hráči (${ps.length})</span><ul class="pl">${pl}</ul></div>`}
