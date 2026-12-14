@@ -52,6 +52,33 @@ img{display:block;max-width:100%}
 ::selection{background:var(--ac);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<style>
+/* Herna: rychlý výběr her, kratší Telefony a Hudba na mobilu */
+.qp{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:clamp(26px,3vw,40px)}
+.qp a{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 14px;border-radius:20px;border:1px solid var(--line);background:#0c0c0e;color:var(--ink);text-decoration:none;text-align:center;transition:transform .4s var(--ease),border-color .3s,background .3s}
+.qp a:hover{transform:translateY(-4px);border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#0c0c0e)}
+.qp i{font-style:normal;font-size:30px;line-height:1;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.qp b{font-size:13px;font-weight:600;line-height:1.2}
+.qp em{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--c);color:#fff}
+@media(max-width:1000px){.qp{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:620px){.qp{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qp a{padding:12px 6px 10px;border-radius:16px}.qp i{width:44px;height:44px;font-size:24px;border-radius:13px}.qp b{font-size:12px}}
+@media(max-width:820px){
+.phs{height:calc(var(--u,1vh)*330)!important}
+.age .n{font-size:150px!important;margin:10px 0 16px!important}
+.age{padding-bottom:40px!important}
+.st3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.st3>div{padding:16px 6px!important;border-radius:18px!important}
+.st3 b{font-size:24px!important}.st3 span{font-size:12px!important;display:block}.st3 em{font-size:10.5px!important;margin-top:6px!important;padding:4px 8px!important}.st3 br{display:none}
+.mus{padding:80px 0 60px!important}
+.player{margin-top:50px!important}.vin{max-width:240px!important}
+.songs{margin-top:50px!important}
+.al li:nth-child(n+6),.sl li:nth-child(n+6){display:none}
+.mus.all .al li,.mus.all .sl li{display:grid}
+.more{display:block!important}
+}
+.more{display:none;margin:14px auto 0;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.mus.all .more{display:none!important}
+</style>
 </head>
 <body>
 
@@ -77,11 +104,11 @@ img{display:block;max-width:100%}
 </style>
 <header id="nav"><div class="in">
   <a class="logo" id="logo" href="#" aria-label="Krombi25, zpět nahoru">Krombi25</a>
-  <nav class="links" aria-label="Hlavní menu"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav class="links" aria-label="Hlavní menu"><a href="#herna">Herna</a><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
   <a class="btn cta" href="#herna">Zahrát si</a>
   <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<div id="mm" aria-hidden="true"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="#herna">Herna</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a href="blafovacka.html">Blafovačka</a><a href="kdobyspis.html">Kdo by spíš?</a><a href="tohlenebotamto.html">Tohle nebo tamto</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
+<div id="mm" aria-hidden="true"><a href="#herna">Herna</a><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a href="blafovacka.html">Blafovačka</a><a href="kdobyspis.html">Kdo by spíš?</a><a href="tohlenebotamto.html">Tohle nebo tamto</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></div>
 
 <style>
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
@@ -142,6 +169,23 @@ img{display:block;max-width:100%}
 .say p em{font-style:normal;color:var(--ac);transition:color .6s}
 </style>
 <section class="say"><div class="wrap"><p id="say">Hraju, stavím a točím. <em>443 hodin</em> ve hrách na Steamu a Epicu. <em>31 961 minut</em> hudby za rok. Jeden stůl, kde to všechno vzniká.</p></div></section>
+<section class="inv" id="herna"><div class="wrap hhd rv"><span class="eyebrow">Herna</span><h2 class="h2">Zahraj si s kamarádem.</h2><p class="lead">Devět her přímo v prohlížeči. Nic se neinstaluje, stačí poslat kamarádovi kód místnosti.</p><nav class="qp rv" aria-label="Rychlý výběr her"><a href="kviz.html" style="--c:#2997ff"><i>🧠</i><b>Kvízový duel</b></a><a href="minecraft.html" style="--c:#6fd44f"><i>⛏️</i><b>Minecraft kvíz</b></a><a href="bomba.html" style="--c:#ff9f0a"><i>💣</i><b>Slovní bomba</b></a><a href="piskvorky.html" style="--c:#2997ff"><i>⭕</i><b>Piškvorky</b></a><a href="kresli.html" style="--c:#bf5af2"><i>🎨</i><b>Kresli a hádej</b></a><a href="hadi.html" style="--c:#30d158"><i>🐍</i><b>Hadi</b></a><a href="blafovacka.html" style="--c:#64d2ff"><i>🤥</i><b>Blafovačka</b></a><a href="kdobyspis.html" style="--c:#ff453a"><i>👀</i><b>Kdo by spíš?</b></a><a href="tohlenebotamto.html" style="--c:#ff375f"><em>Nová</em><i>🍕</i><b>Tohle nebo tamto</b></a></nav></div><div class="invc rv" id="kviz">
+  <div><span class="eyebrow">Kvízový duel</span><h2>Myslíš, že mě porazíš?</h2><p class="lead">Stejné otázky, patnáct vteřin. Kdo odpoví správně a rychleji, bere víc bodů.</p>
+    <a class="btn big" href="kviz.html">Hrát <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
+    <div class="meta"><span><b>9</b> kategorií</span><span><b>122</b> otázek</span><span><b>2+</b> hráči</span></div></div>
+  <a class="shot" href="kviz.html" aria-label="Náhled Kvízového duelu"><div class="frame"><div class="bar3"><i></i><i></i><i></i><span>krombi25.cz/kviz</span></div><img decoding="async" src="foto/kviz-nahled.jpg" alt="Náhled hry: otázka s vlajkou a čtyři barevné odpovědi" loading="lazy"></div></a>
+</div>
+<a class="mcq rv" href="minecraft.html"><img decoding="async" src="foto/mc-den.jpg" alt="" loading="lazy"><div><span class="eyebrow" style="color:#6fd44f">Kvíz · Minecraft</span><h3>Napiš odpověď dřív než kamarád.</h3><p>Žádné možnosti na výběr. 42 otázek ze světa Minecraftu, 20 vteřin na každou.</p></div><span class="btn">Hrát</span></a>
+<div class="hry2">
+<a class="gt gb rv" href="bomba.html"><div class="gv"><img class="kr" src="bomba.png" alt="Ručně kreslená bomba se slabikou" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#ff9f0a">Slovní hra · 2–8 hráčů</span><h3>Slovní bomba.</h3><p>Napiš slovo se slabikou a pošli bombu dál, než bouchne.</p><span class="btn" style="background:#ff9f0a;color:#000">Hrát</span></div></a>
+<a class="gt gp rv" href="piskvorky.html"><div class="gv"><img class="kr" src="piskvorky.png" alt="Ručně kreslené piškvorky" loading="lazy" decoding="async"></div><div><span class="eyebrow">Logická hra · 1v1 nebo proti počítači</span><h3>Piškvorky.</h3><p>Pět v řadě vyhrává. Po každé hře odveta.</p><span class="btn">Hrát</span></div></a>
+<a class="gt gk rv" href="kresli.html"><div class="gv"><img class="kr" src="kresli.png" alt="Ručně kreslená postavička se štětcem" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#bf5af2">Kreslicí hra · 2–8 hráčů</span><h3>Kresli a hádej.</h3><p>Jeden kreslí, ostatní píšou tipy. Kdo uhodne dřív, bere víc.</p><span class="btn" style="background:#bf5af2;color:#000">Hrát</span></div></a>
+<a class="gt gh2 rv" href="hadi.html"><div class="gv"><img class="kr" src="hadi.png" alt="Ručně kreslení hadi a jablko" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#30d158">Akční hra · 2–6 hráčů</span><h3>Hadi.</h3><p>Neonová aréna. Žer jablka a nenaraz do ostatních.</p><span class="btn" style="background:#30d158;color:#000">Hrát</span></div></a>
+<a class="gt gbl rv" href="blafovacka.html"><div class="gv"><img class="kr" src="blafovacka.png" alt="Ručně kreslené bubliny s otazníkem a dvě postavičky" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#64d2ff">Párty hra · 2–8 hráčů</span><h3>Blafovačka.</h3><p>Vymysli věrohodnou lež a najdi pravdu mezi výmysly kamarádů.</p><span class="btn" style="background:#64d2ff;color:#000">Hrát</span></div></a>
+<a class="gt gkb rv" href="kdobyspis.html"><div class="gv"><img class="kr" src="kdobyspis.png" alt="Ručně kreslené tři postavičky, prostřední s korunou" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#ff453a">Párty hra · 3–8 hráčů</span><h3>Kdo by spíš?</h3><p>Tajně hlasuj, kdo z party by to spíš udělal. Od 🌶️ po 🌶️🌶️🌶️🌶️.</p><span class="btn" style="background:#ff453a;color:#fff">Hrát</span></div></a>
+<a class="gt gtn rv" href="tohlenebotamto.html"><div class="gv"><img class="kr" src="tohlenebotamto.png" alt="Ručně kreslená pizza nebo zmrzlina" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#ff375f">Nová hra · 2–8 hráčů</span><h3>Tohle nebo tamto</h3><p>Blond, nebo hnědé? Pizza, nebo burger? Vyber jedno a uvidíš, jak to má zbytek party.</p><span class="btn" style="background:#ff375f;color:#fff">Hrát</span></div></a>
+</div>
+</section>
 
 <style>
 .sethd{text-align:center;padding:0 0 clamp(30px,4vw,50px)}
@@ -589,23 +633,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>x
 .hhd .lead{font-size:16px!important}
 }
 </style>
-<section class="inv" id="herna"><div class="wrap hhd rv"><span class="eyebrow">Herna</span><h2 class="h2">Zahraj si s kamarádem.</h2><p class="lead">Devět her přímo v prohlížeči. Nic se neinstaluje, stačí poslat kamarádovi kód místnosti.</p></div><div class="invc rv" id="kviz">
-  <div><span class="eyebrow">Kvízový duel</span><h2>Myslíš, že mě porazíš?</h2><p class="lead">Stejné otázky, patnáct vteřin. Kdo odpoví správně a rychleji, bere víc bodů.</p>
-    <a class="btn big" href="kviz.html">Hrát <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
-    <div class="meta"><span><b>9</b> kategorií</span><span><b>122</b> otázek</span><span><b>2+</b> hráči</span></div></div>
-  <a class="shot" href="kviz.html" aria-label="Náhled Kvízového duelu"><div class="frame"><div class="bar3"><i></i><i></i><i></i><span>krombi25.cz/kviz</span></div><img decoding="async" src="foto/kviz-nahled.jpg" alt="Náhled hry: otázka s vlajkou a čtyři barevné odpovědi" loading="lazy"></div></a>
-</div>
-<a class="mcq rv" href="minecraft.html"><img decoding="async" src="foto/mc-den.jpg" alt="" loading="lazy"><div><span class="eyebrow" style="color:#6fd44f">Nová hra · Minecraft kvíz</span><h3>Napiš odpověď dřív než kamarád.</h3><p>Žádné možnosti na výběr. 42 otázek ze světa Minecraftu, 20 vteřin na každou.</p></div><span class="btn">Hrát</span></a>
-<div class="hry2">
-<a class="gt gb rv" href="bomba.html"><div class="gv"><img class="kr" src="bomba.png" alt="Ručně kreslená bomba se slabikou" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#ff9f0a">Nová hra · 2–8 hráčů</span><h3>Slovní bomba.</h3><p>Napiš slovo se slabikou a pošli bombu dál, než bouchne.</p><span class="btn" style="background:#ff9f0a;color:#000">Hrát</span></div></a>
-<a class="gt gp rv" href="piskvorky.html"><div class="gv"><img class="kr" src="piskvorky.png" alt="Ručně kreslené piškvorky" loading="lazy" decoding="async"></div><div><span class="eyebrow">Nová hra · 1v1 nebo proti počítači</span><h3>Piškvorky.</h3><p>Pět v řadě vyhrává. Po každé hře odveta.</p><span class="btn">Hrát</span></div></a>
-<a class="gt gk rv" href="kresli.html"><div class="gv"><img class="kr" src="kresli.png" alt="Ručně kreslená postavička se štětcem" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#bf5af2">Nová hra · 2–8 hráčů</span><h3>Kresli a hádej.</h3><p>Jeden kreslí, ostatní píšou tipy. Kdo uhodne dřív, bere víc.</p><span class="btn" style="background:#bf5af2;color:#000">Hrát</span></div></a>
-<a class="gt gh2 rv" href="hadi.html"><div class="gv"><img class="kr" src="hadi.png" alt="Ručně kreslení hadi a jablko" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#30d158">Nová hra · 2–6 hráčů</span><h3>Hadi.</h3><p>Neonová aréna. Žer jablka a nenaraz do ostatních.</p><span class="btn" style="background:#30d158;color:#000">Hrát</span></div></a>
-<a class="gt gbl rv" href="blafovacka.html"><div class="gv"><img class="kr" src="blafovacka.png" alt="Ručně kreslené bubliny s otazníkem a dvě postavičky" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#64d2ff">Nová hra · 2–8 hráčů</span><h3>Blafovačka.</h3><p>Vymysli věrohodnou lež a najdi pravdu mezi výmysly kamarádů.</p><span class="btn" style="background:#64d2ff;color:#000">Hrát</span></div></a>
-<a class="gt gkb rv" href="kdobyspis.html"><div class="gv"><img class="kr" src="kdobyspis.png" alt="Ručně kreslené tři postavičky, prostřední s korunou" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#ff453a">Párty hra · 3–8 hráčů</span><h3>Kdo by spíš?</h3><p>Tajně hlasuj, kdo z party by to spíš udělal. Od 🌶️ po 🌶️🌶️🌶️🌶️.</p><span class="btn" style="background:#ff453a;color:#fff">Hrát</span></div></a>
-<a class="gt gtn rv" href="tohlenebotamto.html"><div class="gv"><img class="kr" src="tohlenebotamto.png" alt="Ručně kreslená pizza nebo zmrzlina" loading="lazy" decoding="async"></div><div><span class="eyebrow" style="color:#ff375f">Nová hra · 2–8 hráčů</span><h3>Tohle nebo tamto</h3><p>Blond, nebo hnědé? Pizza, nebo burger? Vyber jedno a uvidíš, jak to má zbytek party.</p><span class="btn" style="background:#ff375f;color:#fff">Hrát</span></div></a>
-</div>
-</section>
+
 
 <style>
 .mus{padding:clamp(120px,14vw,200px) 0 clamp(80px,10vw,140px)}
@@ -683,7 +711,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>x
     <div class="rv"><span class="eyebrow">Top alba</span><h2 class="h2" style="font-size:clamp(36px,4.4vw,60px)">Alba, která točím.</h2>
       <ol class="al" id="al"></ol></div>
   </div>
-  <div class="songs"><span class="eyebrow rv">Top skladby</span><h2 class="h2 rv" style="font-size:clamp(36px,4.4vw,60px)">Nejhranější skladby.</h2><ol class="sl" id="sl"></ol></div>
+  <div class="songs"><span class="eyebrow rv">Top skladby</span><h2 class="h2 rv" style="font-size:clamp(36px,4.4vw,60px)">Nejhranější skladby.</h2><ol class="sl" id="sl"></ol><button class="more" type="button" onclick="this.closest('.mus').classList.add('all')">Zobrazit všechny</button></div>
   <div class="songs"><span class="eyebrow rv">Top žánry</span><h2 class="h2 rv" style="font-size:clamp(36px,4.4vw,60px)">Co mi hraje v uších.</h2><div class="gen rv" id="gen"></div>
   <p class="src">Data ze Spotify Wrapped 2026.</p></div>
 </div></section>
@@ -794,7 +822,7 @@ body.party{animation:hue 1.2s linear infinite}
 </style>
 <section class="yt rv"><h2>Sleduj, co dělám.</h2><p class="lead">Nová videa, buildy, fotky a výzvy.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn big ytL" href="#" target="_blank" rel="noopener" style="margin-top:0">YouTube</a><a class="btn big ig" href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener" style="margin-top:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></div><p style="color:var(--mut);margin-top:18px">@67_dominik_7</p></section>
 <footer><div class="wrap">
-  <nav class="fl" aria-label="Odkazy v patičce"><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="#herna">Herna</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a href="blafovacka.html">Blafovačka</a><a href="kdobyspis.html">Kdo by spíš?</a><a href="tohlenebotamto.html">Tohle nebo tamto</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav class="fl" aria-label="Odkazy v patičce"><a href="#herna">Herna</a><a href="#setup">Setup</a><a href="#pc">Herní PC</a><a href="#telefony">Telefony</a><a href="#hry">Hry</a><a href="#hudba">Hudba</a><a href="#foto">Foto</a><a href="#server">KrombiMC</a><a href="kviz.html">Kvízový duel</a><a href="minecraft.html">Minecraft kvíz</a><a href="bomba.html">Slovní bomba</a><a href="piskvorky.html">Piškvorky</a><a href="kresli.html">Kresli a hádej</a><a href="hadi.html">Hadi</a><a href="blafovacka.html">Blafovačka</a><a href="kdobyspis.html">Kdo by spíš?</a><a href="tohlenebotamto.html">Tohle nebo tamto</a><a class="ytL" href="#" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/67_dominik_7/" target="_blank" rel="noopener">Instagram</a></nav>
   <div class="fb"><span>© 2026 Krombi25. Kresby, fotky a texty jsou moje. Vyrobeno v Česku.</span><span id="eggs" style="opacity:0">Easter eggy 0/5</span><span>krombi25.cz <button id="gem" type="button" aria-label="Diamant">◆</button></span></div>
 </div></footer>
 <div id="toast" class="glass" role="status" aria-live="polite"><i>◆</i><div><small id="tS">Easter egg</small><b id="tB"></b></div></div>
