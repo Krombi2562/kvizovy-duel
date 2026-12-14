@@ -90,7 +90,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 8
 @media(max-width:560px){.lf{flex-direction:column}.lf .btn{min-height:54px}.ans button{font-size:16px;padding:12px 14px}.ans .who{font-size:12px}}
 </style>
 <style>
-/* vyhazovĂˇnĂ­ hrĂˇÄŤĹŻ (hostitel) */
+/* vyhazování hráčů (hostitel) */
 #kbtn{margin-left:auto;font:600 13px Inter,system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#f5f5f7;cursor:pointer}#kbtn:hover{background:rgba(255,255,255,.16)}#kbtn[hidden]{display:none}
 #kbtn:not([hidden])~#chip{margin-left:8px}
 #kpan{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end;align-items:flex-start;padding:64px 16px 16px}#kpan[hidden]{display:none}
@@ -141,17 +141,17 @@ function updLobby(){const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').di
 function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
   if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
 function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
-/* vyhazovĂˇnĂ­ hrĂˇÄŤĹŻ: hostitel mĹŻĹľe hrĂˇÄŤe vyhodit, vyhozenĂ˝ se do stejnĂ© mĂ­stnosti nevrĂˇtĂ­, dokud neobnovĂ­ strĂˇnku */
+/* vyhazování hráčů: hostitel může hráče vyhodit, vyhozený se do stejné místnosti nevrátí, dokud neobnoví stránku */
 const KICKED=new Set();
 function kick(id){if(!isHost||!id||id===myId)return;const cn=conns.find(x=>x.peer===id);if(cn){try{cn.send({t:'kick'})}catch(e){}setTimeout(()=>{try{cn.close()}catch(e){}},400);conns=conns.filter(x=>x!==cn)}delete pres[id];broadcast();render()}
 (()=>{const ch=document.getElementById('chip');if(!ch)return;const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const b=document.createElement('button');b.id='kbtn';b.type='button';b.textContent='đź‘Ą HrĂˇÄŤi';b.hidden=true;ch.before(b);
+  const b=document.createElement('button');b.id='kbtn';b.type='button';b.textContent='👥 Hráči';b.hidden=true;ch.before(b);
   const pn=document.createElement('div');pn.id='kpan';pn.hidden=true;document.body.appendChild(pn);
   const draw=()=>{const ps=players().filter(p=>!p.sameTab&&p.peer!==myId);
-    pn.innerHTML=`<div class="kp-in" role="dialog" aria-label="HrĂˇÄŤi v mĂ­stnosti"><b>HrĂˇÄŤi v mĂ­stnosti</b>${ps.length?ps.map(p=>`<div class="kp-r"><span>${kesc(p.presence.nick)}</span><button type="button" data-k="${kesc(p.peer)}">Vyhodit</button></div>`).join(''):'<p>ZatĂ­m tu nikdo dalĹˇĂ­ nenĂ­.</p>'}<button type="button" class="kp-x">ZavĹ™Ă­t</button></div>`};
+    pn.innerHTML=`<div class="kp-in" role="dialog" aria-label="Hráči v místnosti"><b>Hráči v místnosti</b>${ps.length?ps.map(p=>`<div class="kp-r"><span>${kesc(p.presence.nick)}</span><button type="button" data-k="${kesc(p.peer)}">Vyhodit</button></div>`).join(''):'<p>Zatím tu nikdo další není.</p>'}<button type="button" class="kp-x">Zavřít</button></div>`};
   b.addEventListener('click',()=>{pn.hidden=!pn.hidden;if(!pn.hidden)draw()});
   pn.addEventListener('click',e=>{const k=e.target.closest('[data-k]');
-    if(k){const nm=k.parentNode.querySelector('span').textContent;if(confirm('Opravdu vyhodit hrĂˇÄŤe '+nm+'?')){kick(k.dataset.k);setTimeout(draw,60)}return}
+    if(k){const nm=k.parentNode.querySelector('span').textContent;if(confirm('Opravdu vyhodit hráče '+nm+'?')){kick(k.dataset.k);setTimeout(draw,60)}return}
     if(e.target.closest('.kp-x')||e.target===pn)pn.hidden=true});
   setInterval(()=>{const show=online&&isHost&&!!code;b.hidden=!show;if(!show)pn.hidden=true},400)})();function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);GAME.clean(p,o);return o}
 function players(){if(solo)return[{peer:'me',presence:me,sameTab:true}];const out=[];
@@ -176,7 +176,7 @@ function renderWait(ps,h){const host=!!me.host,enough=solo||ps.length>=GAME.min;
   ${host?`${enough?'':`<p class="muted" style="font-size:15px">${GAME.needMsg}</p>`}<div class="acts"><button class="btn" data-a="start" ${enough?'':'disabled'}>Spustit hru</button><button class="btn gh" data-a="leave">Odejít</button></div>`
   :`<p class="muted">Čekáme, až ${esc(h.presence.nick)} spustí hru…</p><div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div>`}</div>`}
 setInterval(()=>{const g=curG();if(g)GAME.tick(g,players())},100);
-function enter(c,host,tries){if(!host&&KICKED.has(String(c).toLowerCase())){lobbyMsg('Z tĂ©hle mĂ­stnosti tÄ› hostitel vyhodil. Obnov strĂˇnku, jestli se chceĹˇ vrĂˇtit.',true);return}const nick=$('#nick').value.trim().slice(0,16);
+function enter(c,host,tries){if(!host&&KICKED.has(String(c).toLowerCase())){lobbyMsg('Z téhle místnosti tě hostitel vyhodil. Obnov stránku, jestli se chceš vrátit.',true);return}const nick=$('#nick').value.trim().slice(0,16);
   if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
   try{localStorage.setItem('kd-nick',nick)}catch(e){}
   if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
@@ -187,7 +187,7 @@ function enter(c,host,tries){if(!host&&KICKED.has(String(c).toLowerCase())){lobb
       pr.on('connection',cn=>{conns.push(cn);
         cn.on('data',d=>{if(d&&d.t==='p'){const o=pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in o)if(o[k]===null)delete o[k];broadcast();render()}});
         cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
-    else{const cn=pr.connect(GAME.pfx+c,{reliable:true});hostConn=cn;cn.on('data',d=>{if(d&&d.t==='kick'){KICKED.add(String(c).toLowerCase());leave();lobbyMsg('Hostitel tÄ› vyhodil z mĂ­stnosti.',true)}});
+    else{const cn=pr.connect(GAME.pfx+c,{reliable:true});hostConn=cn;cn.on('data',d=>{if(d&&d.t==='kick'){KICKED.add(String(c).toLowerCase());leave();lobbyMsg('Hostitel tě vyhodil z místnosti.',true)}});
       cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
       cn.on('data',d=>{if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
       cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
