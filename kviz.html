@@ -374,6 +374,15 @@ const pres={};
 function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
 /* vyhazování hráčů: hostitel může hráče vyhodit, vyhozený se do stejné místnosti nevrátí, dokud neobnoví stránku */
 const KICKED=new Set();
+/* pozvánka: odkaz ?k=KÓD vyplní kód místnosti a rovnou připojí (když je přezdívka uložená) */
+(()=>{let k='';try{k=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4)}catch(e){}
+  if(k.length!==4)return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  const ci=document.getElementById('code'),ni=document.getElementById('nick'),bj=document.getElementById('bjoin');if(!ci||!ni||!bj)return;ci.value=k.toUpperCase();
+  const tip='Kamarád tě zve do místnosti '+k.toUpperCase()+'. Napiš přezdívku a klikni na Připojit.';
+  ni.addEventListener('keydown',e=>{if(e.key==='Enter'&&!code&&ci.value){e.preventDefault();e.stopImmediatePropagation();bj.click()}},true);
+  let n=0;const w=setInterval(()=>{n++;if(code||solo){clearInterval(w);return}
+    if(rs==='ok'){clearInterval(w);if(ni.value.trim())enter(k,false);else{lobbyMsg(tip);ni.focus()}}else if(rs==='none'||n>80)clearInterval(w)},150);
+  lobbyMsg(tip)})();
 const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* tlačítko Vyhodit přímo u hráče (jen hostitel, jen online, ne u sebe) */
 const KB=p=>isHost&&online&&!solo&&p&&p.peer&&!p.sameTab&&p.peer!==myId&&!String(p.peer).startsWith('bot')?`<button type="button" class="kk" data-kick="${kesc(p.peer)}" title="Vyhodit hráče">Vyhodit</button>`:'';
@@ -528,7 +537,7 @@ document.addEventListener('click',e=>{
   else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
   else if(a==='solo'){solo=true;me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
   else if(a==='leave')leave();
-  else if(a==='link'){navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Odkaz zkopírován'},()=>{b.textContent=location.href.split('#')[0]})}
+  else if(a==='link'){navigator.clipboard.writeText((location.origin+location.pathname+'?k='+code.toUpperCase())).then(()=>{b.textContent='Odkaz zkopírován'},()=>{b.textContent=(location.origin+location.pathname+'?k='+code.toUpperCase())})}
   else if(a==='copy'){navigator.clipboard.writeText(code.toUpperCase()).then(()=>{b.textContent='Zkopírováno'},()=>{b.textContent='Kód: '+code.toUpperCase()})}
   else if(a==='cat'){cats=new Set([b.dataset.k]);render()}
   else if(a==='start')start();
