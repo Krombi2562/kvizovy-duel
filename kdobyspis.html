@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kdo by spíš? · Krombi25</title>
+<meta name="description" content="Kdo by spíš? Párty hra pro 3 až 8 hráčů. Tajně hlasuj, kdo z party by to spíš udělal, a uvidíte, na koho to padne.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23000%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2219%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--line:rgba(255,255,255,.1);--ink:#f5f5f7;--mut:#a1a1a6;--ac:#ff453a;--acr:255,69,58;--ok:#30d158;--bad:#ff453a;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;background-image:radial-gradient(1000px 640px at 85% -12%,rgba(var(--acr),.17),transparent 70%),radial-gradient(800px 600px at -10% 50%,rgba(255,159,10,.08),transparent 70%);background-attachment:fixed}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;font-size:17px;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,opacity .3s}
+.btn:hover{transform:scale(1.03);box-shadow:0 10px 40px -10px rgba(var(--acr),.8)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.gh{background:rgba(255,255,255,.08);color:var(--ink);font-weight:600}.btn.gh:hover{box-shadow:none;background:rgba(255,255,255,.14)}
+.glass{background:rgba(28,28,30,.62);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid var(--line)}
+input{width:100%;min-height:56px;font-size:18px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--acr),.2)}input:disabled{opacity:.5}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw);height:56px;display:flex;align-items:center;gap:18px}
+.top b{font-weight:700;font-size:18px}.top a.bk{color:var(--mut);font-size:14px;transition:color .3s}.top a.bk:hover{color:var(--ink)}
+#chip{margin-left:auto;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08)}#chip:empty{display:none}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 80px}
+.lob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100vh - 220px)}
+.lob .ey{color:var(--ac);font-weight:600;font-size:17px}
+.lob h1{font-size:clamp(52px,8vw,108px);font-weight:900;letter-spacing:-.055em;margin:10px 0 0;line-height:.95}
+.lob p.lead{color:var(--mut);font-size:clamp(18px,1.7vw,22px);font-weight:500;max-width:34ch;margin:22px 0 0}
+.how{display:grid;gap:10px;margin-top:30px;max-width:440px}
+.how div{display:flex;gap:12px;align-items:center;color:#d2d2d7;font-size:16px}
+.how i{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:rgba(var(--acr),.15);color:var(--ac)}
+.ctl{border-radius:30px;padding:clamp(24px,3vw,36px);display:grid;gap:16px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px}.row input{text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+#rmsg{margin:0;font-size:14px;color:var(--mut)}#rmsg.err{color:var(--bad);font-weight:600}
+#game[hidden],#lobby[hidden]{display:none}
+.card{border-radius:30px;padding:clamp(22px,3.4vw,40px)}
+.code{font-size:clamp(56px,10vw,96px);font-weight:900;letter-spacing:.12em;color:var(--ac);line-height:1}
+.pl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pl li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);font-weight:600}
+.pl small{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#000}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:grid;gap:20px}.wait{max-width:720px;margin:0 auto}
+.muted{margin:0;color:var(--mut)}
+.pop{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(max-width:860px){.lob{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Kdo z nás ===== */
+.kz{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;font-weight:600}
+.bar .ph{padding:5px 12px;border-radius:999px;background:rgba(var(--acr),.16);color:#ff8a80}
+.bar .tm{margin-left:auto;font-variant-numeric:tabular-nums;font-size:16px;color:var(--ink)}.bar .tm.low{color:var(--bad)}
+.qq{font-size:clamp(26px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.qq small{display:block;font-size:15px;font-weight:700;color:var(--mut);letter-spacing:0;margin-bottom:10px}
+.msg{margin:0;color:var(--mut);font-size:15px;min-height:23px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.05);font-size:14px;font-weight:600;color:var(--mut);transition:background .3s,color .3s}
+.chips .av{width:24px;height:24px;font-size:12px}
+.chips span.dn{background:rgba(48,209,88,.14);color:var(--ink)}.chips span.dn::after{content:"✓";color:var(--ok)}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vg button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
+.vg button:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.vg button .av{width:52px;height:52px;font-size:22px}
+.vg button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vg button.pick{box-shadow:0 0 0 3px var(--ac) inset;background:rgba(var(--acr),.14)}
+.lv{display:grid;gap:12px}
+.lv button{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.lv button:hover{background:rgba(var(--acr),.12);transform:translateY(-2px)}
+.lv b{display:block;font-size:20px}.lv small{display:block;color:var(--mut);font-size:15px;font-weight:500}
+.lv .ch{font-size:28px;flex:none;width:96px;text-align:center}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.res li{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);font-weight:700;overflow:hidden;isolation:isolate}
+.res li i.fill{position:absolute;left:0;top:0;bottom:0;z-index:-1;background:rgba(255,255,255,.08);border-radius:16px;width:0;transition:width .9s var(--ease)}
+.res li.top i.fill{background:linear-gradient(90deg,rgba(var(--acr),.55),rgba(255,159,10,.35))}
+.res li small{margin-left:auto;font-variant-numeric:tabular-nums;font-size:15px}
+.res li.top{box-shadow:0 0 0 1px rgba(var(--acr),.7) inset}
+.win{text-align:center;font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:-.02em}
+.win em{font-style:normal;color:#ff8a80}
+.end h2{font-size:clamp(36px,6vw,64px);font-weight:900;letter-spacing:-.045em}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.05);font-weight:700;font-size:18px}
+.rank li:first-child{background:linear-gradient(90deg,rgba(var(--acr),.32),rgba(255,159,10,.18))}
+.rank small{margin-left:auto;color:var(--mut);font-weight:600;font-size:14px}
+.cqa{width:100%;min-height:220px;resize:vertical;font:500 17px/1.6 Inter,system-ui,sans-serif;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--ink);outline:none}
+.cqa:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--acr),.2)}
+.msg.err{color:var(--bad);font-weight:600}
+.lv .ch{white-space:nowrap;width:118px!important;letter-spacing:-.12em}
+@media(max-width:560px){.lv .ch{width:68px!important;font-size:15px!important}.lv button{padding:16px;gap:12px}.lv b{font-size:18px}}
+.lart{font-size:clamp(70px,12vw,120px);margin:30px 0 0;line-height:1;animation:wob 2.6s ease-in-out infinite;display:inline-block}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+@media(max-width:560px){.vg{grid-template-columns:repeat(2,minmax(0,1fr))}.lv .ch{width:64px;font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="bk" href="./">← Krombi25</a><b>Kdo by spíš?</b><span id="chip"></span></div></header>
+<main>
+<section class="lob" id="lobby">
+  <div><span class="ey">Krombi25 · Herna</span>
+<h1>Kdo by spíš?</h1>
+<p class="lead">Přijde otázka. Všichni tajně hlasujete, kdo z party by to spíš udělal. Pak se ukáže, na koho to padlo.</p>
+<div class="how"><div><i>1</i>Založ místnost a pošli kód. Hrají 3 až 8 lidí.</div><div><i>2</i>Hostitel vybere pálivost od 🌶️ po 🌶️🌶️🌶️🌶️, nebo napíše vlastní otázky.</div><div><i>3</i>Hlasování je tajné. Vidí se jen, kolik hlasů kdo dostal.</div></div>
+<div class="lart" aria-hidden="true">🌶️</div>
+</div>
+  <div class="ctl glass">
+    <div><label class="lbl" for="nick">Tvoje přezdívka</label><input id="nick" maxlength="16" autocomplete="off" placeholder="např. Krombi25"></div>
+    <button class="btn" data-a="create" id="bcreate" disabled>Založit hru</button>
+    <div class="or">nebo se připoj kódem</div>
+    <div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="KÓD" aria-label="Kód místnosti"><button class="btn gh" data-a="join" id="bjoin" disabled>Připojit</button></div>
+    <p id="rmsg">Načítám online hru…</p>
+    <button class="btn gh" data-a="solo">Vyzkoušet s boty</button>
+  </div>
+</section>
+<section id="game" hidden></section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+/* ===== společné jádro: místnosti přes PeerJS, hostitel řídí hru ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
+const COL=['#ff453a','#64d2ff','#30d158','#ffd60a','#bf5af2','#ff9f0a','#2997ff','#ff6b6b'];
+let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
+const pres={};
+const mine=()=>solo?'me':myId;
+try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
+function lobbyMsg(t,err){rmsg.textContent=t;rmsg.className=err?'err':''}
+function updLobby(){const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').disabled=!ok;
+  if(ok)lobbyMsg('Online hra je připravená. Založ hru a pošli kamarádům kód.');else if(rs==='none')lobbyMsg('Online část se nenačetla. Zkontroluj internet a obnov stránku.',true)}
+(function chk(n){if(window.Peer){rs='ok';updLobby()}else if(n>40){rs='none';updLobby()}else setTimeout(()=>chk(n+1),250)})(0);
+function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
+  if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
+function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
+function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);GAME.clean(p,o);return o}
+function players(){if(solo)return[{peer:'me',presence:me,sameTab:true}];const out=[];
+  for(const [id,pr] of list){if(id===myId)out.push({peer:id,presence:me,sameTab:true});else if(pr&&typeof pr.nick==='string')out.push({peer:id,presence:pr,sameTab:false})}
+  return out.filter(p=>p.presence&&p.presence.nick)}
+const hostP=()=>players().find(p=>p.presence.host===true);
+const validG=g=>!!(g&&typeof g==='object'&&typeof g.id==='string'&&GAME.valid(g));
+function curG(){const h=hostP(),g=h&&h.presence.g;return validG(g)?g:null}
+const av=(n,i)=>`<i class="av" style="background:${COL[i%COL.length]}">${esc(String(n).trim().charAt(0).toUpperCase()||'?')}</i>`;
+function render(){const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!inGame;
+  chip.textContent=solo?GAME.soloChip:code?'Místnost '+code.toUpperCase():'';
+  if(!inGame){scr='';return}
+  const ps=players(),h=hostP(),g=curG();
+  if(!h){if(scr!=='nohost'){scr='nohost';game.innerHTML=`<div class="card glass stack pop wait"><h2>Hledám hostitele…</h2><p class="muted">Zkontroluj kód, nebo počkej, až kamarád hru založí.</p><div class="acts"><button class="btn gh" data-a="leave">Zpět</button></div></div>`}return}
+  if(!g){const k='wait'+JSON.stringify(ps.map(p=>[p.peer,p.presence.nick]));if(scr!==k){scr=k;renderWait(ps,h)}return}
+  GAME.render(g,ps)}
+function renderWait(ps,h){const host=!!me.host,enough=solo||ps.length>=GAME.min;
+  const pl=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':GAME.role(i)}</small></li>`).join('');
+  game.innerHTML=`<div class="card glass stack pop wait">${solo?GAME.soloIntro:`<div><span class="lbl">Kód místnosti</span><div class="code">${esc(code.toUpperCase())}</div></div>
+  <div class="acts"><button class="btn gh" data-a="copy">Zkopírovat kód</button><button class="btn gh" data-a="link">Zkopírovat odkaz</button></div>
+  <div><span class="lbl">Hráči (${ps.length})</span><ul class="pl">${pl}</ul></div>`}
+  ${host?`${enough?'':`<p class="muted" style="font-size:15px">${GAME.needMsg}</p>`}<div class="acts"><button class="btn" data-a="start" ${enough?'':'disabled'}>Spustit hru</button><button class="btn gh" data-a="leave">Odejít</button></div>`
+  :`<p class="muted">Čekáme, až ${esc(h.presence.nick)} spustí hru…</p><div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div>`}</div>`}
+setInterval(()=>{const g=curG();if(g)GAME.tick(g,players())},100);
+function enter(c,host,tries){const nick=$('#nick').value.trim().slice(0,16);
+  if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
+  try{localStorage.setItem('kd-nick',nick)}catch(e){}
+  if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
+  lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
+  const pr=host?new Peer(GAME.pfx+c):new Peer();peer=pr;
+  pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
+    if(host){code=c;list=[[myId,me]];render();
+      pr.on('connection',cn=>{conns.push(cn);
+        cn.on('data',d=>{if(d&&d.t==='p'){const o=pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in o)if(o[k]===null)delete o[k];broadcast();render()}});
+        cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
+    else{const cn=pr.connect(GAME.pfx+c,{reliable:true});hostConn=cn;
+      cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
+      cn.on('data',d=>{if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
+      cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
+  pr.on('error',e=>{const t=e&&e.type;if(t==='unavailable-id'&&host&&(tries||0)<5){pr.destroy();return enter(rid(4),true,(tries||0)+1)}
+    if(code&&t!=='peer-unavailable')return;pr.destroy();peer=null;online=false;
+    lobbyMsg(t==='peer-unavailable'?'Místnost s tímhle kódem neexistuje. Zkontroluj kód.':'Připojení se nepovedlo. Zkus to znovu.',true)})}
+function leave(){if(peer)try{peer.destroy()}catch(e){};peer=null;hostConn=null;conns=[];for(const k in pres)delete pres[k];list=[];online=false;isHost=false;code='';solo=false;me={};scr='';render();updLobby()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='create')enter(rid(4),true);
+  else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
+  else if(a==='solo'){solo=true;myId='me';me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
+  else if(a==='leave')leave();
+  else if(a==='copy')navigator.clipboard.writeText(code.toUpperCase()).then(()=>b.textContent='Zkopírováno',()=>b.textContent='Kód: '+code.toUpperCase());
+  else if(a==='link')navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>b.textContent='Odkaz zkopírován',()=>{});
+  else if(a==='start')GAME.start(null);
+  else if(a==='again')GAME.start(curG());
+  else if(GAME.act)GAME.act(a,b)});
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
+$('#nick').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#bcreate').disabled)$('#bcreate').click()});
+
+/* ===== Kdo by spíš? ===== */
+const VT=20,NQ=10;
+const LV=[null,['🌶️','Mírná','Pohodové otázky na rozjezd.'],['🌶️🌶️','Pálivá','Trapné chvilky a malé průšvihy.'],['🌶️🌶️🌶️','Extra pálivá','Tajemství, crushe a velké průšvihy.'],['🌶️🌶️🌶️🌶️','Hardcore','Největší tajemství, zrady a průšvihy. Jen pro otrlé.'],['✍️','Vlastní otázky','Napiš si otázky na míru vaší partě.']];
+const MAXC=30,CQK='kdobyspis-vlastni';
+/* všechny otázky začínají „Kdo z nás by spíš…“ */
+const Q=[null,[
+'přežil nejdéle bez mobilu?','usnul v kině?','se ztratil i s navigací?','vyhrál soutěž v jedení pizzy?','se stal slavným youtuberem?',
+'zapomněl na vlastní narozeniny?','přežil zombie apokalypsu?','se nejvíc bál při hororu?','zaspal na něco důležitého?','snědl poslední kus jídla a zapřel to?',
+'hrál hry celou noc až do rána?','si pořídil deset koček?','vyhrál milion a hned ho utratil?','se rozesmál, když má být úplné ticho?','postavil v Minecraftu největší stavbu?',
+'se jednou stal prezidentem?','vyšel ven v pantoflích a nevšiml si toho?','se stal slavným kuchařem?','vydržel nejdéle bez sladkého?','přišel na sraz poslední?',
+'tancoval na ulici, kdyby mu za to někdo zaplatil?','vyhrál Kvízový duel?','spadl smíchy ze židle?','měl v pokoji největší nepořádek?','přežil týden sám v lese?'],[
+'měl v galerii nejtrapnější selfie?','poslal zprávu do špatné skupiny?','zpíval ve sprše tak nahlas, že to slyší celý dům?','brečel u pohádky?','vymyslel nejhorší výmluvu?',
+'se pohádal s umělou inteligencí?','se urazil, když prohraje ve hře?','hodil ovladačem po prohře?','omylem lajkl starou fotku při procházení cizího profilu?','předstíral nemoc, aby nemusel nikam jít?',
+'prozradil tajemství jako první?','odpovídal na zprávy až po třech dnech?','spal s plyšákem?','si obarvil vlasy na růžovo kvůli prohrané sázce?','měl nejvíc nepřečtených zpráv?',
+'se přihlásil do reality show?','strávil nejvíc času před zrcadlem?','snědl něco ze země podle pravidla pěti sekund?','se nejvíc chlubil?','tajně dojedl kamarádovi jídlo?',
+'se vyfotil s celebritou a chlubil se tím celý rok?','utekl z pokoje kvůli pavoukovi?','se styděl za to, co poslouchal před dvěma lety?','na „dobrou chuť“ odpověděl „ty taky“?','vyzradil konec seriálu?'],[
+'omylem poslal zprávu o někom přímo tomu člověku?','zradil partu za pizzu?','tajil crushe a nikdy se nepřiznal?','se nejvíc ztrapnil na prvním rande?','dokázal lhát s kamennou tváří?',
+'si přečetl cizí deník, kdyby ho našel?','vyměnil kamaráda za skin ve hře?','si přečetl kamarádovi zprávy, kdyby nechal odemčený mobil?','měl v mobilu konverzaci, kterou nesmí nikdo nikdy vidět?','se zamiloval do postavy ze seriálu?',
+'si na internetu hrál na někoho jiného?','jako malý dělal nejvíc průšvihů?','podváděl v deskových hrách?','zapomněl na výročí?','si dal nejhorší fotku jako profilovku kvůli sázce?',
+'měl nejvíc tajemství?','tvrdil, že film viděl, i když ho neviděl?','zazpíval před všemi písničku pro svého crushe?','se rozešel přes zprávu?','utekl jako první, kdyby se něco rozbilo?',
+'vzal na sebe průšvih, aby kryl kamaráda?','dostal nejvíc průšvihů od rodičů?','udělal screenshot konverzace a poslal ho dál?','hrál na nemocného, aby nemusel na test?','napsal bývalému/bývalé ve dvě ráno?'],[
+'přečetl nahlas svoje staré zprávy před celou partou?','prozradil tajemství nejlepšího kamaráda za tisícovku?','vyměnil partu za nové kamarády?','zfalšoval podpis rodičů?','nechal kamaráda ve štychu, když jde do tuhého?',
+'hodil vlastní průšvih na někoho jiného?','půjčil celé partě odemčený mobil na deset minut?','se nejvíc ztrapnil před svým crushem?','pomlouval kamaráda za jeho zády?','začal chodit s bývalou/bývalým kamaráda?',
+'smazal důkazy dřív, než je najdou rodiče?','dělal, že nezná kamaráda, když se ztrapní?','zalhal na internetu o svém věku?','nevydržel ani den bez lhaní?','utratil všechny peníze za hru a pak to tajil?',
+'se zamiloval do sourozence kamaráda?','vymyslel drb, který se rozkřikne po celém městě?','schválně nechal zprávu od crushe bez odpovědi?','vyměnil partu za slávu na internetu?','nahrál trapné video kamaráda na internet?',
+'se nechal vyhodit z hodiny?','dostal ban v online hře za nadávání?','každý den tajně koukal na profil bývalé/bývalého?','přiznal crushe před celou partou?','se pomstil za urážku i po letech?']];
+const BOTS=[['bot1','Pepa'],['bot2','Bára'],['bot3','Tonda']];
+let dl=0,botV={},voteKey='',editing=false;
+const here=(p,ps)=>p.startsWith('bot')||ps.some(x=>x.peer===p);
+const qText=g=>(g.lvl===5?(g.cq||[])[g.qs[g.qi]]:Q[g.lvl]&&Q[g.lvl][g.qs[g.qi]])||'';
+/* vlastní otázky: jedna na řádek, „Kdo by spíš“ na začátku se smaže, otazník se doplní */
+function parseCQ(t){const out=[];for(let l of String(t||'').split('\n')){l=l.replace(/^\s*(\d+[.)]\s*|[-•*]\s*)?/,'').replace(/^(kdo\s+(z\s+nás\s+)?by\s+spíš)\s*[…\.]*\s*/i,'').trim().slice(0,120);
+  if(!l)continue;if(!/[?!.]$/.test(l))l+='?';out.push(l);if(out.length>=MAXC)break}return out}
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function planBots(g){botV={};for(const p of g.order)if(p.startsWith('bot')){const c=g.order.filter(x=>x!==p);botV[p]={at:Date.now()+2000+Math.random()*9000,t:c[Math.floor(Math.random()*c.length)]}}}
+function collectV(g,ps){const out={},now=Date.now();
+  for(const p of g.order){if(p.startsWith('bot')){const b=botV[p];if(b&&now>=b.at)out[p]=b.t;continue}
+    const pl=ps.find(x=>x.peer===p),v=pl&&pl.presence.v;
+    if(v&&v.g===g.id&&v.q===g.qi&&typeof v.p==='string'&&v.p!==p&&g.order.includes(v.p))out[p]=v.p}
+  return out}
+function toShow(g,votes){const cnt={};for(const p of g.order)cnt[p]=0;for(const v of Object.values(votes))cnt[v]=(cnt[v]||0)+1;
+  const mx=Math.max(0,...Object.values(cnt)),top=mx>0?g.order.filter(p=>cnt[p]===mx):[],wins={...g.wins};for(const p of top)wins[p]=(wins[p]||0)+1;
+  setMe({g:{...g,ph:'show',cnt,top,wins,tl:0,done:[]}})}
+function askQ(g,qi){dl=Date.now()+VT*1000;const n={...g,ph:'vote',qi,cnt:null,top:null,tl:VT,done:[]};planBots(n);setMe({v:null,g:n})}
+const GAME={pfx:'krombi25-kdobyspis-',min:3,soloChip:'Zkouška s boty',
+  role:()=>'hráč',needMsg:'Potřebujete aspoň tři. Až se objeví v seznamu, spusť hru.',
+  soloIntro:'<h2>Zkouška s boty</h2><p class="muted">Vyzkoušej si hru s Pepou, Bárou a Tondou. Hlasují náhodně, s kamarády je to mnohem větší legrace.</p>',
+  clean(p,o){if(p.v===null)o.v=null;else if(p.v&&typeof p.v==='object')o.v={g:String(p.v.g).slice(0,12),q:+p.v.q|0,p:String(p.v.p||'').slice(0,64)}},
+  valid:g=>Array.isArray(g.order)&&g.order.length>0&&g.order.every(x=>typeof x==='string')&&g.nm&&typeof g.nm==='object'&&['lvl','vote','show','end'].includes(g.ph)&&(g.ph==='lvl'||[1,2,3,4,5].includes(g.lvl)&&Array.isArray(g.qs)&&Number.isInteger(g.qi)&&g.qi>=0&&g.qi<g.qs.length&&(g.lvl!==5||Array.isArray(g.cq)&&g.cq.length<=MAXC&&g.cq.every(x=>typeof x==='string'&&x.length<=130))),
+  start(prev){const ps=players().slice(0,8),order=ps.map(p=>p.peer),nm={};
+    for(const p of ps)nm[p.peer]=String(p.presence.nick).slice(0,16);
+    if(solo)for(const [id,n] of BOTS){order.push(id);nm[id]=n}
+    editing=false;setMe({v:null,g:{id:rid(6),order,nm,ph:'lvl',wins:{}}})},
+  act(a,b){const g=curG();if(!g)return;
+    if(a==='lvl'&&me.host&&g.ph==='lvl'){const l=+b.dataset.l;
+      if(l===5){editing=true;scr='';render();setTimeout(()=>{const t=$('#cq');if(t)t.focus()},50);return}
+      if(![1,2,3,4].includes(l))return;const qs=shuffle(Q[l].map((_,i)=>i)).slice(0,NQ);askQ({...g,lvl:l,qs},0)}
+    else if(a==='cqback'){editing=false;scr='';render()}
+    else if(a==='cqgo'&&me.host&&g.ph==='lvl'){const t=$('#cq'),cq=parseCQ(t&&t.value),m=$('#cqm');
+      if(cq.length<3){m.textContent='Napiš aspoň 3 otázky, každou na nový řádek.';m.className='msg err';return}
+      lsSet(CQK,t.value);editing=false;askQ({...g,lvl:5,cq,qs:shuffle(cq.map((_,i)=>i)).slice(0,NQ)},0)}
+    else if(a==='vote'&&g.ph==='vote'){const p=b.dataset.p;if(!p||p===mine()||!g.order.includes(p))return;$$('.vg button').forEach(x=>x.classList.toggle('pick',x===b));setMe({v:{g:g.id,q:g.qi,p}})}
+    else if(a==='next'&&me.host&&g.ph==='show'){if(g.qi>=g.qs.length-1)setMe({g:{...g,ph:'end'}});else askQ(g,g.qi+1)}},
+  tick(g,ps){if(!me.host||g.ph!=='vote')return;const now=Date.now();if(!dl)dl=now+VT*1000;
+    const tl=Math.max(0,Math.ceil((dl-now)/1000)),act=g.order.filter(p=>here(p,ps)),votes=collectV(g,ps),done=Object.keys(votes);
+    if(done.length>=act.length||now>=dl){dl=0;return toShow(g,votes)}
+    if(tl!==g.tl||done.length!==(g.done||[]).length)setMe({g:{...g,tl,done}})},
+  render(g,ps){const nm=id=>(g.nm&&g.nm[id])||'Hráč',ci=id=>Math.max(0,g.order.indexOf(id)),my=mine(),k=g.id+':'+g.ph+':'+(g.qi|0);
+    if(g.ph==='lvl'){const kk=k+(editing&&me.host?':ed':'');if(scr!==kk){scr=kk;
+      if(editing&&me.host){const saved=lsGet(CQK);
+        game.innerHTML=`<div class="kz card glass pop"><span class="lbl">✍️ Vlastní otázky</span><h2 style="font-size:clamp(28px,4.4vw,40px)">Kdo by spíš…</h2>
+        <p class="muted">Napiš konec otázky, každou na nový řádek (3 až ${MAXC}). Otazník doplním sám. Otázky vidí jen hráči v téhle místnosti a uloží se jen u tebe v prohlížeči.</p>
+        <textarea id="cq" class="cqa" rows="9" maxlength="4000" spellcheck="false" placeholder="snědl poslední pizzu a zapřel to&#10;usnul na Pepově chalupě jako první&#10;zapomněl heslo k vlastnímu Minecraft serveru">${esc(saved)}</textarea>
+        <p class="msg" id="cqm"></p>
+        <div class="acts"><button class="btn" data-a="cqgo">Začít hru</button><button class="btn gh" data-a="cqback">Zpět na pálivost</button></div></div>`;
+        const t=$('#cq'),m=$('#cqm'),upd=()=>{const n=parseCQ(t.value).length;m.textContent=n?`Otázek: ${n}${n>=MAXC?' (víc už se nevejde)':''}${n>NQ?` · ve hře jich bude ${NQ} náhodně vybraných`:''}`:'';m.className='msg'};t.addEventListener('input',upd);upd()}
+      else game.innerHTML=`<div class="kz card glass pop"><span class="lbl">Nová hra · ${g.order.length} hráčů</span><h2 style="font-size:clamp(30px,4.6vw,44px)">${me.host?'Jak moc to má pálit?':'Hostitel vybírá pálivost…'}</h2>
+      ${me.host?`<div class="lv">${[1,2,3,4,5].map(l=>`<button data-a="lvl" data-l="${l}"><span class="ch">${LV[l][0]}</span><span><b>${LV[l][1]}</b><small>${LV[l][2]}</small></span></button>`).join('')}</div>`:'<p class="muted">Za chvilku to začne.</p>'}
+      <div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div></div>`}return}
+    if(g.ph==='end'){if(scr!==k){scr=k;
+      const ids=[...g.order].sort((a,b)=>((g.wins||{})[b]||0)-((g.wins||{})[a]||0)),w=g.wins||{},top=w[ids[0]]||0;
+      const title=top?`Nejčastěji to padlo na ${ids.filter(p=>(w[p]||0)===top).map(nm).join(' a ')}!`:'Nikdo nehlasoval 😅';
+      game.innerHTML=`<div class="card glass stack end pop wait"><span class="lbl">Konec hry · ${LV[g.lvl][0]} ${LV[g.lvl][1]}</span><h2>${esc(title)}</h2><ol class="rank">${ids.map(id=>`<li>${av(nm(id),ci(id))}${esc(nm(id))}${id===my?' (ty)':''}<small>${w[id]||0}× nejvíc hlasů</small></li>`).join('')}</ol>
+      <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':'<p class="muted">Hostitel může spustit další hru.</p>'}<button class="btn gh" data-a="leave">Odejít</button></div></div>`}return}
+    const head=ph=>`<div class="bar"><span class="ph">${LV[g.lvl][0]} ${ph}</span>Otázka ${g.qi+1} / ${g.qs.length}<span class="tm" id="tl"></span></div><div class="qq pop"><small>Kdo z nás by spíš…</small>${esc(qText(g))}</div>`;
+    if(scr!==k){scr=k;
+      if(g.ph==='vote'){
+        game.innerHTML=`<div class="kz card glass">${head('Hlasuj')}<div class="vg">${g.order.filter(p=>p!==my).map(p=>`<button data-a="vote" data-p="${esc(p)}">${av(nm(p),ci(p))}<span>${esc(nm(p))}</span></button>`).join('')}</div><p class="msg">Klikni na někoho z party. Hlas je tajný a do konce kola ho můžeš změnit.</p><div class="chips" id="chips">${g.order.map(p=>`<span data-p="${esc(p)}">${av(nm(p),ci(p))}${esc(nm(p))}${p===my?' (ty)':''}</span>`).join('')}</div></div>`}
+      else{const cnt=g.cnt||{},mx=Math.max(1,...Object.values(cnt)),top=g.top||[],ids=[...g.order].sort((a,b)=>(cnt[b]||0)-(cnt[a]||0));
+        const hl=n=>n===1?'hlas':n>=2&&n<=4?'hlasy':'hlasů';
+        const win=top.length?`${top.length>1?'Remíza! ':''}👑 <em>${top.map(p=>esc(nm(p))).join(' a ')}</em>`:'Nikdo nehlasoval 😅';
+        game.innerHTML=`<div class="kz card glass">${head('Výsledek')}<div class="win pop">${win}</div><ul class="res">${ids.map(p=>`<li class="${top.includes(p)?'top':''}"><i class="fill" data-w="${Math.round((cnt[p]||0)/mx*100)}"></i>${av(nm(p),ci(p))}${esc(nm(p))}${p===my?' (ty)':''}<small>${cnt[p]||0} ${hl(cnt[p]||0)}</small></li>`).join('')}</ul>
+        <div class="acts">${me.host?`<button class="btn" data-a="next">${g.qi>=g.qs.length-1?'Konec hry':'Další otázka'}</button>`:'<p class="muted">Čekáme, až hostitel pustí další otázku…</p>'}<button class="btn gh" data-a="leave">Odejít</button></div></div>`;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.res i.fill').forEach(f=>f.style.width=Math.max(f.dataset.w,0)+'%')))}}
+    const tl=$('#tl');if(tl){const t=g.ph==='vote'?(g.tl|0)+' s':'';if(tl.textContent!==t)tl.textContent=t;tl.classList.toggle('low',g.ph==='vote'&&g.tl<=5)}
+    const dn=new Set(g.done||[]);$$('#chips span').forEach(s=>{s.classList.toggle('dn',dn.has(s.dataset.p));if(!here(s.dataset.p,ps))s.style.opacity='.35'});
+    if(g.ph==='vote'){const v=me.v&&me.v.g===g.id&&me.v.q===g.qi?me.v.p:'';const vk=g.id+g.qi+':'+v;if(vk!==voteKey){voteKey=vk;$$('.vg button').forEach(x=>x.classList.toggle('pick',x.dataset.p===v))}}}};
+
+}
+</script>
+</body>
+</html>
