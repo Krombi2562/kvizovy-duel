@@ -255,12 +255,14 @@ function renderWait(ps,h){const host=!!me.host,enough=solo||ps.length>=GAME.min;
   ${host?`${enough?'':`<p class="muted" style="font-size:15px">${GAME.needMsg}</p>`}<div class="acts"><button class="btn" data-a="start" ${enough?'':'disabled'}>Spustit hru</button><button class="btn gh" data-a="leave">Odejít</button></div>`
   :`<p class="muted">Čekáme, až ${esc(h.presence.nick)} spustí hru…</p><div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div>`}</div>`}
 setInterval(()=>{const g=curG();if(g)GAME.tick(g,players())},100);
+/* záložní cesta přes TURN server (Metered), když se hráči nespojí napřímo */
+const PCFG={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.relay.metered.ca:80'},{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],username:'cb3e669f63f1e2a5a1d4d94f',credential:'7un6A28cvavB8yV7'}]}};
 function enter(c,host,tries){if(!host&&KICKED.has(String(c).toLowerCase())){lobbyMsg('Z téhle místnosti tě hostitel vyhodil. Obnov stránku, jestli se chceš vrátit.',true);return}const nick=$('#nick').value.trim().slice(0,16);
   if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
   try{localStorage.setItem('kd-nick',nick)}catch(e){}
   if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
   lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
-  const pr=host?new Peer(GAME.pfx+c):new Peer();peer=pr;
+  const pr=host?new Peer(GAME.pfx+c,PCFG):new Peer(PCFG);peer=pr;
   pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
     if(host){code=c;list=[[myId,me]];render();
       pr.on('connection',cn=>{conns.push(cn);
