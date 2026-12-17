@@ -890,7 +890,7 @@ li:hover .zs,.zon .zs{opacity:1}
 .foto{padding:clamp(110px,13vw,190px) 0 clamp(60px,8vw,100px)}
 .fhd{text-align:center;margin-bottom:clamp(50px,6vw,80px)}
 .fhd .lead{margin-left:auto;margin-right:auto}
-.fwide{position:relative;overflow:hidden;height:min(calc(var(--u,1vh)*78),760px);margin:0 14px;border-radius:28px;background:#111;cursor:zoom-in}
+.fwide{position:relative;overflow:hidden;height:min(calc(var(--u,1vh)*70),640px);margin:0;border-radius:28px;background:#111;cursor:zoom-in}
 .fwide img{width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--fy,-8%),0);will-change:transform}
 .fwide figcaption,.fgr figcaption{position:absolute;left:22px;bottom:18px;font-size:15px;font-weight:600;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8)}
 .fgr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
@@ -912,7 +912,7 @@ li:hover .zs,.zon .zs{opacity:1}
 </style>
 <section class="foto" id="foto">
   <div class="wrap fhd rv"><span class="eyebrow">Fotografie</span><h2 class="h2">Zima v černobílé.</h2><p class="lead">Mrazivé ráno v lese. Jinovatka, mlha a stromy, které míří do nebe.</p></div>
-  <figure class="fwide rv" data-lb="0"><img decoding="async" id="fImg" src="foto/f-borovice.jpg" alt="Siluety borovic v mlze" loading="lazy"><figcaption>Borovice v mlze</figcaption></figure>
+  <div class="wrap" style="max-width:1440px"><figure class="fwide rv" data-lb="0"><img decoding="async" id="fImg" src="foto/f-borovice.jpg" alt="Siluety borovic v mlze" loading="lazy"><figcaption>Borovice v mlze</figcaption></figure></div>
   <div class="wrap fgr" style="max-width:1440px">
     <figure class="fa rv" data-lb="1"><img decoding="async" src="foto/f-cesta.jpg" alt="Cesta přes zamrzlou louku mezi stromy" loading="lazy"><figcaption>Cesta</figcaption></figure>
     <figure class="fb rv" data-lb="2" style="transition-delay:.1s"><img decoding="async" src="foto/f-les.jpg" alt="Vysoké borovice na okraji lesa" loading="lazy"><figcaption>Okraj lesa</figcaption></figure>
@@ -1111,7 +1111,7 @@ SL.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const l=
 SL.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const l=e.target.closest('li[data-dz]');if(!l||l.contains(e.relatedTarget))return;clearTimeout(ht);unhover(l)});
 SL.addEventListener('click',e=>{const l=e.target.closest('li[data-dz]');if(l){clearTimeout(ht);play(l)}});
 SL.addEventListener('keydown',e=>{const l=e.target.closest('li[data-dz]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(l)}});
-const au=new Audio();au.preload='none';let cur=null,hv=false,raf=0,fd=0;const url={};
+const au=new Audio(),VOL=.35;/* ukázky jsou nahlas, hrají na 35 % */au.preload='none';let cur=null,hv=false,raf=0,fd=0;const url={};
 const fmt=s=>'0:'+String(Math.max(0,Math.ceil(s))).padStart(2,'0');
 /* odkaz na ukázku z Deezeru vyprší, proto se zjišťuje až při přehrání a drží se 10 minut */
 const dz=id=>url[id]&&url[id].t>Date.now()-6e5?Promise.resolve(url[id].u):new Promise((ok,ko)=>{const cb='zdz'+id+'_'+Date.now(),s=document.createElement('script'),end=()=>{delete window[cb];s.remove()};
@@ -1132,10 +1132,10 @@ au.addEventListener('ended',()=>{const l=cur;if(!l)return;clr(l);cur=null;st();
   const nx=!hv&&l.closest('#gen')&&l.nextElementSibling;if(nx)play(nx)});
 function unhover(l){if(cur!==l||!hv)return;fade(0,350,()=>{if(cur===l&&hv){au.pause();clr(l);cur=null;st()}})}
 async function play(l,hover){
-  if(l===cur){if(hover)return;if(hv){hv=false;fade(1,200);if(au.paused)au.play();return}au.paused?(au.volume=1,au.play()):au.pause();return}
+  if(l===cur){if(hover)return;if(hv){hv=false;fade(VOL,200);if(au.paused)au.play();return}au.paused?(au.volume=VOL,au.play()):au.pause();return}
   if(cur){au.pause();clr(cur)}
   cancelAnimationFrame(fd);cur=l;hv=!!hover;l.classList.add('zon','zld');st();
-  try{const u=await dz(l.dataset.dz);if(cur!==l)return;au.src=u;au.volume=hover?0:1;await au.play();if(hv&&cur===l)fade(1,450)}
+  try{const u=await dz(l.dataset.dz);if(cur!==l)return;au.src=u;au.volume=hover?0:VOL;await au.play();if(hv&&cur===l)fade(VOL,450)}
   catch(e){if(cur!==l)return;l.classList.remove('zld');
     if(!(e&&e.name==='NotAllowedError')){l.classList.add('zerr');setTimeout(()=>l.classList.remove('zerr'),2200)}
     cur=null;st()}}
