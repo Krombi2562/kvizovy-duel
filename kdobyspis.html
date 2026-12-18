@@ -129,7 +129,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 8
   <div><span class="ey">Krombi25 · Herna</span>
 <h1>Kdo by spíš?</h1>
 <p class="lead">Přijde otázka. Všichni tajně hlasujete, kdo z party by to spíš udělal. Pak se ukáže, na koho to padlo.</p>
-<div class="how"><div><i>1</i>Založ místnost a pošli kód. Hrají 3 až 8 lidí.</div><div><i>2</i>Hostitel vybere pálivost od 🌶️ po 🌶️🌶️🌶️🌶️, nebo napíše vlastní otázky.</div><div><i>3</i>Hlasování je tajné. Vidí se jen, kolik hlasů kdo dostal.</div></div>
+<div class="how"><div><i>1</i>Založ místnost a pošli kód. Hrají 3 až 8 lidí.</div><div><i>2</i>Hostitel vybere pálivost od 🌶️ po 🌶️🌶️🌶️🌶️, dá Mix ze všech, nebo napíše vlastní otázky.</div><div><i>3</i>Hlasování je tajné. Vidí se jen, kolik hlasů kdo dostal.</div></div>
 <div class="lart" aria-hidden="true">🌶️</div>
 </div>
   <div class="ctl glass">
@@ -274,7 +274,7 @@ $('#nick').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#bcreate').dis
 
 /* ===== Kdo by spíš? ===== */
 const VT=20,NQ=10;
-const LV=[null,['🌶️','Mírná','Pohodové otázky na rozjezd.'],['🌶️🌶️','Pálivá','Trapné chvilky a malé průšvihy.'],['🌶️🌶️🌶️','Extra pálivá','Tajemství, crushe a velké průšvihy.'],['🌶️🌶️🌶️🌶️','Hardcore','Největší tajemství, zrady a průšvihy. Jen pro otrlé.'],['✍️','Vlastní otázky','Napiš si otázky na míru vaší partě.']];
+const LV=[null,['🌶️','Mírná','Pohodové otázky na rozjezd.'],['🌶️🌶️','Pálivá','Trapné chvilky a malé průšvihy.'],['🌶️🌶️🌶️','Extra pálivá','Tajemství, odvážné výzvy a velké průšvihy.'],['🌶️🌶️🌶️🌶️','Hardcore','Největší tajemství, zrady a průšvihy. Jen pro otrlé.'],['✍️','Vlastní otázky','Napiš si otázky na míru vaší partě.'],['🎲','Mix','Otázky ze všech pálivostí dohromady.']];
 const MAXC=30,CQK='kdobyspis-vlastni';
 /* všechny otázky začínají „Kdo z nás by spíš…“ */
 const Q=[null,[
@@ -288,20 +288,21 @@ const Q=[null,[
 'prozradil tajemství jako první?','odpovídal na zprávy až po třech dnech?','spal s plyšákem?','si obarvil vlasy na růžovo kvůli prohrané sázce?','měl nejvíc nepřečtených zpráv?',
 'se přihlásil do reality show?','strávil nejvíc času před zrcadlem?','snědl něco ze země podle pravidla pěti sekund?','se nejvíc chlubil?','tajně dojedl kamarádovi jídlo?',
 'se vyfotil s celebritou a chlubil se tím celý rok?','utekl z pokoje kvůli pavoukovi?','se styděl za to, co poslouchal před dvěma lety?','na „dobrou chuť“ odpověděl „ty taky“?','vyzradil konec seriálu?'],[
-'omylem poslal zprávu o někom přímo tomu člověku?','zradil partu za pizzu?','tajil crushe a nikdy se nepřiznal?','se nejvíc ztrapnil na prvním rande?','dokázal lhát s kamennou tváří?',
-'si přečetl cizí deník, kdyby ho našel?','vyměnil kamaráda za skin ve hře?','si přečetl kamarádovi zprávy, kdyby nechal odemčený mobil?','měl v mobilu konverzaci, kterou nesmí nikdo nikdy vidět?','se zamiloval do postavy ze seriálu?',
-'si na internetu hrál na někoho jiného?','jako malý dělal nejvíc průšvihů?','podváděl v deskových hrách?','zapomněl na výročí?','si dal nejhorší fotku jako profilovku kvůli sázce?',
-'měl nejvíc tajemství?','tvrdil, že film viděl, i když ho neviděl?','zazpíval před všemi písničku pro svého crushe?','se rozešel přes zprávu?','utekl jako první, kdyby se něco rozbilo?',
-'vzal na sebe průšvih, aby kryl kamaráda?','dostal nejvíc průšvihů od rodičů?','udělal screenshot konverzace a poslal ho dál?','hrál na nemocného, aby nemusel na test?','napsal bývalému/bývalé ve dvě ráno?'],[
+'omylem poslal zprávu o někom přímo tomu člověku?','zradil partu za pizzu?','snědl živého cvrčka za stovku?','odletěl sám na druhý konec světa bez zpáteční letenky?','dokázal lhát s kamennou tváří?',
+'si přečetl cizí deník, kdyby ho našel?','vyměnil kamaráda za skin ve hře?','si přečetl kamarádovi zprávy, kdyby nechal odemčený mobil?','měl v mobilu konverzaci, kterou nesmí nikdo nikdy vidět?','snědl celou nejpálivější papričku na světě?',
+'si na internetu hrál na někoho jiného?','jako malý dělal nejvíc průšvihů?','podváděl v deskových hrách?','dojel stopem až do Paříže?','si dal nejhorší fotku jako profilovku kvůli sázce?',
+'měl nejvíc tajemství?','tvrdil, že film viděl, i když ho neviděl?','ochutnal psí granule, kdyby se vsadil?','zmeškal letadlo, protože hrál na mobilu?','utekl jako první, kdyby se něco rozbilo?',
+'vzal na sebe průšvih, aby kryl kamaráda?','dostal nejvíc průšvihů od rodičů?','udělal screenshot konverzace a poslal ho dál?','hrál na nemocného, aby nemusel na test?','skočil padákem z letadla?'],[
 'přečetl nahlas svoje staré zprávy před celou partou?','prozradil tajemství nejlepšího kamaráda za tisícovku?','vyměnil partu za nové kamarády?','zfalšoval podpis rodičů?','nechal kamaráda ve štychu, když jde do tuhého?',
-'hodil vlastní průšvih na někoho jiného?','půjčil celé partě odemčený mobil na deset minut?','se nejvíc ztrapnil před svým crushem?','pomlouval kamaráda za jeho zády?','začal chodit s bývalou/bývalým kamaráda?',
+'hodil vlastní průšvih na někoho jiného?','půjčil celé partě odemčený mobil na deset minut?','snědl misku červů za tisícovku?','pomlouval kamaráda za jeho zády?','prodal mobil, aby mohl letět na koncert do Ameriky?',
 'smazal důkazy dřív, než je najdou rodiče?','dělal, že nezná kamaráda, když se ztrapní?','zalhal na internetu o svém věku?','nevydržel ani den bez lhaní?','utratil všechny peníze za hru a pak to tajil?',
-'se zamiloval do sourozence kamaráda?','vymyslel drb, který se rozkřikne po celém městě?','schválně nechal zprávu od crushe bez odpovědi?','vyměnil partu za slávu na internetu?','nahrál trapné video kamaráda na internet?',
-'se nechal vyhodit z hodiny?','dostal ban v online hře za nadávání?','každý den tajně koukal na profil bývalé/bývalého?','přiznal crushe před celou partou?','se pomstil za urážku i po letech?']];
+'nasedl na první vlak a odjel, kam ho oči nesou?','vymyslel drb, který se rozkřikne po celém městě?','snědl jídlo, které týden zapomenuté leželo v tašce?','vyměnil partu za slávu na internetu?','nahrál trapné video kamaráda na internet?',
+'se nechal vyhodit z hodiny?','dostal ban v online hře za nadávání?','se nechal zavřít na noc v obchoďáku?','vypil najednou celou sklenici okurkového láku?','se pomstil za urážku i po letech?']];
+const QM=[1,2,3,4].flatMap(l=>Q[l]);
 const BOTS=[['bot1','Pepa'],['bot2','Bára'],['bot3','Tonda']];
 let dl=0,botV={},voteKey='',editing=false;
 const here=(p,ps)=>p.startsWith('bot')||ps.some(x=>x.peer===p);
-const qText=g=>(g.lvl===5?(g.cq||[])[g.qs[g.qi]]:Q[g.lvl]&&Q[g.lvl][g.qs[g.qi]])||'';
+const qText=g=>(g.lvl===5?(g.cq||[])[g.qs[g.qi]]:g.lvl===6?QM[g.qs[g.qi]]:Q[g.lvl]&&Q[g.lvl][g.qs[g.qi]])||'';
 /* vlastní otázky: jedna na řádek, „Kdo by spíš“ na začátku se smaže, otazník se doplní */
 function parseCQ(t){const out=[];for(let l of String(t||'').split('\n')){l=l.replace(/^\s*(\d+[.)]\s*|[-•*]\s*)?/,'').replace(/^(kdo\s+(z\s+nás\s+)?by\s+spíš)\s*[…\.]*\s*/i,'').trim().slice(0,120);
   if(!l)continue;if(!/[?!.]$/.test(l))l+='?';out.push(l);if(out.length>=MAXC)break}return out}
@@ -320,7 +321,7 @@ const GAME={pfx:'krombi25-kdobyspis-',min:3,soloChip:'Zkouška s boty',
   role:()=>'hráč',needMsg:'Potřebujete aspoň tři. Až se objeví v seznamu, spusť hru.',
   soloIntro:'<h2>Zkouška s boty</h2><p class="muted">Vyzkoušej si hru s Pepou, Bárou a Tondou. Hlasují náhodně, s kamarády je to mnohem větší legrace.</p>',
   clean(p,o){if(p.v===null)o.v=null;else if(p.v&&typeof p.v==='object')o.v={g:String(p.v.g).slice(0,12),q:+p.v.q|0,p:String(p.v.p||'').slice(0,64)}},
-  valid:g=>Array.isArray(g.order)&&g.order.length>0&&g.order.every(x=>typeof x==='string')&&g.nm&&typeof g.nm==='object'&&['lvl','vote','show','end'].includes(g.ph)&&(g.ph==='lvl'||[1,2,3,4,5].includes(g.lvl)&&Array.isArray(g.qs)&&Number.isInteger(g.qi)&&g.qi>=0&&g.qi<g.qs.length&&(g.lvl!==5||Array.isArray(g.cq)&&g.cq.length<=MAXC&&g.cq.every(x=>typeof x==='string'&&x.length<=130))),
+  valid:g=>Array.isArray(g.order)&&g.order.length>0&&g.order.every(x=>typeof x==='string')&&g.nm&&typeof g.nm==='object'&&['lvl','vote','show','end'].includes(g.ph)&&(g.ph==='lvl'||[1,2,3,4,5,6].includes(g.lvl)&&Array.isArray(g.qs)&&Number.isInteger(g.qi)&&g.qi>=0&&g.qi<g.qs.length&&(g.lvl!==5||Array.isArray(g.cq)&&g.cq.length<=MAXC&&g.cq.every(x=>typeof x==='string'&&x.length<=130))),
   start(prev){const ps=players().slice(0,8),order=ps.map(p=>p.peer),nm={};
     for(const p of ps)nm[p.peer]=String(p.presence.nick).slice(0,16);
     if(solo)for(const [id,n] of BOTS){order.push(id);nm[id]=n}
@@ -328,7 +329,7 @@ const GAME={pfx:'krombi25-kdobyspis-',min:3,soloChip:'Zkouška s boty',
   act(a,b){const g=curG();if(!g)return;
     if(a==='lvl'&&me.host&&g.ph==='lvl'){const l=+b.dataset.l;
       if(l===5){editing=true;scr='';render();setTimeout(()=>{const t=$('#cq');if(t)t.focus()},50);return}
-      if(![1,2,3,4].includes(l))return;const qs=fresh('kdo'+l,Q[l].map((_,i)=>i),NQ);askQ({...g,lvl:l,qs},0)}
+      if(![1,2,3,4,6].includes(l))return;const qs=fresh('kdo'+l,(l===6?QM:Q[l]).map((_,i)=>i),NQ);askQ({...g,lvl:l,qs},0)}
     else if(a==='cqback'){editing=false;scr='';render()}
     else if(a==='cqgo'&&me.host&&g.ph==='lvl'){const t=$('#cq'),cq=parseCQ(t&&t.value),m=$('#cqm');
       if(cq.length<3){m.textContent='Napiš aspoň 3 otázky, každou na nový řádek.';m.className='msg err';return}
@@ -349,7 +350,7 @@ const GAME={pfx:'krombi25-kdobyspis-',min:3,soloChip:'Zkouška s boty',
         <div class="acts"><button class="btn" data-a="cqgo">Začít hru</button><button class="btn gh" data-a="cqback">Zpět na pálivost</button></div></div>`;
         const t=$('#cq'),m=$('#cqm'),upd=()=>{const n=parseCQ(t.value).length;m.textContent=n?`Otázek: ${n}${n>=MAXC?' (víc už se nevejde)':''}${n>NQ?` · ve hře jich bude ${NQ} náhodně vybraných`:''}`:'';m.className='msg'};t.addEventListener('input',upd);upd()}
       else game.innerHTML=`<div class="kz card glass pop"><span class="lbl">Nová hra · ${g.order.length} hráčů</span><h2 style="font-size:clamp(30px,4.6vw,44px)">${me.host?'Jak moc to má pálit?':'Hostitel vybírá pálivost…'}</h2>
-      ${me.host?`<div class="lv">${[1,2,3,4,5].map(l=>`<button data-a="lvl" data-l="${l}"><span class="ch">${LV[l][0]}</span><span><b>${LV[l][1]}</b><small>${LV[l][2]}</small></span></button>`).join('')}</div>`:'<p class="muted">Za chvilku to začne.</p>'}
+      ${me.host?`<div class="lv">${[1,2,3,4,6,5].map(l=>`<button data-a="lvl" data-l="${l}"><span class="ch">${LV[l][0]}</span><span><b>${LV[l][1]}</b><small>${LV[l][2]}</small></span></button>`).join('')}</div>`:'<p class="muted">Za chvilku to začne.</p>'}
       <div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div></div>`}return}
     if(g.ph==='end'){if(scr!==k){scr=k;
       const ids=[...g.order].sort((a,b)=>((g.wins||{})[b]||0)-((g.wins||{})[a]||0)),w=g.wins||{},top=w[ids[0]]||0;
