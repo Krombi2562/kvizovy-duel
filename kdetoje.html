@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kde to je? · Krombi25</title>
+<meta name="description" content="Kde to je? pro 2 až 8 hráčů. Zapíchni špendlík do slepé mapy Česka. Kdo je nejblíž, vyhrává.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krombi25">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://krombi25.cz/kdetoje.html">
+<meta property="og:title" content="📍 Kde to je? · Krombi25">
+<meta property="og:description" content="Kde to je? pro 2 až 8 hráčů. Zapíchni špendlík do slepé mapy Česka. Kdo je nejblíž, vyhrává.">
+<meta property="og:image" content="https://krombi25.cz/foto/og-krombi25.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Minecraft postavička Krombi25 a adresa krombi25.cz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--line:rgba(255,255,255,.1);--ink:#f5f5f7;--mut:#a1a1a6;--ac:#ffd60a;--acr:255,214,10;--ok:#30d158;--bad:#ff453a;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;background-image:radial-gradient(1000px 640px at 85% -12%,rgba(var(--acr),.17),transparent 70%),radial-gradient(800px 600px at -10% 50%,rgba(41,151,255,.1),transparent 70%);background-attachment:fixed}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ac);color:#000;font-weight:700;font-size:17px;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,opacity .3s}
+.btn:hover{transform:scale(1.03);box-shadow:0 10px 40px -10px rgba(var(--acr),.8)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.gh{background:rgba(255,255,255,.08);color:var(--ink);font-weight:600}.btn.gh:hover{box-shadow:none;background:rgba(255,255,255,.14)}
+.glass{background:rgba(28,28,30,.62);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid var(--line)}
+input{width:100%;min-height:56px;font-size:18px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--acr),.2)}input:disabled{opacity:.5}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw);height:56px;display:flex;align-items:center;gap:18px}
+.top b{font-weight:700;font-size:18px}.top a.bk{color:var(--mut);font-size:14px;transition:color .3s}.top a.bk:hover{color:var(--ink)}
+#chip{margin-left:auto;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08)}#chip:empty{display:none}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 80px}
+.lob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100vh - 220px)}
+.lob .ey{color:var(--ac);font-weight:600;font-size:17px}
+.lob h1{font-size:clamp(52px,8vw,108px);font-weight:900;letter-spacing:-.055em;margin:10px 0 0;line-height:.95}
+.lob p.lead{color:var(--mut);font-size:clamp(18px,1.7vw,22px);font-weight:500;max-width:34ch;margin:22px 0 0}
+.how{display:grid;gap:10px;margin-top:30px;max-width:440px}
+.how div{display:flex;gap:12px;align-items:center;color:#d2d2d7;font-size:16px}
+.how i{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:rgba(var(--acr),.15);color:var(--ac)}
+.ctl{border-radius:30px;padding:clamp(24px,3vw,36px);display:grid;gap:16px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px}.row input{text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+#rmsg{margin:0;font-size:14px;color:var(--mut)}#rmsg.err{color:var(--bad);font-weight:600}
+#game[hidden],#lobby[hidden]{display:none}
+.card{border-radius:30px;padding:clamp(22px,3.4vw,40px)}
+.code{font-size:clamp(56px,10vw,96px);font-weight:900;letter-spacing:.12em;color:var(--ac);line-height:1}
+.pl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pl li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);font-weight:600}
+.pl small{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#000}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:grid;gap:20px}.wait{max-width:720px;margin:0 auto}
+.muted{margin:0;color:var(--mut)}
+.pop{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+@media(max-width:860px){.lob{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.kt{display:grid;gap:12px;max-width:min(1100px,calc((100svh - 250px)*1.66));margin:0 auto}
+.bar{display:flex;align-items:center;gap:14px;border-radius:20px;padding:12px 18px;min-height:76px}
+.bar .rd{color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap;min-width:72px}
+.bar .wd{flex:1;text-align:center;font-size:clamp(22px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.bar .wd small{display:block;font-size:13px;letter-spacing:0;color:var(--mut);font-weight:600;margin-top:2px}
+.bar .tm{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;background:conic-gradient(var(--ac) calc(var(--p,1)*360deg),rgba(255,255,255,.08) 0)}
+.bar .tm[hidden]{visibility:hidden;display:grid}
+.bar .tm span{width:42px;height:42px;border-radius:50%;background:#111113;display:grid;place-items:center}
+.bar .tm.low{background:conic-gradient(var(--bad) calc(var(--p,1)*360deg),rgba(255,255,255,.08) 0)}
+.mapw{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 50% 40%,rgba(255,214,10,.05),rgba(18,18,20,.7) 70%)}
+#map{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#map.aim{cursor:crosshair}
+.grat{stroke:rgba(255,255,255,.05);stroke-width:1}
+.land{fill:rgba(255,214,10,.08);stroke:rgba(255,214,10,.8);stroke-width:2.4;stroke-linejoin:round;transition:fill .3s}
+#map.aim:hover .land{fill:rgba(255,214,10,.11)}
+.nb{fill:rgba(255,255,255,.2);font:700 15px Inter,system-ui,sans-serif;letter-spacing:.32em;text-anchor:middle;pointer-events:none}
+.pin path{stroke:#000;stroke-width:2.2}
+.pin text{font:800 14px Inter,system-ui,sans-serif;text-anchor:middle;fill:#000;pointer-events:none}
+.pin{animation:pin .35s var(--ease);transform-origin:0 0}
+.pin.ok path{stroke:#fff}
+.pin.drop{animation:drop .55s var(--ease) both}
+@keyframes pin{from{transform:translateY(-14px) scale(.7);opacity:0}}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.ln{opacity:1;animation:ln .9s .25s var(--ease) both}
+@keyframes ln{from{opacity:0}}
+.tgr{fill:none;stroke:#ffd60a;stroke-width:3;transform-origin:0 0;animation:tg 1.6s ease-out infinite}
+.tgc{fill:#ffd60a;stroke:#000;stroke-width:2}
+@keyframes tg{from{transform:scale(.5);opacity:1}to{transform:scale(2.6);opacity:0}}
+.tgl{fill:#fff;font-weight:800;font-family:Inter,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:6px;stroke-linejoin:round;animation:ln .5s var(--ease) both;pointer-events:none}
+.ov{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(8,8,10,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center;padding:20px;color:var(--ink)}
+.ov[hidden]{display:none}
+.ov h3{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.03em}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:12px;justify-content:center}
+.lv{display:grid;gap:4px;justify-items:center;padding:18px 14px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.lv:hover{transform:translateY(-3px);background:rgba(var(--acr),.14);border-color:rgba(var(--acr),.6)}
+.lv span{font-size:30px;line-height:1.1}.lv b{font-size:18px}.lv small{color:var(--mut);font-size:13px;line-height:1.35}
+.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pls{flex:1;display:flex;flex-wrap:wrap;gap:8px}
+.pc{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.06);font-weight:600;font-size:14px;transition:background .3s}
+.pc.ok{background:rgba(48,209,88,.16)}
+.pc .av{width:26px;height:26px;font-size:12px}
+.pc em{font-style:normal;color:var(--mut);font-size:13px}
+.pc b{font-weight:800;margin-left:2px}
+#okb{min-height:48px;padding:0 26px}#okb[hidden]{display:none}
+.end h2{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.045em}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.05);font-weight:700;font-size:18px}
+.rank li:first-child{background:linear-gradient(90deg,rgba(var(--acr),.3),rgba(255,159,10,.16))}
+.rank .s{margin-left:auto;font-size:22px}
+.lsk{width:min(100%,380px);margin-top:34px;filter:drop-shadow(0 30px 60px rgba(var(--acr),.22))}
+.lsk svg{width:100%;height:auto;overflow:visible}
+.lsk .land{fill:rgba(255,214,10,.07)}
+.lsk .lp{animation:hop 2.4s var(--ease) infinite}.lsk .lp2{animation-delay:.8s}.lsk .lp3{animation-delay:1.6s}
+@keyframes hop{0%,100%{transform:translateY(0)}12%{transform:translateY(-34px)}24%{transform:translateY(0)}}
+@media(max-width:760px){.kt{max-width:none}.bar{padding:10px 12px;gap:10px;min-height:0}.bar .tm{width:44px;height:44px;font-size:16px}.bar .tm span{width:36px;height:36px}.bar .rd{min-width:0;font-size:12px}
+  .lvs{grid-template-columns:minmax(0,1fr);width:100%;gap:8px}.lv{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:12px;padding:10px 14px}.lv span{grid-row:span 2;font-size:24px}.lv small{font-size:12px}.ov{padding:12px;gap:10px}.ov h3{font-size:20px}
+  .foot{display:grid}#okb{width:100%}}
+
+</style>
+<style>
+/* vyhazování hráčů (hostitel) */
+#kbtn{margin-left:auto;font:600 13px Inter,system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#f5f5f7;cursor:pointer}#kbtn:hover{background:rgba(255,255,255,.16)}#kbtn[hidden]{display:none}
+#kbtn:not([hidden])~#chip{margin-left:8px}
+#kpan{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end;align-items:flex-start;padding:64px 16px 16px}#kpan[hidden]{display:none}
+.kp-in{width:min(340px,100%);background:#1c1c1e;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;display:grid;gap:10px;color:#f5f5f7;font:500 15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 30px 80px -20px #000}
+.kp-in b{font-size:17px}.kp-in p{margin:0;color:#a1a1a6}
+.kp-r{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:rgba(255,255,255,.05)}.kp-r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.kp-r button{border:0;border-radius:999px;padding:7px 14px;background:#ff453a;color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.kp-x{border:0;border-radius:999px;padding:10px;background:rgba(255,255,255,.08);color:#f5f5f7;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.kk{flex:none;margin-left:8px;border:0;border-radius:999px;padding:5px 12px;background:rgba(255,69,58,.18);color:#ff6b61;font:700 12px Inter,system-ui,sans-serif;cursor:pointer;line-height:1.2;vertical-align:middle;transition:background .2s,color .2s}.kk:hover{background:#ff453a;color:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="bk" href="./">← Krombi25</a><b>Kde to je?</b><span id="chip"></span></div></header>
+<main>
+<section class="lob" id="lobby">
+  <div><span class="ey">Krombi25 · Herna</span>
+<h1>Kde<br>to je?</h1>
+<p class="lead">Na slepé mapě Česka zapíchni špendlík tam, kde leží město, hrad nebo hora. Kdo je nejblíž, bere nejvíc bodů.</p>
+<div class="how"><div><i>1</i>Založ místnost a pošli kód. Hrát může 2 až 8 lidí.</div><div><i>2</i>Hostitel vybere téma. Na každé místo máte 20 vteřin.</div><div><i>3</i>Přesný zásah je za 1000 bodů. Čím dál, tím míň.</div></div>
+<div class="lsk" aria-hidden="true"><svg viewBox="0 -60 1000 662"><path class="land" d="M404.1 64.9L407.2 64.9L412.4 63.8L429.0 64.9L429.5 63.0L429.0 55.1L429.0 54.4L429.0 53.6L429.0 52.5L429.5 51.7L431.0 50.2L431.6 49.1L431.0 42.7L429.0 39.3L426.4 37.4L425.9 35.2L426.9 34.4L427.4 33.7L428.4 33.3L429.0 33.3L431.0 31.8L431.6 30.7L432.1 28.8L435.2 31.4L442.4 32.9L443.5 35.2L445.0 36.7L447.1 37.8L448.6 37.4L449.2 35.2L450.7 32.2L452.3 31.0L453.8 31.8L454.9 35.2L455.9 38.2L464.2 38.6L468.3 40.4L470.4 43.8L470.4 46.1L468.8 48.3L467.8 52.5L468.3 55.9L469.9 59.6L471.4 63.4L473.0 65.7L476.1 67.9L478.7 69.0L480.8 70.9L482.3 75.1L482.3 77.3L481.8 79.6L481.8 81.5L482.8 83.3L484.9 84.1L486.5 82.6L488.0 80.0L489.0 78.5L495.3 78.1L523.7 87.9L525.8 89.0L527.4 91.6L528.4 92.8L530.0 93.1L541.9 90.5L545.5 90.9L546.0 92.4L546.5 93.5L553.8 105.9L554.8 106.3L558.4 105.9L567.3 102.9L569.3 103.3L571.4 105.2L573.5 108.6L574.5 111.6L575.5 114.6L575.0 117.2L573.0 119.1L572.4 119.9L572.4 120.2L572.4 121.0L573.0 121.7L579.2 120.6L588.0 112.3L594.2 112.7L598.3 116.1L600.9 117.2L603.0 116.8L605.1 114.6L606.1 111.6L607.1 109.3L608.7 108.9L613.9 108.9L618.5 110.4L623.2 112.7L635.6 125.5L636.7 129.6L632.0 131.5L633.0 133.4L633.0 134.2L632.5 134.5L632.0 136.0L631.5 137.2L631.5 138.7L631.5 140.2L632.0 140.2L630.4 141.7L627.3 144.7L626.3 146.6L623.7 147.0L619.0 145.8L617.0 146.6L615.9 149.2L613.9 151.1L611.3 152.6L608.7 154.5L608.2 154.9L606.6 155.6L606.1 155.6L606.6 158.2L606.6 159.0L604.0 158.2L603.0 161.6L604.0 165.8L608.7 166.5L610.8 172.2L611.3 173.7L613.4 175.2L614.4 174.8L615.4 174.1L617.0 173.3L623.7 173.3L624.7 174.1L625.8 175.9L626.3 178.2L625.8 180.1L626.3 182.0L628.9 185.3L635.1 187.6L638.7 189.9L640.3 192.9L644.4 199.3L646.5 202.3L648.1 205.7L652.7 210.2L654.3 214.3L655.8 221.9L656.9 224.5L659.4 227.9L664.6 232.4L670.3 235.8L676.5 235.0L680.7 229.0L683.8 226.8L685.9 224.5L687.4 221.5L690.0 217.3L693.1 214.7L696.2 214.3L698.8 214.3L700.4 214.0L702.4 213.6L703.5 212.4L706.1 209.1L707.6 207.9L709.2 207.9L711.8 208.7L712.8 208.7L713.3 207.9L713.3 205.3L713.8 204.5L715.9 204.5L716.4 205.3L717.5 206.4L719.0 209.1L720.6 209.4L721.6 207.6L721.1 204.5L719.5 202.3L719.0 196.6L717.5 192.9L714.9 189.9L711.2 188.0L708.7 185.3L707.6 180.8L706.1 175.9L704.5 172.2L699.8 165.4L699.8 162.0L704.0 159.8L707.1 160.1L711.2 162.8L713.3 163.9L716.9 163.5L731.4 167.7L733.0 168.4L736.6 171.4L738.2 172.2L740.2 172.6L744.9 171.4L746.5 171.8L745.9 172.6L746.5 175.2L747.5 177.8L748.5 179.7L749.6 181.2L754.8 184.6L758.4 185.3L765.1 185.3L767.7 186.5L765.1 187.6L765.6 188.4L766.1 189.1L766.7 189.9L767.2 190.2L767.2 193.3L767.7 196.3L768.7 198.5L770.3 200.0L771.8 195.9L775.0 195.5L778.6 198.1L779.6 202.3L780.6 202.7L781.2 203.0L781.7 202.7L782.7 202.3L786.9 197.0L793.6 196.6L806.5 198.9L810.2 197.8L812.2 195.9L816.9 189.9L817.4 188.4L817.9 186.9L819.0 186.1L821.0 186.9L822.1 187.6L824.7 191.4L825.2 191.7L825.2 192.5L825.2 193.3L824.7 193.6L823.1 197.8L822.6 200.0L823.1 202.3L824.7 203.8L826.7 207.9L825.7 211.3L822.6 213.6L816.4 217.3L812.8 218.8L805.5 219.2L804.0 220.0L802.9 222.2L803.4 223.7L810.2 232.8L812.8 233.5L814.3 233.5L815.4 232.8L816.9 232.4L819.0 232.8L822.6 234.7L824.7 235.0L824.7 235.4L824.7 235.8L823.1 236.9L823.1 238.4L823.1 239.5L824.7 241.1L826.2 242.9L827.3 245.2L828.3 248.2L829.3 250.8L830.9 253.1L840.2 262.1L845.4 263.3L850.6 261.8L854.7 258.0L857.3 257.2L863.0 257.2L867.7 255.7L868.7 254.6L868.2 252.3L867.1 250.8L866.1 250.8L865.1 251.2L864.0 250.8L863.5 245.9L866.1 246.3L868.2 247.1L876.5 252.3L875.4 256.5L877.5 258.7L886.3 260.6L888.9 261.8L893.0 265.5L895.1 266.3L898.2 267.0L900.3 268.5L900.8 269.7L901.8 273.0L902.4 274.6L905.5 276.8L907.5 276.4L911.2 273.0L911.2 272.7L911.2 272.3L910.7 272.3L916.4 271.5L922.0 273.4L932.4 279.4L936.0 279.4L941.7 275.7L943.8 277.2L944.8 280.9L944.3 284.3L944.8 287.3L948.5 289.2L944.8 293.7L944.8 299.8L947.4 306.5L950.5 313.7L952.1 320.1L953.1 321.6L954.7 323.1L959.3 323.5L961.4 324.2L963.5 325.7L966.1 329.1L968.1 330.3L970.2 329.9L972.3 329.1L974.4 328.8L976.4 330.3L977.5 331.8L978.0 339.7L979.0 341.9L980.6 345.7L981.1 347.6L983.2 357.4L983.7 361.9L983.2 365.6L977.5 365.6L974.4 366.8L968.7 372.0L964.5 372.4L960.4 371.3L955.7 368.6L954.7 368.6L953.6 368.6L949.5 370.9L943.3 370.2L940.2 372.0L939.7 373.5L939.1 377.7L938.6 379.9L937.1 381.1L932.4 383.7L926.2 391.2L923.1 393.5L918.9 392.4L918.4 402.9L915.3 405.5L910.1 409.7L890.5 417.6L886.3 421.7L882.7 427.4L880.1 434.1L878.5 441.3L878.0 447.3L878.0 448.8L878.0 458.6L877.0 463.5L873.9 468.8L869.7 472.9L865.1 474.8L857.3 474.4L853.7 474.8L851.1 477.0L849.0 480.8L848.0 484.2L846.9 491.0L845.9 494.0L843.3 496.6L840.2 497.0L837.1 496.2L834.0 497.0L831.4 498.9L826.7 507.5L824.2 509.8L796.2 521.1L791.0 520.0L786.9 515.4L784.8 514.3L781.2 515.4L778.6 516.9L775.5 518.8L773.4 519.6L756.8 510.9L750.1 509.0L743.4 510.5L735.6 516.2L734.6 518.4L733.5 522.6L731.4 525.2L726.8 529.7L723.2 535.8L715.9 557.2L713.8 560.2L711.8 563.2L711.2 567.4L706.6 561.4L704.5 546.7L700.9 541.8L698.8 541.8L693.1 543.7L690.5 544.0L687.9 542.9L682.8 539.5L680.2 538.8L675.0 538.8L672.4 538.4L670.8 537.3L669.8 534.6L669.3 531.2L668.3 528.6L665.1 527.5L662.6 527.1L654.3 524.5L651.7 523.0L650.1 522.6L649.1 522.6L646.5 523.7L644.9 524.1L640.8 523.3L638.2 524.8L631.0 538.0L629.4 539.5L626.8 539.9L626.3 539.9L624.2 538.0L621.1 538.8L600.9 535.8L588.0 536.5L580.2 533.1L565.7 522.2L565.7 521.5L565.7 519.6L564.7 518.8L562.1 519.6L562.1 516.9L561.0 516.2L559.5 515.8L557.4 516.6L559.0 514.3L557.9 514.7L556.9 513.9L555.3 512.8L552.2 512.8L551.7 512.0L550.7 510.9L550.2 508.3L549.1 507.5L545.0 507.5L543.9 507.9L538.8 510.9L536.2 511.7L533.1 511.7L529.4 510.9L518.6 504.5L509.8 500.8L506.7 499.6L499.4 493.2L496.3 491.3L490.1 489.5L483.3 485.7L479.7 484.9L473.0 484.6L472.5 484.2L472.0 483.1L470.9 482.3L469.9 482.3L469.4 483.1L468.8 486.1L468.8 487.2L466.8 489.8L465.7 490.2L454.9 493.2L452.3 493.2L452.8 489.8L453.3 486.8L452.3 483.8L451.2 480.8L440.4 479.7L432.1 477.0L429.0 477.4L428.4 477.8L428.4 478.6L428.4 479.7L428.4 480.8L426.4 485.7L426.4 491.7L426.9 498.9L426.9 504.9L423.8 518.8L422.7 521.5L422.7 523.3L422.7 524.5L423.8 526.4L424.3 527.9L424.8 528.2L422.7 532.0L420.2 532.4L412.4 529.4L405.1 528.2L403.1 529.0L402.0 531.2L401.5 533.9L400.0 536.5L399.4 540.7L391.7 547.4L389.1 551.9L388.6 558.0L388.6 565.1L388.0 570.8L387.0 571.5L384.9 573.8L382.3 573.4L381.3 571.9L380.8 570.0L379.2 567.8L378.2 567.8L376.1 568.5L374.6 568.5L374.6 567.4L374.6 565.9L374.1 564.4L373.0 563.6L371.0 564.0L366.8 565.9L364.7 566.6L362.7 565.9L357.0 562.9L353.9 558.7L351.8 560.2L348.2 568.9L346.1 571.5L338.8 574.9L335.7 577.2L334.7 577.5L333.1 577.9L318.6 572.6L298.4 570.4L293.8 568.1L292.2 567.0L290.2 564.0L289.1 562.5L288.6 559.5L289.1 559.1L289.6 558.7L290.7 556.5L291.2 556.1L291.7 556.5L292.2 556.1L292.7 554.6L292.2 553.5L291.7 552.7L290.7 552.3L289.6 551.6L289.1 549.7L286.5 545.9L285.0 544.8L275.7 539.1L272.5 536.5L270.0 534.3L266.8 532.8L261.1 531.2L258.6 528.2L251.3 514.3L248.2 508.7L246.1 507.5L240.9 506.8L237.8 505.7L235.8 503.0L233.2 499.6L231.6 495.5L231.6 491.3L229.0 491.3L226.4 490.2L223.9 488.3L221.3 486.5L219.2 486.1L218.2 485.7L216.1 486.8L214.5 489.1L213.5 493.2L209.9 491.3L205.2 488.3L201.1 484.2L199.0 480.8L199.0 474.4L197.4 470.6L191.2 464.2L187.1 458.2L185.0 456.7L182.4 455.6L173.6 455.2L169.5 453.0L167.4 449.2L165.3 444.7L151.9 426.2L150.3 425.1L145.6 419.5L144.6 417.6L144.6 415.3L144.1 413.4L141.5 412.3L137.4 408.2L135.3 406.3L132.7 405.2L127.5 403.7L125.4 404.0L126.0 407.0L123.4 407.4L114.6 406.3L112.0 405.2L109.4 402.9L104.7 392.0L102.1 389.0L95.4 386.0L92.8 383.3L90.7 380.3L90.2 376.6L89.7 369.4L89.7 365.6L88.7 364.9L87.1 364.9L85.6 364.5L84.0 362.6L83.0 361.1L81.9 359.2L80.9 356.6L80.4 354.0L79.9 349.1L78.8 346.4L77.3 344.9L73.7 343.1L72.1 341.2L72.1 340.4L73.1 338.9L72.1 338.2L71.6 337.8L72.6 335.1L72.6 332.1L71.6 329.9L69.5 328.8L64.8 326.5L62.3 325.0L60.2 323.1L57.6 319.0L56.0 316.0L55.0 313.7L57.1 310.3L62.8 307.7L65.4 305.4L65.4 301.7L65.9 297.1L66.4 294.1L69.5 294.9L70.5 291.5L73.7 285.1L75.2 281.7L75.2 277.6L74.7 276.1L72.6 274.9L66.4 271.5L66.9 269.3L68.0 266.3L67.4 262.9L64.8 260.6L59.7 260.2L57.6 258.0L57.1 258.0L35.3 246.3L34.8 244.8L34.8 242.9L34.8 240.7L33.3 238.4L31.2 236.5L29.1 235.4L27.0 233.5L26.0 230.1L25.5 226.8L26.5 221.5L26.5 218.1L25.0 215.5L23.4 213.2L19.8 209.4L13.1 204.9L11.5 202.3L13.1 199.7L14.6 198.5L15.6 197.4L16.2 194.8L15.6 191.4L14.1 189.5L11.0 186.1L14.6 186.5L21.3 186.9L24.4 188.7L25.0 191.0L25.0 194.8L25.5 196.3L27.0 197.8L29.1 198.5L33.3 198.5L34.3 199.3L34.8 200.0L34.8 201.2L34.3 202.3L33.8 202.3L33.3 202.7L33.3 203.0L32.7 203.4L33.3 204.2L33.3 204.5L35.8 207.2L36.4 207.9L37.4 209.4L37.4 210.6L37.4 211.7L39.5 218.1L41.0 220.4L43.1 220.4L45.2 219.2L45.2 217.0L44.6 214.7L44.1 212.1L44.6 207.9L45.2 205.7L48.3 202.3L48.3 198.5L49.8 197.0L51.4 195.9L52.9 194.0L57.1 186.1L58.6 184.6L63.3 182.3L64.8 180.8L65.4 180.5L66.4 180.5L66.9 180.1L67.4 179.3L67.4 178.6L67.4 177.8L66.9 177.1L67.4 176.3L68.0 175.2L68.5 174.1L69.5 172.9L73.7 169.5L79.3 168.0L90.2 167.3L97.5 168.4L99.5 168.4L101.1 166.9L104.2 162.0L106.3 160.1L108.4 159.4L110.9 159.0L113.5 159.4L114.1 159.0L116.1 157.9L117.7 157.5L118.7 157.9L132.2 166.2L136.8 166.2L138.4 165.0L141.5 162.0L143.6 159.8L144.1 155.6L145.1 146.6L146.7 145.8L147.7 145.5L148.8 145.8L149.8 146.6L151.3 147.0L152.4 147.0L153.9 147.0L155.0 146.6L155.5 146.6L159.1 145.1L166.9 145.5L170.5 142.8L172.6 139.1L177.2 126.6L180.3 127.0L182.4 128.5L185.0 129.6L187.6 128.1L189.2 123.6L190.2 122.1L195.4 118.4L196.4 117.2L196.4 116.5L196.9 116.1L198.5 116.8L199.5 117.6L201.6 121.0L202.6 122.5L205.7 124.0L208.3 123.2L210.9 121.0L213.5 118.0L214.5 117.2L215.6 116.1L215.6 114.6L215.1 113.1L217.1 111.2L219.2 108.6L219.7 105.6L218.2 102.2L223.9 98.8L230.6 97.7L243.5 97.7L246.1 97.3L251.8 95.0L254.9 94.6L261.1 95.4L263.7 95.0L267.9 92.4L268.9 92.4L270.0 92.0L271.0 90.9L271.0 89.7L270.5 87.9L270.5 86.0L271.0 84.1L272.0 82.2L273.6 82.2L275.1 82.6L276.7 82.6L278.2 81.5L280.3 78.5L281.9 77.7L285.0 76.9L290.2 77.7L292.7 77.3L315.0 67.2L317.1 65.7L319.7 61.9L321.2 60.4L326.4 59.3L337.8 60.0L341.9 56.6L342.5 51.0L338.8 48.7L333.7 47.2L330.0 43.8L330.0 41.6L331.1 40.8L331.6 40.1L328.5 38.9L323.8 38.6L322.3 37.4L323.8 35.2L325.9 28.8L329.0 25.4L333.7 24.6L338.8 26.1L339.9 27.3L340.9 28.4L341.9 29.5L343.5 30.7L345.1 30.7L349.2 28.8L354.4 29.1L355.9 28.4L357.0 25.0L358.0 26.9L358.0 28.4L358.5 29.5L360.1 31.4L361.6 32.9L365.8 33.7L367.3 35.2L369.4 37.1L370.4 38.9L371.0 41.2L370.4 44.6L369.4 47.2L367.8 50.2L366.8 52.9L368.4 54.4L376.7 51.0L378.2 51.0L379.2 53.6L378.2 56.6L375.6 62.3L375.1 66.0L376.1 67.9L380.8 69.4L382.9 70.2L388.6 74.3L393.7 75.4L396.9 75.8L399.4 75.1L400.5 73.6L402.0 70.9L404.1 64.9Z" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linejoin="round"/><g transform="translate(351 240) scale(1.6)"><g class="lp "><path d="M0 0C-4-8-13-13-13-23a13 13 0 1 1 26 0c0 10-9 15-13 23z" fill="#ffd60a" stroke="#000" stroke-width="2.2"/><circle cy="-23" r="5" fill="#000"/></g></g><g transform="translate(663 436) scale(1.6)"><g class="lp lp2"><path d="M0 0C-4-8-13-13-13-23a13 13 0 1 1 26 0c0 10-9 15-13 23z" fill="#2997ff" stroke="#000" stroke-width="2.2"/><circle cy="-23" r="5" fill="#000"/></g></g><g transform="translate(538 92) scale(1.6)"><g class="lp lp3"><path d="M0 0C-4-8-13-13-13-23a13 13 0 1 1 26 0c0 10-9 15-13 23z" fill="#ff375f" stroke="#000" stroke-width="2.2"/><circle cy="-23" r="5" fill="#000"/></g></g></svg></div>
+</div>
+  <div class="ctl glass">
+    <div><label class="lbl" for="nick">Tvoje přezdívka</label><input id="nick" maxlength="16" autocomplete="off" placeholder="např. Krombi25"></div>
+    <button class="btn" data-a="create" id="bcreate" disabled>Založit hru</button>
+    <div class="or">nebo se připoj kódem</div>
+    <div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="KÓD" aria-label="Kód místnosti"><button class="btn gh" data-a="join" id="bjoin" disabled>Připojit</button></div>
+    <p id="rmsg">Načítám online hru…</p>
+    <button class="btn gh" data-a="solo">Vyzkoušet s boty</button>
+  </div>
+</section>
+<section id="game" hidden></section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+/* ===== společné jádro: místnosti přes PeerJS, hostitel řídí hru ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],game=$('#game'),lobby=$('#lobby'),rmsg=$('#rmsg'),chip=$('#chip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* nová slova a otázky: prohlížeč hostitele si pamatuje, co už padlo, a znovu to přijde až po vyčerpání všech */
+function fresh(key,items,n){const K='krombi25-seen-'+key,id=x=>JSON.stringify(x);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(seen))seen=[]}catch(e){}
+  const S=new Set(seen);let out=shuffle(items.filter(x=>!S.has(id(x)))).slice(0,n);
+  if(out.length<n){const have=new Set(out.map(id));out=out.concat(shuffle(items.filter(x=>!have.has(id(x)))).slice(0,n-out.length));seen=[]}
+  seen=seen.concat(out.map(id));try{localStorage.setItem(K,JSON.stringify(seen.slice(-1500)))}catch(e){}return out}
+const rid=n=>Array.from({length:n},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
+const COL=['#ff9f0a','#2997ff','#30d158','#ff375f','#bf5af2','#64d2ff','#ffd60a','#ff6b6b'];
+let peer=null,conns=[],hostConn=null,myId=null,isHost=false,list=[],online=false,solo=false,me={},code='',rs='wait',scr='',hostT=0;
+const pres={};
+const mine=()=>solo?'me':myId;
+try{$('#nick').value=localStorage.getItem('kd-nick')||''}catch(e){}
+function lobbyMsg(t,err){rmsg.textContent=t;rmsg.className=err?'err':''}
+function updLobby(){const ok=rs==='ok';$('#bcreate').disabled=!ok;$('#bjoin').disabled=!ok;
+  if(ok)lobbyMsg('Online hra je připravená. Založ hru a pošli kamarádovi kód.');else if(rs==='none')lobbyMsg('Online část se nenačetla. Zkontroluj internet a obnov stránku.',true)}
+(function chk(n){if(window.Peer){rs='ok';updLobby()}else if(n>40){rs='none';updLobby()}else setTimeout(()=>chk(n+1),250)})(0);
+function sendX(d){if(solo||!online){GAME.onX&&GAME.onX(mine(),d,true);return}
+  if(isHost){if(GAME.onX(myId,d,true)===false)return;const m={t:'x',f:myId,d};for(const c of conns)if(c.open)try{c.send(m)}catch(e){}}
+  else if(hostConn&&hostConn.open)hostConn.send({t:'x',d})}
+function setMe(p){for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}
+  if(online&&!solo){if(isHost)broadcast();else if(hostConn&&hostConn.open)hostConn.send({t:'p',p})}render()}
+function broadcast(){list=[[myId,me],...Object.entries(pres)];const msg={t:'l',l:list};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
+/* vyhazování hráčů: hostitel může hráče vyhodit, vyhozený se do stejné místnosti nevrátí, dokud neobnoví stránku */
+const KICKED=new Set();
+/* drobnosti: blikající záložka, když se ve hře něco děje, a konfety pro vítěze */
+(()=>{const top=(s,ids,m)=>{s=s||{};ids=ids||Object.keys(s);const mx=Math.max(0,...ids.map(p=>s[p]||0));return mx>0&&(s[m]||0)===mx};
+  const FUN={turn:(g,m)=>g.ph==='q',tmsg:'📍 Kde to je?',won:(g,m)=>g.ph==='end'&&g.order.length>1&&top(g.sc,g.order,m)};
+  const ME=()=>solo?'me':myId,T0=document.title;let blink=null,L={n:0,g:'',t:false,w:''};
+  const stop=()=>{if(blink){clearInterval(blink);blink=null}document.title=T0};
+  const ping=m=>{if(!document.hidden)return;if(blink)clearInterval(blink);let on=1;document.title=m;blink=setInterval(()=>{on^=1;document.title=on?m:T0},1000)};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)stop()});addEventListener('focus',stop);
+  function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const c=document.createElement('canvas'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight,k=Math.min(1,Math.max(.45,W/900));
+    c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300';c.setAttribute('aria-hidden','true');document.body.appendChild(c);c.width=W*d;c.height=H*d;x.scale(d,d);
+    const C=['#ff453a','#ff9f0a','#ffd60a','#30d158','#64d2ff','#2997ff','#bf5af2','#ff375f'];
+    const P=Array.from({length:150},(_,i)=>{const l=i%2;return{x:l?W*.06:W*.94,y:H*.78,vx:(l?1:-1)*(3+Math.random()*8)*k,vy:-(10+Math.random()*9)*Math.min(1,H/800+.25),r:Math.random()*6.3,vr:(Math.random()-.5)*.35,w:6+Math.random()*6,h:4+Math.random()*5,c:C[i%C.length]}});
+    const t0=performance.now();let pt=t0;(function f(t){const e=t-t0,s=Math.min(3,(t-pt)/16.7);pt=t;x.clearRect(0,0,W,H);x.globalAlpha=Math.max(0,Math.min(1,1-(e-2300)/900));
+      for(const p of P){p.vy+=.33*s;p.vx*=Math.pow(.99,s);p.x+=p.vx*s;p.y+=p.vy*s;p.r+=p.vr*s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.7))+1);x.restore()}
+      if(e<3200)requestAnimationFrame(f);else c.remove()})(t0)}
+  setInterval(()=>{if(!(code||solo)){L={n:0,g:'',t:false,w:L.w};return}
+    let ps=[],g=null;try{ps=players();g=curG()}catch(e){}
+    if(online&&!solo&&L.n>0&&ps.length>L.n)ping('👋 Někdo se připojil!');L.n=ps.length;
+    const gid=g?g.id:'';if(gid&&gid!==L.g)ping('🎮 Hra začala!');L.g=gid;
+    let t=false;try{t=!!(g&&FUN.turn(g,ME()))}catch(e){}if(t&&!L.t)ping(FUN.tmsg||'🔔 Jsi na řadě!');L.t=t;
+    let w='';try{if(g&&FUN.won(g,ME()))w=g.id+':'+(g.rid||g.rnd||'')}catch(e){}if(w&&w!==L.w){L.w=w;confetti();ping(FUN.wmsg||'🏆 Vyhrál jsi!')}},400)})();
+/* pozvánka: odkaz ?k=KÓD vyplní kód místnosti a rovnou připojí (když je přezdívka uložená) */
+(()=>{let k='';try{k=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4)}catch(e){}
+  if(k.length!==4)return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  const ci=document.getElementById('code'),ni=document.getElementById('nick'),bj=document.getElementById('bjoin');if(!ci||!ni||!bj)return;ci.value=k.toUpperCase();
+  const tip='Kamarád tě zve do místnosti '+k.toUpperCase()+'. Napiš přezdívku a klikni na Připojit.';
+  ni.addEventListener('keydown',e=>{if(e.key==='Enter'&&!code&&ci.value){e.preventDefault();e.stopImmediatePropagation();bj.click()}},true);
+  let n=0;const w=setInterval(()=>{n++;if(code||solo){clearInterval(w);return}
+    if(rs==='ok'){clearInterval(w);if(ni.value.trim())enter(k,false);else{lobbyMsg(tip);ni.focus()}}else if(rs==='none'||n>80)clearInterval(w)},150);
+  lobbyMsg(tip)})();
+const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* tlačítko Vyhodit přímo u hráče (jen hostitel, jen online, ne u sebe) */
+const KB=p=>isHost&&online&&!solo&&p&&p.peer&&!p.sameTab&&p.peer!==myId&&!String(p.peer).startsWith('bot')?`<button type="button" class="kk" data-kick="${kesc(p.peer)}" title="Vyhodit hráče">Vyhodit</button>`:'';
+document.addEventListener('click',e=>{const k=e.target.closest('[data-kick]');if(!k)return;e.preventDefault();e.stopPropagation();
+  const pl=players().find(x=>x.peer===k.dataset.kick),nm=pl?pl.presence.nick:'tohohle hráče';if(confirm('Opravdu vyhodit hráče '+nm+'?'))kick(k.dataset.kick)},true);
+function kick(id){if(!isHost||!id||id===myId)return;const cn=conns.find(x=>x.peer===id);if(cn){try{cn.send({t:'kick'})}catch(e){}setTimeout(()=>{try{cn.close()}catch(e){}},400);conns=conns.filter(x=>x!==cn)}delete pres[id];broadcast();render()}
+(()=>{const ch=document.getElementById('chip');if(!ch)return;const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const b=document.createElement('button');b.id='kbtn';b.type='button';b.textContent='👥 Hráči';b.hidden=true;ch.before(b);
+  const pn=document.createElement('div');pn.id='kpan';pn.hidden=true;document.body.appendChild(pn);
+  const draw=()=>{const ps=players().filter(p=>!p.sameTab&&p.peer!==myId);
+    pn.innerHTML=`<div class="kp-in" role="dialog" aria-label="Hráči v místnosti"><b>Hráči v místnosti</b>${ps.length?ps.map(p=>`<div class="kp-r"><span>${kesc(p.presence.nick)}</span><button type="button" data-k="${kesc(p.peer)}">Vyhodit</button></div>`).join(''):'<p>Zatím tu nikdo další není.</p>'}<button type="button" class="kp-x">Zavřít</button></div>`};
+  b.addEventListener('click',()=>{pn.hidden=!pn.hidden;if(!pn.hidden)draw()});
+  pn.addEventListener('click',e=>{const k=e.target.closest('[data-k]');
+    if(k){const nm=k.parentNode.querySelector('span').textContent;if(confirm('Opravdu vyhodit hráče '+nm+'?')){kick(k.dataset.k);setTimeout(draw,60)}return}
+    if(e.target.closest('.kp-x')||e.target===pn)pn.hidden=true});
+  setInterval(()=>{const show=online&&isHost&&!!code;b.hidden=!show;if(!show)pn.hidden=true},400)})();function cleanPatch(p){const o={};if(!p||typeof p!=='object')return o;if(typeof p.nick==='string')o.nick=p.nick.slice(0,16);GAME.clean(p,o);return o}
+function players(){if(solo)return[{peer:'me',presence:me,sameTab:true}];const out=[];
+  for(const [id,pr] of list){if(id===myId)out.push({peer:id,presence:me,sameTab:true});else if(pr&&typeof pr.nick==='string')out.push({peer:id,presence:pr,sameTab:false})}
+  return out.filter(p=>p.presence&&p.presence.nick)}
+const hostP=()=>players().find(p=>p.presence.host===true);
+const validG=g=>!!(g&&typeof g==='object'&&typeof g.id==='string'&&GAME.valid(g));
+function curG(){const h=hostP(),g=h&&h.presence.g;return validG(g)?g:null}
+const av=(n,i)=>`<i class="av" style="background:${COL[i%COL.length]}">${esc(String(n).trim().charAt(0).toUpperCase()||'?')}</i>`;
+function render(){const inGame=!!(code||solo);lobby.hidden=inGame;game.hidden=!inGame;
+  chip.textContent=solo?GAME.soloChip:code?'Místnost '+code.toUpperCase():'';
+  if(!inGame){scr='';return}
+  const ps=players(),h=hostP(),g=curG();
+  if(!h){if(scr!=='nohost'){scr='nohost';game.innerHTML=`<div class="card glass stack pop wait"><h2>Hledám hostitele…</h2><p class="muted">Zkontroluj kód, nebo počkej, až kamarád hru založí.</p><div class="acts"><button class="btn gh" data-a="leave">Zpět</button></div></div>`}return}
+  if(!g){const k='wait'+JSON.stringify(ps.map(p=>[p.peer,p.presence.nick]));if(scr!==k){scr=k;renderWait(ps,h)}return}
+  GAME.render(g,ps)}
+function renderWait(ps,h){const host=!!me.host,enough=solo||ps.length>=GAME.min;
+  const pl=ps.map((p,i)=>`<li>${av(p.presence.nick,i)}${esc(p.presence.nick)}${p.sameTab?' (ty)':''}<small>${p.presence.host?'hostitel':GAME.role(i)}</small>${KB(p)}</li>`).join('');
+  game.innerHTML=`<div class="card glass stack pop wait">${solo?GAME.soloIntro:`<div><span class="lbl">Kód místnosti</span><div class="code">${esc(code.toUpperCase())}</div></div>
+  <div class="acts"><button class="btn gh" data-a="copy">Zkopírovat kód</button><button class="btn gh" data-a="link">Zkopírovat odkaz</button></div>
+  <div><span class="lbl">Hráči (${ps.length})</span><ul class="pl">${pl}</ul></div>`}
+  ${host?`${enough?'':`<p class="muted" style="font-size:15px">${GAME.needMsg}</p>`}<div class="acts"><button class="btn" data-a="start" ${enough?'':'disabled'}>Spustit hru</button><button class="btn gh" data-a="leave">Odejít</button></div>`
+  :`<p class="muted">Čekáme, až ${esc(h.presence.nick)} spustí hru…</p><div class="acts"><button class="btn gh" data-a="leave">Odejít</button></div>`}</div>`}
+setInterval(()=>{const g=curG();if(g)GAME.tick(g,players())},100);
+/* záložní cesta přes TURN server (Metered), když se hráči nespojí napřímo */
+const PCFG={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.relay.metered.ca:80'},{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],username:'cb3e669f63f1e2a5a1d4d94f',credential:'7un6A28cvavB8yV7'}]}};
+function enter(c,host,tries){if(!host&&KICKED.has(String(c).toLowerCase())){lobbyMsg('Z téhle místnosti tě hostitel vyhodil. Obnov stránku, jestli se chceš vrátit.',true);return}const nick=$('#nick').value.trim().slice(0,16);
+  if(!nick){lobbyMsg('Nejdřív napiš přezdívku.',true);$('#nick').focus();return}
+  try{localStorage.setItem('kd-nick',nick)}catch(e){}
+  if(!window.Peer){lobbyMsg('Online část se nenačetla. Obnov stránku.',true);return}
+  lobbyMsg(host?'Zakládám místnost…':'Připojuji se ke kamarádovi…');
+  const pr=host?new Peer(GAME.pfx+c,PCFG):new Peer(PCFG);peer=pr;
+  pr.on('open',id=>{myId=id;online=true;isHost=host;me=host?{nick,host:true}:{nick};
+    if(host){code=c;list=[[myId,me]];render();
+      pr.on('connection',cn=>{conns.push(cn);
+        cn.on('data',d=>{if(d&&d.t==='x'&&GAME.onX&&d.d&&typeof d.d==='object'){if(GAME.onX(cn.peer,d.d,true)===false)return;const m={t:'x',f:cn.peer,d:d.d};for(const c of conns)if(c!==cn&&c.open)try{c.send(m)}catch(e){}return}
+        if(d&&d.t==='p'){const o=pres[cn.peer]=Object.assign(pres[cn.peer]||{},cleanPatch(d.p));for(const k in o)if(o[k]===null)delete o[k];broadcast();render()}});
+        cn.on('close',()=>{conns=conns.filter(x=>x!==cn);delete pres[cn.peer];broadcast();render()})})}
+    else{const cn=pr.connect(GAME.pfx+c,{reliable:true});hostConn=cn;const cto=setTimeout(()=>{if(!code&&peer===pr){try{pr.destroy()}catch(e){}peer=null;hostConn=null;online=false;lobbyMsg('Nepodařilo se spojit s hostitelem. Často se to stává na mobilních datech nebo na wifi ve vlaku či ve škole. Zkuste být oba na normální wifi.',true)}},15000);cn.on('open',()=>clearTimeout(cto));cn.on('data',d=>{if(d&&d.t==='kick'){KICKED.add(String(c).toLowerCase());leave();lobbyMsg('Hostitel tě vyhodil z místnosti.',true)}});
+      cn.on('open',()=>{code=c;list=[[myId,me]];cn.send({t:'p',p:me});render()});
+      cn.on('data',d=>{if(d&&d.t==='x'&&GAME.onX&&typeof d.f==='string'&&d.d&&typeof d.d==='object'){GAME.onX(d.f,d.d,false);return}
+        if(d&&d.t==='l'&&Array.isArray(d.l)){list=d.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]&&typeof x[1]==='object').slice(0,12);render()}});
+      cn.on('close',()=>{if(code){leave();lobbyMsg('Hostitel ukončil hru nebo se odpojil.',true)}})}});
+  pr.on('error',e=>{const t=e&&e.type;if(t==='unavailable-id'&&host&&(tries||0)<5){pr.destroy();return enter(rid(4),true,(tries||0)+1)}
+    if(code&&t!=='peer-unavailable')return;pr.destroy();peer=null;online=false;
+    lobbyMsg(t==='peer-unavailable'?'Místnost s tímhle kódem neexistuje. Zkontroluj kód.':'Připojení se nepovedlo. Zkus to znovu.',true)})}
+function leave(){if(peer)try{peer.destroy()}catch(e){};peer=null;hostConn=null;conns=[];for(const k in pres)delete pres[k];list=[];online=false;isHost=false;code='';solo=false;me={};scr='';render();updLobby()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='create')enter(rid(4),true);
+  else if(a==='join'){const c=$('#code').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<4){lobbyMsg('Kód má čtyři znaky.',true);$('#code').focus();return}enter(c,false)}
+  else if(a==='solo'){solo=true;myId='me';me={nick:$('#nick').value.trim().slice(0,16)||'Hráč',host:true};render()}
+  else if(a==='leave')leave();
+  else if(a==='copy')navigator.clipboard.writeText(code.toUpperCase()).then(()=>b.textContent='Zkopírováno',()=>b.textContent='Kód: '+code.toUpperCase());
+  else if(a==='link')navigator.clipboard.writeText((location.origin+location.pathname+'?k='+code.toUpperCase())).then(()=>b.textContent='Odkaz zkopírován',()=>{});
+  else if(a==='start')GAME.start(null);
+  else if(a==='again')GAME.start(curG())});
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bjoin').click()});
+$('#nick').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#bcreate').disabled)$('#bcreate').click()});
+
+/* ===== Kde to je? ===== */
+const TQ=20000,TR=7000,NQ=8,KM=222.9,CL=Math.cos(49.8*Math.PI/180),MW=1000,MH=602;
+const prj=(la,lo)=>[(lo-12)*CL*KM,(51.15-la)*KM];
+const inv=(x,y)=>[51.15-y/KM,12+x/(CL*KM)];
+const dist=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))};
+const score=d=>Math.round(1000*Math.exp(-d/35));
+const CZP="M404.1 64.9L407.2 64.9L412.4 63.8L429.0 64.9L429.5 63.0L429.0 55.1L429.0 54.4L429.0 53.6L429.0 52.5L429.5 51.7L431.0 50.2L431.6 49.1L431.0 42.7L429.0 39.3L426.4 37.4L425.9 35.2L426.9 34.4L427.4 33.7L428.4 33.3L429.0 33.3L431.0 31.8L431.6 30.7L432.1 28.8L435.2 31.4L442.4 32.9L443.5 35.2L445.0 36.7L447.1 37.8L448.6 37.4L449.2 35.2L450.7 32.2L452.3 31.0L453.8 31.8L454.9 35.2L455.9 38.2L464.2 38.6L468.3 40.4L470.4 43.8L470.4 46.1L468.8 48.3L467.8 52.5L468.3 55.9L469.9 59.6L471.4 63.4L473.0 65.7L476.1 67.9L478.7 69.0L480.8 70.9L482.3 75.1L482.3 77.3L481.8 79.6L481.8 81.5L482.8 83.3L484.9 84.1L486.5 82.6L488.0 80.0L489.0 78.5L495.3 78.1L523.7 87.9L525.8 89.0L527.4 91.6L528.4 92.8L530.0 93.1L541.9 90.5L545.5 90.9L546.0 92.4L546.5 93.5L553.8 105.9L554.8 106.3L558.4 105.9L567.3 102.9L569.3 103.3L571.4 105.2L573.5 108.6L574.5 111.6L575.5 114.6L575.0 117.2L573.0 119.1L572.4 119.9L572.4 120.2L572.4 121.0L573.0 121.7L579.2 120.6L588.0 112.3L594.2 112.7L598.3 116.1L600.9 117.2L603.0 116.8L605.1 114.6L606.1 111.6L607.1 109.3L608.7 108.9L613.9 108.9L618.5 110.4L623.2 112.7L635.6 125.5L636.7 129.6L632.0 131.5L633.0 133.4L633.0 134.2L632.5 134.5L632.0 136.0L631.5 137.2L631.5 138.7L631.5 140.2L632.0 140.2L630.4 141.7L627.3 144.7L626.3 146.6L623.7 147.0L619.0 145.8L617.0 146.6L615.9 149.2L613.9 151.1L611.3 152.6L608.7 154.5L608.2 154.9L606.6 155.6L606.1 155.6L606.6 158.2L606.6 159.0L604.0 158.2L603.0 161.6L604.0 165.8L608.7 166.5L610.8 172.2L611.3 173.7L613.4 175.2L614.4 174.8L615.4 174.1L617.0 173.3L623.7 173.3L624.7 174.1L625.8 175.9L626.3 178.2L625.8 180.1L626.3 182.0L628.9 185.3L635.1 187.6L638.7 189.9L640.3 192.9L644.4 199.3L646.5 202.3L648.1 205.7L652.7 210.2L654.3 214.3L655.8 221.9L656.9 224.5L659.4 227.9L664.6 232.4L670.3 235.8L676.5 235.0L680.7 229.0L683.8 226.8L685.9 224.5L687.4 221.5L690.0 217.3L693.1 214.7L696.2 214.3L698.8 214.3L700.4 214.0L702.4 213.6L703.5 212.4L706.1 209.1L707.6 207.9L709.2 207.9L711.8 208.7L712.8 208.7L713.3 207.9L713.3 205.3L713.8 204.5L715.9 204.5L716.4 205.3L717.5 206.4L719.0 209.1L720.6 209.4L721.6 207.6L721.1 204.5L719.5 202.3L719.0 196.6L717.5 192.9L714.9 189.9L711.2 188.0L708.7 185.3L707.6 180.8L706.1 175.9L704.5 172.2L699.8 165.4L699.8 162.0L704.0 159.8L707.1 160.1L711.2 162.8L713.3 163.9L716.9 163.5L731.4 167.7L733.0 168.4L736.6 171.4L738.2 172.2L740.2 172.6L744.9 171.4L746.5 171.8L745.9 172.6L746.5 175.2L747.5 177.8L748.5 179.7L749.6 181.2L754.8 184.6L758.4 185.3L765.1 185.3L767.7 186.5L765.1 187.6L765.6 188.4L766.1 189.1L766.7 189.9L767.2 190.2L767.2 193.3L767.7 196.3L768.7 198.5L770.3 200.0L771.8 195.9L775.0 195.5L778.6 198.1L779.6 202.3L780.6 202.7L781.2 203.0L781.7 202.7L782.7 202.3L786.9 197.0L793.6 196.6L806.5 198.9L810.2 197.8L812.2 195.9L816.9 189.9L817.4 188.4L817.9 186.9L819.0 186.1L821.0 186.9L822.1 187.6L824.7 191.4L825.2 191.7L825.2 192.5L825.2 193.3L824.7 193.6L823.1 197.8L822.6 200.0L823.1 202.3L824.7 203.8L826.7 207.9L825.7 211.3L822.6 213.6L816.4 217.3L812.8 218.8L805.5 219.2L804.0 220.0L802.9 222.2L803.4 223.7L810.2 232.8L812.8 233.5L814.3 233.5L815.4 232.8L816.9 232.4L819.0 232.8L822.6 234.7L824.7 235.0L824.7 235.4L824.7 235.8L823.1 236.9L823.1 238.4L823.1 239.5L824.7 241.1L826.2 242.9L827.3 245.2L828.3 248.2L829.3 250.8L830.9 253.1L840.2 262.1L845.4 263.3L850.6 261.8L854.7 258.0L857.3 257.2L863.0 257.2L867.7 255.7L868.7 254.6L868.2 252.3L867.1 250.8L866.1 250.8L865.1 251.2L864.0 250.8L863.5 245.9L866.1 246.3L868.2 247.1L876.5 252.3L875.4 256.5L877.5 258.7L886.3 260.6L888.9 261.8L893.0 265.5L895.1 266.3L898.2 267.0L900.3 268.5L900.8 269.7L901.8 273.0L902.4 274.6L905.5 276.8L907.5 276.4L911.2 273.0L911.2 272.7L911.2 272.3L910.7 272.3L916.4 271.5L922.0 273.4L932.4 279.4L936.0 279.4L941.7 275.7L943.8 277.2L944.8 280.9L944.3 284.3L944.8 287.3L948.5 289.2L944.8 293.7L944.8 299.8L947.4 306.5L950.5 313.7L952.1 320.1L953.1 321.6L954.7 323.1L959.3 323.5L961.4 324.2L963.5 325.7L966.1 329.1L968.1 330.3L970.2 329.9L972.3 329.1L974.4 328.8L976.4 330.3L977.5 331.8L978.0 339.7L979.0 341.9L980.6 345.7L981.1 347.6L983.2 357.4L983.7 361.9L983.2 365.6L977.5 365.6L974.4 366.8L968.7 372.0L964.5 372.4L960.4 371.3L955.7 368.6L954.7 368.6L953.6 368.6L949.5 370.9L943.3 370.2L940.2 372.0L939.7 373.5L939.1 377.7L938.6 379.9L937.1 381.1L932.4 383.7L926.2 391.2L923.1 393.5L918.9 392.4L918.4 402.9L915.3 405.5L910.1 409.7L890.5 417.6L886.3 421.7L882.7 427.4L880.1 434.1L878.5 441.3L878.0 447.3L878.0 448.8L878.0 458.6L877.0 463.5L873.9 468.8L869.7 472.9L865.1 474.8L857.3 474.4L853.7 474.8L851.1 477.0L849.0 480.8L848.0 484.2L846.9 491.0L845.9 494.0L843.3 496.6L840.2 497.0L837.1 496.2L834.0 497.0L831.4 498.9L826.7 507.5L824.2 509.8L796.2 521.1L791.0 520.0L786.9 515.4L784.8 514.3L781.2 515.4L778.6 516.9L775.5 518.8L773.4 519.6L756.8 510.9L750.1 509.0L743.4 510.5L735.6 516.2L734.6 518.4L733.5 522.6L731.4 525.2L726.8 529.7L723.2 535.8L715.9 557.2L713.8 560.2L711.8 563.2L711.2 567.4L706.6 561.4L704.5 546.7L700.9 541.8L698.8 541.8L693.1 543.7L690.5 544.0L687.9 542.9L682.8 539.5L680.2 538.8L675.0 538.8L672.4 538.4L670.8 537.3L669.8 534.6L669.3 531.2L668.3 528.6L665.1 527.5L662.6 527.1L654.3 524.5L651.7 523.0L650.1 522.6L649.1 522.6L646.5 523.7L644.9 524.1L640.8 523.3L638.2 524.8L631.0 538.0L629.4 539.5L626.8 539.9L626.3 539.9L624.2 538.0L621.1 538.8L600.9 535.8L588.0 536.5L580.2 533.1L565.7 522.2L565.7 521.5L565.7 519.6L564.7 518.8L562.1 519.6L562.1 516.9L561.0 516.2L559.5 515.8L557.4 516.6L559.0 514.3L557.9 514.7L556.9 513.9L555.3 512.8L552.2 512.8L551.7 512.0L550.7 510.9L550.2 508.3L549.1 507.5L545.0 507.5L543.9 507.9L538.8 510.9L536.2 511.7L533.1 511.7L529.4 510.9L518.6 504.5L509.8 500.8L506.7 499.6L499.4 493.2L496.3 491.3L490.1 489.5L483.3 485.7L479.7 484.9L473.0 484.6L472.5 484.2L472.0 483.1L470.9 482.3L469.9 482.3L469.4 483.1L468.8 486.1L468.8 487.2L466.8 489.8L465.7 490.2L454.9 493.2L452.3 493.2L452.8 489.8L453.3 486.8L452.3 483.8L451.2 480.8L440.4 479.7L432.1 477.0L429.0 477.4L428.4 477.8L428.4 478.6L428.4 479.7L428.4 480.8L426.4 485.7L426.4 491.7L426.9 498.9L426.9 504.9L423.8 518.8L422.7 521.5L422.7 523.3L422.7 524.5L423.8 526.4L424.3 527.9L424.8 528.2L422.7 532.0L420.2 532.4L412.4 529.4L405.1 528.2L403.1 529.0L402.0 531.2L401.5 533.9L400.0 536.5L399.4 540.7L391.7 547.4L389.1 551.9L388.6 558.0L388.6 565.1L388.0 570.8L387.0 571.5L384.9 573.8L382.3 573.4L381.3 571.9L380.8 570.0L379.2 567.8L378.2 567.8L376.1 568.5L374.6 568.5L374.6 567.4L374.6 565.9L374.1 564.4L373.0 563.6L371.0 564.0L366.8 565.9L364.7 566.6L362.7 565.9L357.0 562.9L353.9 558.7L351.8 560.2L348.2 568.9L346.1 571.5L338.8 574.9L335.7 577.2L334.7 577.5L333.1 577.9L318.6 572.6L298.4 570.4L293.8 568.1L292.2 567.0L290.2 564.0L289.1 562.5L288.6 559.5L289.1 559.1L289.6 558.7L290.7 556.5L291.2 556.1L291.7 556.5L292.2 556.1L292.7 554.6L292.2 553.5L291.7 552.7L290.7 552.3L289.6 551.6L289.1 549.7L286.5 545.9L285.0 544.8L275.7 539.1L272.5 536.5L270.0 534.3L266.8 532.8L261.1 531.2L258.6 528.2L251.3 514.3L248.2 508.7L246.1 507.5L240.9 506.8L237.8 505.7L235.8 503.0L233.2 499.6L231.6 495.5L231.6 491.3L229.0 491.3L226.4 490.2L223.9 488.3L221.3 486.5L219.2 486.1L218.2 485.7L216.1 486.8L214.5 489.1L213.5 493.2L209.9 491.3L205.2 488.3L201.1 484.2L199.0 480.8L199.0 474.4L197.4 470.6L191.2 464.2L187.1 458.2L185.0 456.7L182.4 455.6L173.6 455.2L169.5 453.0L167.4 449.2L165.3 444.7L151.9 426.2L150.3 425.1L145.6 419.5L144.6 417.6L144.6 415.3L144.1 413.4L141.5 412.3L137.4 408.2L135.3 406.3L132.7 405.2L127.5 403.7L125.4 404.0L126.0 407.0L123.4 407.4L114.6 406.3L112.0 405.2L109.4 402.9L104.7 392.0L102.1 389.0L95.4 386.0L92.8 383.3L90.7 380.3L90.2 376.6L89.7 369.4L89.7 365.6L88.7 364.9L87.1 364.9L85.6 364.5L84.0 362.6L83.0 361.1L81.9 359.2L80.9 356.6L80.4 354.0L79.9 349.1L78.8 346.4L77.3 344.9L73.7 343.1L72.1 341.2L72.1 340.4L73.1 338.9L72.1 338.2L71.6 337.8L72.6 335.1L72.6 332.1L71.6 329.9L69.5 328.8L64.8 326.5L62.3 325.0L60.2 323.1L57.6 319.0L56.0 316.0L55.0 313.7L57.1 310.3L62.8 307.7L65.4 305.4L65.4 301.7L65.9 297.1L66.4 294.1L69.5 294.9L70.5 291.5L73.7 285.1L75.2 281.7L75.2 277.6L74.7 276.1L72.6 274.9L66.4 271.5L66.9 269.3L68.0 266.3L67.4 262.9L64.8 260.6L59.7 260.2L57.6 258.0L57.1 258.0L35.3 246.3L34.8 244.8L34.8 242.9L34.8 240.7L33.3 238.4L31.2 236.5L29.1 235.4L27.0 233.5L26.0 230.1L25.5 226.8L26.5 221.5L26.5 218.1L25.0 215.5L23.4 213.2L19.8 209.4L13.1 204.9L11.5 202.3L13.1 199.7L14.6 198.5L15.6 197.4L16.2 194.8L15.6 191.4L14.1 189.5L11.0 186.1L14.6 186.5L21.3 186.9L24.4 188.7L25.0 191.0L25.0 194.8L25.5 196.3L27.0 197.8L29.1 198.5L33.3 198.5L34.3 199.3L34.8 200.0L34.8 201.2L34.3 202.3L33.8 202.3L33.3 202.7L33.3 203.0L32.7 203.4L33.3 204.2L33.3 204.5L35.8 207.2L36.4 207.9L37.4 209.4L37.4 210.6L37.4 211.7L39.5 218.1L41.0 220.4L43.1 220.4L45.2 219.2L45.2 217.0L44.6 214.7L44.1 212.1L44.6 207.9L45.2 205.7L48.3 202.3L48.3 198.5L49.8 197.0L51.4 195.9L52.9 194.0L57.1 186.1L58.6 184.6L63.3 182.3L64.8 180.8L65.4 180.5L66.4 180.5L66.9 180.1L67.4 179.3L67.4 178.6L67.4 177.8L66.9 177.1L67.4 176.3L68.0 175.2L68.5 174.1L69.5 172.9L73.7 169.5L79.3 168.0L90.2 167.3L97.5 168.4L99.5 168.4L101.1 166.9L104.2 162.0L106.3 160.1L108.4 159.4L110.9 159.0L113.5 159.4L114.1 159.0L116.1 157.9L117.7 157.5L118.7 157.9L132.2 166.2L136.8 166.2L138.4 165.0L141.5 162.0L143.6 159.8L144.1 155.6L145.1 146.6L146.7 145.8L147.7 145.5L148.8 145.8L149.8 146.6L151.3 147.0L152.4 147.0L153.9 147.0L155.0 146.6L155.5 146.6L159.1 145.1L166.9 145.5L170.5 142.8L172.6 139.1L177.2 126.6L180.3 127.0L182.4 128.5L185.0 129.6L187.6 128.1L189.2 123.6L190.2 122.1L195.4 118.4L196.4 117.2L196.4 116.5L196.9 116.1L198.5 116.8L199.5 117.6L201.6 121.0L202.6 122.5L205.7 124.0L208.3 123.2L210.9 121.0L213.5 118.0L214.5 117.2L215.6 116.1L215.6 114.6L215.1 113.1L217.1 111.2L219.2 108.6L219.7 105.6L218.2 102.2L223.9 98.8L230.6 97.7L243.5 97.7L246.1 97.3L251.8 95.0L254.9 94.6L261.1 95.4L263.7 95.0L267.9 92.4L268.9 92.4L270.0 92.0L271.0 90.9L271.0 89.7L270.5 87.9L270.5 86.0L271.0 84.1L272.0 82.2L273.6 82.2L275.1 82.6L276.7 82.6L278.2 81.5L280.3 78.5L281.9 77.7L285.0 76.9L290.2 77.7L292.7 77.3L315.0 67.2L317.1 65.7L319.7 61.9L321.2 60.4L326.4 59.3L337.8 60.0L341.9 56.6L342.5 51.0L338.8 48.7L333.7 47.2L330.0 43.8L330.0 41.6L331.1 40.8L331.6 40.1L328.5 38.9L323.8 38.6L322.3 37.4L323.8 35.2L325.9 28.8L329.0 25.4L333.7 24.6L338.8 26.1L339.9 27.3L340.9 28.4L341.9 29.5L343.5 30.7L345.1 30.7L349.2 28.8L354.4 29.1L355.9 28.4L357.0 25.0L358.0 26.9L358.0 28.4L358.5 29.5L360.1 31.4L361.6 32.9L365.8 33.7L367.3 35.2L369.4 37.1L370.4 38.9L371.0 41.2L370.4 44.6L369.4 47.2L367.8 50.2L366.8 52.9L368.4 54.4L376.7 51.0L378.2 51.0L379.2 53.6L378.2 56.6L375.6 62.3L375.1 66.0L376.1 67.9L380.8 69.4L382.9 70.2L388.6 74.3L393.7 75.4L396.9 75.8L399.4 75.1L400.5 73.6L402.0 70.9L404.1 64.9Z";
+/* místa: [název, druh, zem. šířka, zem. délka, 1 = velké město] · druh m město, h hrad/zámek, p příroda, z zajímavost */
+const PL=[
+['Praha','m',50.0755,14.4378,1],['Brno','m',49.1951,16.6068,1],['Ostrava','m',49.8209,18.2625,1],['Plzeň','m',49.7384,13.3736,1],['Liberec','m',50.7663,15.0543,1],
+['Olomouc','m',49.5938,17.2509,1],['České Budějovice','m',48.9745,14.4743,1],['Hradec Králové','m',50.2092,15.8328,1],['Ústí nad Labem','m',50.6607,14.0323,1],['Pardubice','m',50.0343,15.7812,1],
+['Zlín','m',49.2265,17.6707,1],['Jihlava','m',49.3961,15.5912,1],['Karlovy Vary','m',50.2319,12.8720,1],['Opava','m',49.9387,17.9026,1],['Kladno','m',50.1473,14.1029,1],
+['Most','m',50.5030,13.6362,1],['Frýdek-Místek','m',49.6880,18.3500,1],['Teplice','m',50.6404,13.8245,1],['Karviná','m',49.8540,18.5417,1],['Děčín','m',50.7821,14.2148,1],
+['Chomutov','m',50.4605,13.4178,1],['Mladá Boleslav','m',50.4114,14.9032,1],['Prostějov','m',49.4719,17.1118,1],['Přerov','m',49.4554,17.4509,1],['Jablonec nad Nisou','m',50.7243,15.1711,1],
+['Třebíč','m',49.2149,15.8817,1],['Cheb','m',50.0796,12.3739,1],['Tábor','m',49.4144,14.6578,1],['Znojmo','m',48.8555,16.0488,1],['Havířov','m',49.7798,18.4369,1],
+['Kolín','m',50.0281,15.2006,0],['Mikulov','m',48.8056,16.6378,0],['Litomyšl','m',49.8721,16.3106,0],['Telč','m',49.1842,15.4528,0],['Písek','m',49.3088,14.1475,0],
+['Příbram','m',49.6899,14.0104,0],['Šumperk','m',49.9653,16.9706,0],['Trutnov','m',50.5610,15.9127,0],['Náchod','m',50.4167,16.1630,0],['Uherské Hradiště','m',49.0697,17.4597,0],
+['Hodonín','m',48.8489,17.1324,0],['Břeclav','m',48.7590,16.8820,0],['Aš','m',50.2239,12.1950,0],['Domažlice','m',49.4405,12.9298,0],['Klatovy','m',49.3955,13.2951,0],
+['Vsetín','m',49.3387,17.9962,0],['Rožnov pod Radhoštěm','m',49.4585,18.1430,0],['Třinec','m',49.6776,18.6708,0],['Mariánské Lázně','m',49.9646,12.7012,0],['Jindřichův Hradec','m',49.1441,15.0030,0],
+['Strakonice','m',49.2614,13.9024,0],['Žďár nad Sázavou','m',49.5627,15.9393,0],['Havlíčkův Brod','m',49.6078,15.5807,0],['Nymburk','m',50.1861,15.0417,0],
+['Karlštejn','h',49.9393,14.1882],['Český Krumlov','h',48.8127,14.3156],['Hluboká nad Vltavou','h',49.0518,14.4342],['Lednice','h',48.8016,16.8032],['Křivoklát','h',50.0380,13.8717],
+['Pernštejn','h',49.4512,16.3178],['Bouzov','h',49.7044,16.8925],['Trosky','h',50.5165,15.2306],['Kokořín','h',50.4331,14.5772],['Bezděz','h',50.5386,14.7207],
+['Konopiště','h',49.7797,14.6568],['Zvíkov','h',49.4387,14.1923],['Rabí','h',49.2786,13.6178],['Buchlov','h',49.1069,17.3111],['Kroměříž (zámek)','h',49.3010,17.3931],
+['Orlík','h',49.5131,14.1706],['Loket','h',50.1863,12.7539],['Kost','h',50.4906,15.1352],['Hukvaldy','h',49.6233,18.2222],
+['Sněžka','p',50.7360,15.7398],['Lysá hora','p',49.5460,18.4479],['Praděd','p',50.0833,17.2311],['Ještěd','p',50.7323,14.9848],['Říp','p',50.3868,14.2903],
+['Pravčická brána','p',50.8847,14.2818],['Propast Macocha','p',49.3732,16.7296],['Lipno','p',48.6330,14.2246],['Klínovec','p',50.3964,12.9677],['Adršpašské skály','p',50.6157,16.1188],
+['Plechý (Šumava)','p',48.7715,13.8548],['Machovo jezero','p',50.5830,14.6500],['Králický Sněžník','p',50.2075,16.8478],['Radhošť','p',49.4919,18.2183],['Boubín','p',48.9944,13.8164],
+['Velká Amerika','p',49.9603,14.1840],
+['Jaderná elektrárna Temelín','z',49.1801,14.3761],['Jaderná elektrárna Dukovany','z',49.0853,16.1488],['Kutná Hora (chrám sv. Barbory)','z',49.9466,15.2629],['Velehrad','z',49.1053,17.3942],['Slavkov u Brna','z',49.1533,16.8765],
+['Terezín','z',50.5108,14.1503],['Safari Park Dvůr Králové','z',50.4320,15.7966],['Boží Dar','z',50.4097,12.9244]];
+const TY={m:'Město',h:'Hrad a zámek',p:'Příroda',z:'Zajímavost'},TE={m:'🏙️',h:'🏰',p:'⛰️',z:'📍'};
+const LV={1:['🏙️','Velká města','Krajská a největší města. Na rozjezd.'],2:['🏰','Hrady a příroda','Hrady, zámky, hory, skály a známá místa.'],3:['🎲','Mix','Všechno dohromady, i menší města.']};
+const pool=l=>PL.map((p,i)=>i).filter(i=>l===3||(l===1?PL[i][1]==='m'&&PL[i][4]===1:PL[i][1]!=='m'));
+const BOTS=[['bot1','Pepa'],['bot2','Bára'],['bot3','Tonda']];
+let botP={},phKey='',phStart=0;
+const nmOf=(g,p)=>(g.nm&&g.nm[p])||'Hráč';
+const here=(p,ps)=>p.startsWith('bot')||ps.some(x=>x.peer===p);
+const myPk=g=>me.pk&&me.pk.g===g.id&&me.pk.tn===g.qi?me.pk:null;
+function pinOf(g,p,ps){if(p.startsWith('bot')){const b=botP[p];return b&&b.tn===g.qi&&Date.now()>=b.at?{x:b.x,y:b.y,ok:1}:null}
+  const pl=ps.find(x=>x.peer===p),k=pl&&pl.presence.pk;return k&&k.g===g.id&&k.tn===g.qi?k:null}
+function planBots(g){botP={};const q=PL[g.qs[g.qi]];for(const p of g.order)if(p.startsWith('bot')){
+  const d=4+Math.pow(Math.random(),1.7)*120,a=Math.random()*Math.PI*2,la=q[2]+d*Math.cos(a)/111,lo=q[3]+d*Math.sin(a)/(111*Math.cos(q[2]*Math.PI/180)),[x,y]=prj(la,lo);
+  botP[p]={tn:g.qi,at:Date.now()+3000+Math.random()*13000,x:+Math.max(5,Math.min(MW-5,x)).toFixed(1),y:+Math.max(5,Math.min(MH-5,y)).toFixed(1)}}}
+const GRAT=[13,14,15,16,17,18].map(l=>{const x=prj(50,l)[0].toFixed(1);return `<line class="grat" x1="${x}" y1="0" x2="${x}" y2="${MH}"/>`}).join('')+[49,50,51].map(l=>{const y=prj(l,15)[1].toFixed(1);return `<line class="grat" x1="0" y1="${y}" x2="${MW}" y2="${y}"/>`}).join('');
+const NBL=[['NĚMECKO',50.97,12.55],['POLSKO',50.97,16.75],['RAKOUSKO',48.5,16.25],['SLOVENSKO',48.66,18.05]].map(([t,la,lo])=>{const [x,y]=prj(la,lo);return `<text class="nb" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${t}</text>`}).join('');
+const PIN='M0 0C-4-8-13-13-13-23a13 13 0 1 1 26 0c0 10-9 15-13 23z';
+const pinSvg=(x,y,c,t,s,cls)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="pin ${cls||''}"><path d="${PIN}" fill="${c}"/><text y="-18">${esc(t)}</text></g></g>`;
+addEventListener('resize',()=>{const g=curG();if(g&&g.ph!=='end'){$('#gp')&&($('#gp').dataset.v='');render()}});
+const GAME={pfx:'krombi25-kdetoje-',min:2,soloChip:'Zkouška s boty',
+  role:()=>'hráč',needMsg:'Kde to je? potřebuje aspoň dva hráče. Pošli kamarádovi kód.',
+  soloIntro:'<h2>Zkouška s boty</h2><p class="muted">Zahraj si s Pepou, Bárou a Tondou. Občas se trefí skoro přesně, jindy střelí vedle. S kamarády je to větší legrace.</p>',
+  clean(p,o){if(p.pk===null)o.pk=null;else if(p.pk&&typeof p.pk==='object'){const x=+p.pk.x,y=+p.pk.y;if(isFinite(x)&&isFinite(y))o.pk={g:String(p.pk.g).slice(0,12),tn:+p.pk.tn|0,x:Math.max(0,Math.min(MW,x)),y:Math.max(0,Math.min(MH,y)),ok:p.pk.ok?1:0}}},
+  valid:g=>Array.isArray(g.order)&&g.order.length>0&&['lvl','q','rev','end'].includes(g.ph)&&Number.isInteger(g.qi)&&!!g.sc&&typeof g.sc==='object'&&Array.isArray(g.qs)&&(g.ph==='lvl'||g.qs.length>0&&g.qs.every(i=>PL[i])),
+  start(){const ps=players().slice(0,8),order=ps.map(p=>p.peer),sc={},nm={};for(const p of ps)nm[p.peer]=String(p.presence.nick).slice(0,16);
+    if(solo)for(const [id,n] of BOTS){order.push(id);nm[id]=n}
+    for(const p of order)sc[p]=0;hostT=Date.now();botP={};setMe({pk:null,g:{id:rid(6),order,nm,sc,ph:'lvl',lvl:0,qs:[],qi:0,res:{}}})},
+  onX(){return false},
+  tick(g,ps){const lim=g.ph==='q'?TQ:g.ph==='rev'?TR:0,tm=$('#tm');
+    if(tm){tm.hidden=!lim;if(lim){const left=Math.max(0,lim-(Date.now()-phStart));tm.style.setProperty('--p',left/lim);tm.classList.toggle('low',g.ph==='q'&&left<5000);const v=Math.ceil(left/1000);if(tm.firstChild.textContent!=v)tm.firstChild.textContent=v}}
+    if(!me.host)return;const now=Date.now();
+    if(!solo&&ps.length<2&&g.ph!=='end')return setMe({g:{...g,ph:'end'}});
+    if(g.ph==='q'){const hum=g.order.filter(p=>!p.startsWith('bot')&&here(p,ps));
+      if(hum.length&&hum.every(p=>{const k=pinOf(g,p,ps);return k&&k.ok}))for(const p in botP)botP[p].at=Math.min(botP[p].at,now+700);
+      const act=g.order.filter(p=>here(p,ps)),done=act.length&&act.every(p=>{const k=pinOf(g,p,ps);return k&&k.ok});
+      if(done||now-hostT>TQ+600){const q=PL[g.qs[g.qi]],res={},sc={...g.sc};
+        for(const p of g.order){const k=pinOf(g,p,ps);if(!k)continue;const [la,lo]=inv(k.x,k.y),d=dist(q[2],q[3],la,lo),pt=score(d);res[p]=[+k.x,+k.y,Math.round(d*10)/10,pt];sc[p]=(sc[p]||0)+pt}
+        hostT=now;setMe({g:{...g,ph:'rev',res,sc}})}}
+    else if(g.ph==='rev'&&now-hostT>TR){if(g.qi+1>=g.qs.length)return setMe({pk:null,g:{...g,ph:'end'}});
+      const g2={...g,ph:'q',qi:g.qi+1,res:{}};hostT=now;planBots(g2);setMe({pk:null,g:g2})}},
+  render(g,ps){
+    if(g.ph==='end'){const k='end'+g.id;if(scr!==k){scr=k;const ids=[...g.order].sort((a,b)=>(g.sc[b]||0)-(g.sc[a]||0));
+      game.innerHTML=`<div class="card glass stack end pop wait"><span class="lbl">Konec hry</span><h2>Vyhrává ${esc(nmOf(g,ids[0]))}!</h2><ol class="rank">${ids.map(id=>`<li>${av(nmOf(g,id),g.order.indexOf(id))}${esc(nmOf(g,id))}<span class="s">${g.sc[id]||0}</span></li>`).join('')}</ol>
+      <div class="acts">${me.host?'<button class="btn" data-a="again">Hrát znovu</button>':'<p class="muted">Hostitel může spustit další hru.</p>'}<button class="btn gh" data-a="leave">Odejít</button></div></div>`}return}
+    const k='k'+g.id;
+    if(scr!==k){scr=k;phKey='';
+      game.innerHTML=`<div class="kt pop"><div class="bar glass"><span class="rd" id="rd"></span><div class="wd" id="wd"><span></span><small id="wds"></small></div><div class="tm" id="tm"><span>0</span></div></div>
+      <div class="mapw glass"><svg id="map" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Slepá mapa Česka">${GRAT}<path class="land" d="${CZP}"/>${NBL}<g id="gp"></g></svg><div class="ov" id="ov" hidden></div></div>
+      <div class="foot"><div class="pls" id="pli"></div><button class="btn" id="okb" hidden>Potvrdit</button></div></div>`;
+      const sv=$('#map');
+      sv.addEventListener('click',e=>{const G=curG();if(!G||G.ph!=='q')return;const mk=myPk(G);if(mk&&mk.ok)return;
+        const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(sv.getScreenCTM().inverse());
+        setMe({pk:{g:G.id,tn:G.qi,x:+Math.max(0,Math.min(MW,p.x)).toFixed(1),y:+Math.max(0,Math.min(MH,p.y)).toFixed(1),ok:0}})});
+      $('#okb').addEventListener('click',()=>{const G=curG(),mk=G&&myPk(G);if(mk&&!mk.ok)setMe({pk:{...mk,ok:1}})});
+      $('#ov').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||!me.host)return;const G=curG();if(!G||G.ph!=='lvl')return;
+        const l=+b.dataset.l,g2={...G,ph:'q',lvl:l,qs:fresh('kde'+l,pool(l),NQ),qi:0,res:{}};hostT=Date.now();planBots(g2);setMe({pk:null,g:g2})})}
+    const pk=g.ph+':'+g.qi;if(pk!==phKey){phKey=pk;phStart=Date.now()}
+    const q=g.ph==='lvl'?null:PL[g.qs[g.qi]],mk=myPk(g),sv=$('#map'),s=Math.max(1,MW/Math.max(1,sv.getBoundingClientRect().width)*.85);
+    $('#rd').textContent=q?`Místo ${g.qi+1}/${g.qs.length}`:'';
+    const wd=$('#wd'),wds=$('#wds');
+    if(!q){wd.firstChild.textContent='Kde to je?';wds.textContent=me.host?'Vyber téma':'Hostitel vybírá téma'}
+    else{wd.firstChild.textContent=q[0];
+      if(g.ph==='q')wds.textContent=`${TE[q[1]]} ${TY[q[1]]} · `+(mk?mk.ok?'Potvrzeno, čekáme na ostatní':'Můžeš posunout, pak potvrď':'Klikni do mapy');
+      else{const b=Object.entries(g.res).sort((a,c)=>a[1][2]-c[1][2])[0];wds.textContent=b?`Nejblíž: ${nmOf(g,b[0])} · ${b[1][2]<1?'méně než 1':Math.round(b[1][2])} km`:'Nikdo netipoval'}}
+    sv.classList.toggle('aim',g.ph==='q'&&!(mk&&mk.ok));
+    let gp='';
+    if(g.ph==='q'&&mk)gp=pinSvg(mk.x,mk.y,COL[Math.max(0,g.order.indexOf(mine()))%COL.length],nmOf(g,mine()).charAt(0).toUpperCase(),s,mk.ok?'ok':'');
+    else if(g.ph==='rev'){const [tx,ty]=prj(q[2],q[3]).map(v=>+v.toFixed(1));
+      for(const [p,r] of Object.entries(g.res)){const c=COL[g.order.indexOf(p)%COL.length];gp+=`<line class="ln" x1="${r[0]}" y1="${r[1]}" x2="${tx}" y2="${ty}" stroke="${c}" stroke-width="${(3.5*s).toFixed(2)}" stroke-dasharray="${(7*s).toFixed(1)} ${(6*s).toFixed(1)}"/>`}
+      for(const [p,r] of Object.entries(g.res))gp+=pinSvg(r[0],r[1],COL[g.order.indexOf(p)%COL.length],nmOf(g,p).charAt(0).toUpperCase(),s,'drop');
+      const ly=ty+44*s>MH-8?ty-34*s:ty+44*s,lx=Math.max(90*s,Math.min(MW-90*s,tx));
+      gp+=`<g transform="translate(${tx} ${ty}) scale(${s})"><circle class="tgr" r="14"/><circle r="6" class="tgc"/></g><text class="tgl" x="${lx}" y="${ly}" style="font-size:${(20*s).toFixed(1)}px">${esc(q[0])}</text>`}
+    const gpe=$('#gp');if(gpe.dataset.v!==gp){gpe.dataset.v=gp;gpe.innerHTML=gp}
+    const pl=g.order.map((p,i)=>{const hereP=here(p,ps);let st='';
+      if(g.ph==='q'){const kk=p===mine()?mk:p.startsWith('bot')?null:pinOf(g,p,ps);st=kk?kk.ok?'✓':'📍':''}
+      else if(g.ph==='rev'){const r=g.res[p];st=r?`+${r[3]} · ${r[2]<1?'<1':Math.round(r[2])} km`:'—'}
+      return `<div class="pc${g.ph==='q'&&st==='✓'?' ok':''}"${hereP?'':' style="opacity:.4"'}>${av(nmOf(g,p),i)}<span>${esc(nmOf(g,p))}${p===mine()?' (ty)':''}</span>${st?`<em>${st}</em>`:''}<b>${g.sc[p]||0}</b></div>`}).join('');
+    const pli=$('#pli');if(pli.innerHTML!==pl)pli.innerHTML=pl;
+    const ok=$('#okb');ok.hidden=!(g.ph==='q'&&mk&&!mk.ok);
+    let ov='';if(g.ph==='lvl'){const h=hostP();ov=me.host?`<h3>Vyber téma</h3><div class="lvs">${[1,2,3].map(l=>`<button class="lv" data-l="${l}"><span>${LV[l][0]}</span><b>${LV[l][1]}</b><small>${LV[l][2]}</small></button>`).join('')}</div>`:`<h3>${esc(h?h.presence.nick:'Hostitel')} vybírá téma…</h3>`}
+    const o=$('#ov');if(o.dataset.v!==ov){o.dataset.v=ov;o.innerHTML=ov;o.hidden=!ov}}};
+
+}
+</script>
+</body>
+</html>
